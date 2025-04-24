@@ -1,48 +1,17 @@
-import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { useUser } from '../store/UserContext';
+import { useLoginViewModel } from '../viewmodels/useLoginViewModel';
 import Button from '../components/Button';
 
 const Login = () => {
-  const { login, isLoading, error, currentUser } = useUser();
-  const navigate = useNavigate();
-  
-  const [email, setEmail] = useState('e2e-admin@example.com');
-  const [password, setPassword] = useState('REDACTED-password');
-  
-  // Auto-redirect if already logged in
-  useEffect(() => {
-    if (currentUser && currentUser.isAdmin) {
-      navigate('/admin');
-    }
-  }, [currentUser, navigate]);
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    
-    try {
-      const user = await login(email, password);
-      
-      if (user && user.isAdmin) {
-        navigate('/admin');
-      }
-    } catch (err) {
-      // Error is already handled by the useUser hook
-      console.error('Login error:', err);
-    }
-  };
-  
-  // One-click login button for convenience
-  const handleMockLogin = async () => {
-    try {
-      const user = await login('e2e-admin@example.com', 'REDACTED-password');
-      if (user && user.isAdmin) {
-        navigate('/admin');
-      }
-    } catch (err) {
-      console.error('Mock login error:', err);
-    }
-  };
+  const {
+    email,
+    setEmail,
+    password,
+    setPassword,
+    isLoading,
+    error,
+    handleSubmit,
+    handleMockLogin
+  } = useLoginViewModel();
   
   return (
     <div className="container">
