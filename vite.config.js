@@ -10,45 +10,47 @@ export default defineConfig({
     // This adds proper SPA history fallback
     historyApiFallback: true,
     proxy: {
-      // Proxy all API calls to the Flask backend
+      // Proxy all API calls to the FastAPI backend
+      // FastAPI serves all routes under /api/v1/
       '/api': {
-        target: 'http://localhost:5000',
+        target: 'http://localhost:8000',
         changeOrigin: true,
-        rewrite: (path) => path.replace(/^\/api/, '')
+        secure: false,
       },
-      // API endpoints
+      // Legacy endpoints for backwards compatibility
+      // These will be forwarded to /api/v1/* endpoints
       '/auth': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       },
       '/bakeries': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       },
       '/products': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       },
       '/users': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       },
       '/categories': {
-        target: 'http://localhost:5000/',
-        changeOrigin: true, 
+        target: 'http://localhost:8000/api/v1',
+        changeOrigin: true,
         secure: false,
       },
       '/bakeryreviews': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       },
       '/productreviews': {
-        target: 'http://localhost:5000/',
+        target: 'http://localhost:8000/api/v1',
         changeOrigin: true,
         secure: false,
       }
