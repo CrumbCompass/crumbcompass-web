@@ -1,0 +1,65 @@
+version: '3.8'
+
+# Frontend-only docker-compose
+# Use this to run just the frontend for development
+
+services:
+  # ============================================
+  # React + Vite Frontend Service
+  # ============================================
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.dev
+    container_name: crumbcompass-frontend
+    ports:
+      - "5173:5173"
+    environment:
+      # API Base URL - points to backend service
+      VITE_API_BASE_URL: ${VITE_API_BASE_URL:-http://localhost:8000/api/v1}
+
+      # Application Theme
+      VITE_THEME: ${VITE_THEME:-light}
+
+      # Pagination
+      VITE_PAGE_SIZE: ${VITE_PAGE_SIZE:-10}
+
+      # Node environment
+      NODE_ENV: development
+
+    volumes:
+      # Mount source code for hot-reload
+      - ./src:/app/src
+      - ./public:/app/public
+      - ./index.html:/app/index.html
+      - ./vite.config.js:/app/vite.config.js
+      # Named volume for node_modules (faster on macOS/Windows)
+      - frontend-node-modules:/app/node_modules
+
+    networks:
+      - crumbcompass-network
+
+    healthcheck:
+      test: ["CMD", "wget", "--no-verbose", "--tries=1", "--spider", "http://localhost:5173/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+
+    restart: unless-stopped
+
+# ============================================
+# Networks
+# ============================================
+networks:
+  crumbcompass-network:
+    driver: bridge
+    name: crumbcompass-network
+    external: true  # Use existing network if backend is running
+
+# ============================================
+# Volumes
+# ============================================
+volumes:
+  frontend-node-modules:
+    driver: local
