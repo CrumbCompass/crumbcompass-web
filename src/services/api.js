@@ -329,52 +329,14 @@ class ApiClient {
    * REST API methods
    */
   get(url, useCache = true, options = {}) {
-    // Special case handling for problematic endpoints
-    if (url === '/categories') {
-      return this.request('http://localhost:5000/categories', { 
-        ...options, 
-        useCache 
-      });
-    }
-    return this.request(url, { 
-      ...options, 
+    return this.request(url, {
+      ...options,
       method: 'GET',
       useCache
     });
   }
 
   post(url, data, options = {}) {
-    // Special case handling for auth endpoints
-    if (url === '/auth/login') {
-      console.log('Login payload:', data);
-      // Use direct URL for auth endpoints
-      return this.request('http://localhost:5000/auth/login', {
-        ...options,
-        method: 'POST',
-        body: data instanceof FormData ? data : JSON.stringify(data),
-      });
-    }
-    
-    if (url === '/auth/register') {
-      console.log('Register payload:', data);
-      // Use direct URL for auth endpoints
-      return this.request('http://localhost:5000/auth/register', {
-        ...options,
-        method: 'POST',
-        body: data instanceof FormData ? data : JSON.stringify(data),
-      });
-    }
-    
-    // Special case for products create
-    if (url === '/products/create') {
-      console.log('Product create payload:', data);
-      return this.request('http://localhost:5000/products/create', {
-        ...options,
-        method: 'POST',
-        body: data instanceof FormData ? data : JSON.stringify(data),
-      });
-    }
-    
     return this.request(url, {
       ...options,
       method: 'POST',
@@ -383,16 +345,6 @@ class ApiClient {
   }
 
   patch(url, data, options = {}) {
-    // Special case for products update
-    if (url.startsWith('/products/update/')) {
-      const productId = url.split('/').pop();
-      return this.request(`http://localhost:5000/products/update/${productId}`, {
-        ...options,
-        method: 'PATCH',
-        body: data instanceof FormData ? data : JSON.stringify(data),
-      });
-    }
-    
     return this.request(url, {
       ...options,
       method: 'PATCH',
@@ -409,15 +361,6 @@ class ApiClient {
   }
 
   delete(url, options = {}) {
-    // Special case for products delete
-    if (url.startsWith('/products/delete/')) {
-      const productId = url.split('/').pop();
-      return this.request(`http://localhost:5000/products/delete/${productId}`, {
-        ...options,
-        method: 'DELETE',
-      });
-    }
-    
     return this.request(url, {
       ...options,
       method: 'DELETE',
