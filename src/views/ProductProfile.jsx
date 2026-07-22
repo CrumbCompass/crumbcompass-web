@@ -36,6 +36,7 @@ const ProductProfile = () => {
 
   // Helper to render cookie stars
   const renderCookieStars = (rating, size = 'medium') => {
+    // Icon row is 5 cookies; backend rating is 1-10, so halve for the icon count only
     const displayRating = rating / 2;
     const full = Math.floor(displayRating);
     const half = displayRating % 1 >= 0.5;
@@ -111,7 +112,7 @@ const ProductProfile = () => {
           <h1>{product.name}</h1>
           <div className="product-rating-summary">
           <span className="rating-label">Overall: </span>
-          <span className="product-rating-value">{(ratings.overall / 2).toFixed(1)}</span>
+          <span className="product-rating-value">{ratings.overall.toFixed(1)}</span>
           {renderCookieStars(ratings.overall)}
           <span className="product-review-count">({reviewCount} reviews)</span>
         </div>
@@ -121,7 +122,7 @@ const ProductProfile = () => {
           <div key={key} className="rating-item">
             <span className="rating-label">{key.charAt(0).toUpperCase() + key.slice(1)}:</span>
             <span className="rating-numeric-value">
-              {(ratings[key] / 2).toFixed(1)}
+              {ratings[key].toFixed(1)}
             </span>
             {renderCookieStars(ratings[key])}
           </div>

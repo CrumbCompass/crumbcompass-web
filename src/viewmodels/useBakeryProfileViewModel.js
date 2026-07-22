@@ -16,19 +16,6 @@ export const useBakeryProfileViewModel = (bakeryName) => {
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('about');
 
-  const bakeryMap = useCallback(() => ({
-    alice: 12,
-    lagkagehuset: 13,
-    'meyers-bageri': 14,
-    'andersen-bakery': 15,
-    'hart-bageri': 16,
-    'lille-bakery': 17,
-    'juno-the-bakery': 6,
-    'skt-peders-bageri': 19,
-    brød: 20,
-    'bageriet-benji': 21
-  }), []);
-
   useEffect(() => {
     if (!bakeryName) return;
     let cancelled = false;
@@ -38,13 +25,13 @@ export const useBakeryProfileViewModel = (bakeryName) => {
       setError(null);
 
       try {
-        let bakeryId = bakeryMap()[bakeryName.toLowerCase()];
+        let bakeryId;
 
-        // If not in manual map, search via API
-        if (!bakeryId) {
+        // Resolve the bakery id dynamically from the API by slug
+        {
           // Get all bakeries for slug or partial match
           const allResp = await apiClient.get('/bakeries', true);
-          const allBakeries = allResp.bakeries || [];
+          const allBakeries = Array.isArray(allResp) ? allResp : (allResp?.bakeries || []);
 
           // Try exact slug match
           const slug = bakeryName.toLowerCase();
@@ -62,7 +49,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
               `/bakeries/search?q=${encodeURIComponent(bakeryName.replace(/-/g, ' '))}`,
               true
             );
-            match = (searchResp.bakeries || [])[0];
+            match = (Array.isArray(searchResp) ? searchResp : (searchResp?.bakeries || []))[0];
           }
 
           bakeryId = match?.id;
@@ -83,10 +70,10 @@ export const useBakeryProfileViewModel = (bakeryName) => {
         // Process bakery and reviews data
         setBakery(Bakery.fromApiResponse(bakeryData));
         setBakeryStats(statsData);
-        setBakeryReviews((reviewsData.bakeryReviews || []).map(BakeryReview.fromApiResponse));
+        setBakeryReviews((Array.isArray(reviewsData) ? reviewsData : (reviewsData?.bakeryReviews || [])).map(BakeryReview.fromApiResponse));
 
         // Get product data
-        const products = (productsData.products || []).map(Product.fromApiResponse);
+        const products = (Array.isArray(productsData) ? productsData : (productsData?.products || [])).map(Product.fromApiResponse);
         
         // Fetch product reviews to extract ratings
         const enhancedProducts = await Promise.all(
@@ -94,7 +81,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
             try {
               // Fetch product reviews
               const reviewsResponse = await apiClient.get(`/productreviews/product/${product.id}`, true);
-              const reviews = reviewsResponse.productReviews || [];
+              const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
               
               // Calculate average rating if there are reviews
               let totalRating = 0;
@@ -137,7 +124,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
 
     fetchBakeryData();
     return () => { cancelled = true; };
-  }, [bakeryName, bakeryMap]);
+  }, [bakeryName]);
 
   // Get top rated products (already sorted by rating)
   const getTopRatedProducts = useCallback(() => {

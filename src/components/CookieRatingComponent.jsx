@@ -100,7 +100,11 @@ const CookieRating = ({
       
       {showValue && (
         <div className="rating-value">
-            {(hoveredRating || displayRating).toFixed((hoveredRating || displayRating) % 1 === 0 ? 0 : 1)}/{max}
+            {(() => {
+              // Label shows the platform's 1-10 cookie scale; icons stay on the 5-cookie row
+              const tenScale = (hoveredRating || displayRating) * 2;
+              return `${tenScale.toFixed(tenScale % 1 === 0 ? 0 : 1)}/10`;
+            })()}
      </div>
     )}
     </div>

@@ -70,7 +70,7 @@
   position: relative;
   transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
   z-index: 2;
-  background-image: url('../../../assets/bread.jpeg');
+  background-image: url('../../../assets/flatlay.webp');
   background-size: cover;
   background-position: center;
 }

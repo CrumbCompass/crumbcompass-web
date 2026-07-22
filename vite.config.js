@@ -44,13 +44,14 @@ export default defineConfig({
         changeOrigin: true,
         secure: false,
       },
+      // Legacy review aliases live under the /reviews router in FastAPI v2
       '/bakeryreviews': {
-        target: 'http://localhost:8000/api/v1',
+        target: 'http://localhost:8000/api/v1/reviews',
         changeOrigin: true,
         secure: false,
       },
       '/productreviews': {
-        target: 'http://localhost:8000/api/v1',
+        target: 'http://localhost:8000/api/v1/reviews',
         changeOrigin: true,
         secure: false,
       }

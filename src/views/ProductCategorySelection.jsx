@@ -1,6 +1,26 @@
 import { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
+import artCardamom from '../assets/cat-cardamom.webp';
+import artKanelsnegl from '../assets/cat-kanelsnegl.webp';
+import artTebirkes from '../assets/cat-tebirkes.webp';
+import artCroissant from '../assets/cat-croissant.webp';
+import artSourdough from '../assets/cat-sourdough.webp';
+import artCookie from '../assets/cat-cookie.webp';
+import artFlatlay from '../assets/flatlay.webp';
+
+// Map a category/product name to its Morning Light artwork by keyword
+const CATEGORY_ART = [
+  [/cardamom|kardemomme/i, artCardamom],
+  [/kanel|cinnamon|snegl|swirl/i, artKanelsnegl],
+  [/birkes|poppy|seed/i, artTebirkes],
+  [/croissant|vienn|lamin|pastr/i, artCroissant],
+  [/bread|brød|sourdough|surdej|loaf|rye|rug/i, artSourdough],
+  [/cookie|småkage|biscuit/i, artCookie],
+];
+
+const categoryArt = (name = '') =>
+  (CATEGORY_ART.find(([re]) => re.test(name)) || [null, artFlatlay])[1];
 
 const ProductCategorySelection = () => {
   const {
@@ -68,7 +88,10 @@ const ProductCategorySelection = () => {
               onMouseLeave={!isMobile ? handleMouseLeave : undefined}
               onClick={(e) => handleCategoryClick(category.id, e)}
             >
-              <div className="category-content">
+              <div
+                className="category-content"
+                style={{ backgroundImage: `url(${categoryArt(category.name)})` }}
+              >
                 <h2>{category.name}</h2>
                 <p>{category.description}</p>
               </div>

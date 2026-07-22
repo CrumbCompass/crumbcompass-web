@@ -4,7 +4,7 @@ import { useBakeryProfileViewModel } from '../viewmodels/useBakeryProfileViewMod
 import CookieRating from '../components/CookieRatingComponent';
 import ReviewModal from '../components/ReviewModal';
 import bakeryLogo from '../assets/bageri-logo.jpeg';
-import bakeryHeader from '../assets/bageri.png';
+import bakeryHeader from '../assets/storefront.webp';
 import apiClient from '../services/api';
 import BakeryMenuTab from '../components/BakeryMenuTab';
 
@@ -72,6 +72,7 @@ const BakeryProfile = () => {
 
   // Helper function to render cookie stars
   const renderCookieStars = (rating, size = 'medium') => {
+    // Icon row is 5 cookies; backend rating is 1-10, so halve for the icon count only
     const displayRating = rating / 2;
     const fullCookies = Math.floor(displayRating);
     const hasHalfCookie = displayRating % 1 >= 0.5;
@@ -137,7 +138,7 @@ const BakeryProfile = () => {
             <p className="bakery-address">{bakery.address}</p>
             
             <div className="bakery-rating-summary">
-              <span className="bakery-rating-value">{((ratings.overall || 0) / 2).toFixed(1)}</span>
+              <span className="bakery-rating-value">{(ratings.overall || 0).toFixed(1)}</span>
               {renderCookieStars(ratings.overall || 0)}
               <span className="bakery-review-count">({reviewCount} reviews)</span>
             </div>
@@ -205,7 +206,7 @@ const BakeryProfile = () => {
                         <div className="popular-item-info">
                           <h4>{product.name}</h4>
                           <div className="popular-item-rating">
-                            <span>{((product.rating || product.average_rating || 0) / 2).toFixed(1)}</span>
+                            <span>{(product.rating || product.average_rating || 0).toFixed(1)}</span>
                             {renderCookieStars(product.rating || product.average_rating || 0, 'small')}
                           </div>
                         </div>
@@ -232,7 +233,7 @@ const BakeryProfile = () => {
               
               <div className="reviews-summary">
                 <div className="reviews-total">
-                  <span className="large-rating">{((ratings.overall || 0) / 2).toFixed(1)}</span>
+                  <span className="large-rating">{(ratings.overall || 0).toFixed(1)}</span>
                   {renderCookieStars(ratings.overall || 0, 'large')}
                   <span className="total-reviews">{reviewCount} reviews</span>
                 </div>

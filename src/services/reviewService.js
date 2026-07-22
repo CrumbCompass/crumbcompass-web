@@ -138,8 +138,8 @@ class ReviewService extends BaseService {
       ]);
       
       return {
-        bakeryReviews: bakeryReviewsResponse?.bakeryReviews || [],
-        productReviews: productReviewsResponse?.productReviews || []
+        bakeryReviews: Array.isArray(bakeryReviewsResponse) ? bakeryReviewsResponse : (bakeryReviewsResponse?.bakeryReviews || []),
+        productReviews: Array.isArray(productReviewsResponse) ? productReviewsResponse : (productReviewsResponse?.productReviews || [])
       };
     } catch (error) {
       console.error(`Error fetching user reviews for user ${userId}:`, error);
@@ -223,7 +223,7 @@ class ReviewService extends BaseService {
         totalRating += review.overallRating || 0;
       });
       
-      const averageRating = totalReviews > 0 ? totalRating / totalReviews / 2 : 0; // Convert to 5-star scale
+      const averageRating = totalReviews > 0 ? totalRating / totalReviews : 0; // Platform cookie scale is 1-10
       
       // Get most recent review
       const allReviews = [...bakeryReviews, ...productReviews];
@@ -255,7 +255,7 @@ class ReviewService extends BaseService {
           type: 'bakery',
           itemId: review.bakeryId,
           itemName: review.bakery_name || 'Unknown Bakery',
-          rating: review.overallRating / 2, // Convert to 5-star scale
+          rating: review.overallRating, // Platform cookie scale is 1-10
           date: review.created_at,
           comment: review.review,
           rawReview: review // Keep the original review for reference
@@ -265,7 +265,7 @@ class ReviewService extends BaseService {
           type: 'product',
           itemId: review.productId,
           itemName: review.product_name || 'Unknown Product',
-          rating: review.overallRating / 2, // Convert to 5-star scale
+          rating: review.overallRating, // Platform cookie scale is 1-10
           date: review.created_at,
           comment: review.review,
           rawReview: review // Keep the original review for reference

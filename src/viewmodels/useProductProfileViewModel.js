@@ -51,7 +51,7 @@ export const useProductProfileViewModel = (productId) => {
           ]);
           
           setBakery(Bakery.fromApiResponse(bakeryData));
-          setSimilarProducts(similarData.products
+          setSimilarProducts((Array.isArray(similarData) ? similarData : (similarData?.products || []))
             .filter(p => p.id !== parseInt(productId))
             .slice(0, 3)
             .map(p => Product.fromApiResponse(p)));
@@ -59,8 +59,9 @@ export const useProductProfileViewModel = (productId) => {
           // Debug the raw reviews data from API
           console.log("Raw product reviews from API:", reviewsData);
           
-          if (reviewsData && reviewsData.productReviews) {
-            const reviews = reviewsData.productReviews.map(r => {
+          const reviewList = Array.isArray(reviewsData) ? reviewsData : reviewsData?.productReviews;
+          if (reviewList) {
+            const reviews = reviewList.map(r => {
 
               const username = r.username || 
                     (r.user && r.user.username) || 

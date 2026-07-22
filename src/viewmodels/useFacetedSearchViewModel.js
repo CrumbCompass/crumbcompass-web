@@ -47,8 +47,9 @@ export const useFacetedSearchViewModel = () => {
         ]);
         
         // Extract categories from products
-        if (productResponse.products) {
-          const uniqueCategories = [...new Set(productResponse.products
+        const productList = Array.isArray(productResponse) ? productResponse : productResponse?.products;
+        if (productList) {
+          const uniqueCategories = [...new Set(productList
             .map(product => product.category)
             .filter(Boolean))];
           setAvailableCategories(uniqueCategories);
@@ -231,7 +232,7 @@ export const useFacetedSearchViewModel = () => {
     }
     
     // Always divide by 2 to convert from 10-scale to 5-scale
-    return (rating / 2).toFixed(1);
+    return rating.toFixed(1);
   }, []);
 
   // Get bakery description

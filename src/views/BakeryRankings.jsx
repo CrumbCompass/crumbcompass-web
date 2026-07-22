@@ -60,7 +60,7 @@ const BakeryRankings = () => {
     }
     
     // Always divide by 2 to convert from 10-scale to 5-scale
-    return (rating / 2).toFixed(1);
+    return rating.toFixed(1);
   };
 
   // Format bakery name for URL

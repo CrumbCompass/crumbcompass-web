@@ -9,7 +9,7 @@ const ReviewCard = ({ review, formatDate, handleDeleteReview, loading }) => {
 
   // Helper to render cookie rating display
   const renderCookieRating = (rating) => {
-    const displayRating = rating; // Already in 0-5 scale
+    const displayRating = rating / 2; // Icon row is 5 cookies; rating is on the 1-10 scale
     const fullCookies = Math.floor(displayRating);
     const hasHalfCookie = displayRating % 1 >= 0.5;
     const emptyCookies = 5 - fullCookies - (hasHalfCookie ? 1 : 0);
