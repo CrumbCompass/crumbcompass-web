@@ -11,7 +11,7 @@
 }
 
 .cookie-empty {
-  color: #ccc; /* Grey color for unfilled cookies */
+  color: var(--olive); /* Muted olive tint for unfilled cookies */
   opacity: 0.3;
   filter: grayscale(85%);
   font-size: 1.2rem;
@@ -77,16 +77,17 @@
 
 .bakery-rating-value,
 .product-rating-value {
-  font-weight: bold;
+  font-weight: 700;
   font-size: 1.2rem;
-  color: var(--primary);
+  font-variant-numeric: tabular-nums;
+  color: var(--crust);
   margin-right: 5px;
 }
 
 .bakery-review-count,
 .product-review-count {
   margin-left: 5px;
-  color: var(--text);
+  color: var(--text-muted);
   font-size: 0.85rem;
 }
 
@@ -98,9 +99,12 @@
 }
 
 .large-rating {
-  font-size: 2.5rem;
-  font-weight: bold;
-  color: var(--primary);
+  font-family: var(--font-display);
+  font-size: 2.8rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+  color: var(--honey);
   margin-bottom: 5px;
 }
 

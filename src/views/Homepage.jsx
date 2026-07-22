@@ -28,139 +28,119 @@ const HomePage = () => {
   const getDisplayRating = (bakery) => {
     // Try to get rating from different possible sources
     let rating = 0;
-    
+
     if (typeof bakery.average_rating === 'number') {
       rating = bakery.average_rating;
     } else if (bakery.ratings && typeof bakery.ratings.overall === 'number') {
       rating = bakery.ratings.overall;
     }
-    
+
     // Always divide by 2 to convert from 10-scale to 5-scale
     return (rating / 2).toFixed(1);
   };
 
+  // Render a single Morning Light bakery card (preserves all data bindings + navigation)
+  const renderBakeryCard = (bakery) => (
+    <Link
+      to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`}
+      key={bakery.id}
+      className="cc-card"
+    >
+      <div className="cc-card-tile">
+        {bakery.imageUrl ? (
+          <img src={bakery.imageUrl} alt={bakery.name} className="cc-card-img" />
+        ) : (
+          <div className="cc-card-ph" aria-hidden="true"></div>
+        )}
+      </div>
+      <div className="cc-card-body">
+        <h3 className="cc-card-name">{bakery.name}</h3>
+        <p className="cc-card-desc">{getBakeryDescription(bakery)}</p>
+        <div className="cc-card-ft">
+          <span className="cc-sc">🍪 {getDisplayRating(bakery)}</span>
+          <span className="cc-card-rev">{bakery.review_count || 0} reviews</span>
+        </div>
+      </div>
+    </Link>
+  );
+
   return (
     <div className="container">
-      {/* Hero section with search */}
-      <div className="hero-section">
-        <h1>Denmark's first ever bakery guide</h1>
-        
+      {/* Hero section with golden light-wash and search */}
+      <section className="cc-hero" aria-labelledby="cc-hero-h">
+        <div className="cc-hero-in">
+          <p className="cc-eyebrow">Copenhagen's bakery guide</p>
+          <h1 id="cc-hero-h">Find the <em>perfect</em> bakery morning</h1>
+          <p className="cc-hero-sub">
+            Browse Copenhagen's bakeries and pastries, rated on a cookie scale,
+            so you always know what to bite into next.
+          </p>
+        </div>
+
         {/* Enhanced Faceted Search Component */}
         <FacetedSearch onSearch={handleSearch} />
-      </div>
-      
+      </section>
+
       {/* Promotional card section - only show when not in search mode */}
       {!hasSearched && (
-        <div className="promo-card">
-          <div className="promo-content">
-            <h2>Discover Your Perfect Pastry</h2>
-            <p>Explore top-rated bakery creations tailored to your taste preferences with our curated rankings.</p>
-            <Link to="/product-categories" className="btn">View rankings</Link>
-          </div>
-        </div>
-      )}
-      
-      {/* Results section */}
-        <div className={`top-bakeries ${hasSearched ? 'search-active' : ''}`}>
-          {hasSearched ? (
-            <>
-          <div className="search-results-header">
-            <h2>Search Results</h2>
-            <p className="search-results-count">
-              Found {searchResults.length} bakeries matching your criteria
+        <section className="cc-promo">
+          <div className="cc-promo-in">
+            <p className="cc-sec-lbl">Pastry rankings</p>
+            <h2>Discover your perfect pastry</h2>
+            <p className="cc-promo-txt">
+              Explore top-rated bakery creations tailored to your taste preferences
+              with our curated rankings.
             </p>
-            
-            <button 
-              className="reset-filters-button"
-              onClick={() => resetFilters()}
-            >
-              Reset Filters
-            </button>
+            <Link to="/product-categories" className="cc-btn">View rankings</Link>
           </div>
-          
-          {isLoading ? (
-            <div className="loading-container">
-              <div className="loading-spinner"></div>
-              <p>Loading bakeries...</p>
-            </div>
-          ) : searchResults.length > 0 ? (
-            <div className="homepage-bakery-grid">
-              {searchResults.map(bakery => (
-            <Link 
-              to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`} 
-              key={bakery.id} 
-              className="homepage-bakery-card"
-            >
-              <div style={{ 
-                position: 'relative', 
-                height: '100%', 
-                display: 'flex', 
-                flexDirection: 'column',
-                overflow: 'hidden'
-              }}>
-                <div className="homepage-bakery-image">
-              <div className="homepage-placeholder-image">
-                {bakery.imageUrl ? (
-                  <img src={bakery.imageUrl} alt={bakery.name} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-                ) : bakery.name}
-              </div>
-                </div>
-                
-                <h3 style={{
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              display: '-webkit-box',
-              WebkitLineClamp: 2,
-              WebkitBoxOrient: 'vertical',
-              marginBottom: '8px',
-              marginTop: '12px'
-                }}>
-              {bakery.name}
-                </h3>
-                
-                <p style={{ 
-              flex: '1', 
-              marginBottom: '75px',
-              overflow: 'hidden',
-              textOverflow: 'ellipsis',
-              display: '-webkit-box',
-              WebkitLineClamp: 3,
-              WebkitBoxOrient: 'vertical'
-                }}>
-              {getBakeryDescription(bakery)}
+        </section>
+      )}
+
+      {/* Results section */}
+      <section className={`cc-results ${hasSearched ? 'search-active' : ''}`}>
+        {hasSearched ? (
+          <>
+            <div className="cc-sec-hd">
+              <div>
+                <p className="cc-sec-lbl">Search results</p>
+                <h2>Bakeries matching your search</h2>
+                <p className="cc-results-count">
+                  Found {searchResults.length} bakeries matching your criteria
                 </p>
-                
-                <div className="bakery-rating" style={{ 
-              position: 'absolute', 
-              bottom: '10px', 
-              left: '10px',
-              padding: '4px 8px',
-              fontWeight: 'bold',
-              backgroundColor: 'var(--primary-100)',
-              filter: 'brightness(0.96)', 
-              borderRadius: '4px',
-              boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
-              zIndex: 2
-                }}>
-              {getDisplayRating(bakery)} 🍪 ({bakery.review_count || 0})
-                </div>
               </div>
-            </Link>
-              ))}
+
+              <button
+                className="cc-reset"
+                onClick={() => resetFilters()}
+              >
+                Reset filters
+              </button>
             </div>
-          ) : (
-            <div className="no-bakeries-message">
-            </div>
-          )}
-            </>
-          ) : (
+
+            {isLoading ? (
+              <div className="loading-container">
+                <div className="loading-spinner"></div>
+                <p>Loading bakeries...</p>
+              </div>
+            ) : searchResults.length > 0 ? (
+              <div className="cc-grid">
+                {searchResults.map(bakery => renderBakeryCard(bakery))}
+              </div>
+            ) : (
+              <div className="no-bakeries-message">
+              </div>
+            )}
+          </>
+        ) : (
           /* Featured Bakeries Display (non-search) */
           <>
-            <div className="featured-bakeries-header">
-              <h2>Explore Copenhagen's most cozy bakeries</h2>
-              <p>Top rated bakeries in Copenhagen:</p>
+            <div className="cc-sec-hd">
+              <div>
+                <p className="cc-sec-lbl">Featured this week</p>
+                <h2>Copenhagen's coziest bakeries</h2>
+              </div>
             </div>
-            
+
             {isLoading ? (
               <div className="loading-container">
                 <div className="loading-spinner"></div>
@@ -168,82 +148,21 @@ const HomePage = () => {
               </div>
             ) : topBakeries.length > 0 ? (
               <>
-                <div className="homepage-bakery-grid">
-                  {topBakeries.map(bakery => (
-                    <Link 
-                      to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`} 
-                      key={bakery.id} 
-                      className="homepage-bakery-card"
-                    >
-                      <div style={{ 
-                        position: 'relative', 
-                        height: '100%', 
-                        display: 'flex', 
-                        flexDirection: 'column',
-                        overflow: 'hidden'
-                      }}>
-                        <div className="homepage-bakery-image">
-                          <div className="homepage-placeholder-image">
-                            {bakery.imageUrl ? (
-                              <img src={bakery.imageUrl} alt={bakery.name} style={{width: '100%', height: '100%', objectFit: 'cover'}} />
-                            ) : bakery.name}
-                          </div>
-                        </div>
-                        
-                        <h3 style={{
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          display: '-webkit-box',
-                          WebkitLineClamp: 2,
-                          WebkitBoxOrient: 'vertical',
-                          marginBottom: '8px',
-                          marginTop: '12px'
-                        }}>
-                          {bakery.name}
-                        </h3>
-                        
-                        <p style={{ 
-                          flex: '1', 
-                          marginBottom: '75px',
-                          overflow: 'hidden',
-                          textOverflow: 'ellipsis',
-                          display: '-webkit-box',
-                          WebkitLineClamp: 3,
-                          WebkitBoxOrient: 'vertical'
-                        }}>
-                          {getBakeryDescription(bakery)}
-                        </p>
-                        
-                        <div className="bakery-rating" style={{ 
-                          position: 'absolute', 
-                          bottom: '10px', 
-                          left: '10px',
-                          padding: '4px 8px',
-                          fontWeight: 'bold',
-                          backgroundColor: 'var(--primary-100)',
-                          filter: 'brightness(0.96)', 
-                          borderRadius: '4px',
-                          boxShadow: '0 1px 3px rgba(0, 0, 0, 0.1)',
-                          zIndex: 2
-                        }}>
-                          {getDisplayRating(bakery)} 🍪 ({bakery.review_count || 0})
-                        </div>
-                      </div>
-                    </Link>
-                  ))}
+                <div className="cc-grid">
+                  {topBakeries.map(bakery => renderBakeryCard(bakery))}
                 </div>
-                
+
                 {/* View All Bakeries button */}
-                  <div className="view-all-bakeries">
-                    <Link to="/bakery-rankings" className="view-all-button">
-                      View All Bakeries
-                    </Link>
-                  </div>
+                <div className="cc-view-all">
+                  <Link to="/bakery-rankings" className="cc-btn-outline">
+                    View all bakeries
+                  </Link>
+                </div>
               </>
             ) : null}
           </>
         )}
-      </div>
+      </section>
     </div>
   );
 };

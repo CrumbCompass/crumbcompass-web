@@ -50,11 +50,11 @@
 
 /* Optional: Show a subtle indicator on hover */
 .left-zone:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--honey-tint);
 }
 
 .right-zone:hover {
-  background-color: rgba(0, 0, 0, 0.05);
+  background-color: var(--honey-tint);
 }
 
 /* The cookie itself */
@@ -102,7 +102,7 @@
   width: 100%;
   overflow: hidden;
   color: transparent;
-  text-shadow: 0 0 0 #ccc;
+  text-shadow: 0 0 0 rgba(51, 41, 28, 0.2);
   opacity: 0;
   filter: grayscale(0%);
 }
@@ -110,9 +110,10 @@
 /* Rating value text */
 .rating-value {
   margin-top: 5px;
-  font-weight: 600;
+  font-weight: 700;
   font-size: 0.9rem;
-  color: var(--accent-dark);
+  font-variant-numeric: tabular-nums;
+  color: var(--crust);
 }
 
 /* Disabled state */

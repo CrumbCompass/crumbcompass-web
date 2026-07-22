@@ -29,15 +29,15 @@
     bottom: 5px;
     right: 10px;
     font-size: 0.8rem;
-    color: #888;
+    color: var(--olive);
   }
-  
+
   .count-notice {
-    color: #f0ad4e;
+    color: var(--warning);
   }
-  
+
   .count-warning {
-    color: #d9534f;
+    color: var(--error);
   }
   
   textarea {

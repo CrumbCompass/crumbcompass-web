@@ -11,15 +11,27 @@
   text-align: center;
 }
 
+.product-rankings-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--olive);
+  margin-bottom: 0.4rem;
+}
+
 .product-rankings-header h1 {
-  font-size: 2.5rem;
+  font-family: var(--font-display);
+  font-size: 2.4rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: 10px;
-  color: var(--text-theme);
+  color: var(--char);
 }
 
 .product-rankings-header p {
-  font-size: 1.1rem;
-  color: var(--text-theme);
+  font-size: 1.05rem;
+  color: var(--olive);
 }
 
 .product-category-nav {
@@ -27,11 +39,16 @@
 }
 
 .product-back-link {
-  color: var(--text-theme);
+  color: var(--crust);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.85rem;
   display: inline-block;
   margin-bottom: 20px;
+}
+
+.product-back-link:hover {
+  text-decoration: underline;
 }
 
 /* Subcategory Navigation */
@@ -44,23 +61,26 @@
 }
 
 .product-nav-item {
-  padding: 10px 20px;
-  background-color: var(--primary-light);
-  border: none;
-  border-radius: 20px;
+  padding: 0.5rem 1.1rem;
+  background-color: var(--honey-tint);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 600;
+  font-size: 0.85rem;
   transition: all 0.2s ease;
-  color: var(--text-dark);
+  color: var(--crust);
 }
 
 .product-nav-item:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--primary-light);
+  color: var(--char);
 }
 
 .product-nav-item.product-active {
-  background-color: var(--accent);
-  color: var(--text-light);
+  background-color: var(--honey);
+  color: var(--char);
+  border-color: var(--honey);
 }
 
 /* Ranking Section */
@@ -74,8 +94,11 @@
 }
 
 .product-ranking-title h2 {
+  font-family: var(--font-display);
   font-size: 1.8rem;
-  color: var(--text-theme);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--char);
   position: relative;
   display: inline-block;
   padding-bottom: 10px;
@@ -89,14 +112,15 @@
   transform: translateX(-50%);
   width: 80px;
   height: 3px;
-  background-color: var(--accent);
+  border-radius: 3px;
+  background-color: var(--honey);
 }
 
 /* Product Rankings Grid */
 .product-rankings-grid {
   display: grid;
   grid-template-columns: 1fr;
-  gap: 20px;
+  gap: 1.2rem;
   margin-top: 30px;
 }
 
@@ -105,17 +129,17 @@
   display: block;
   text-decoration: none;
   color: inherit;
-  background-color: var(--secondary);
-  border-radius: 8px;
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background-color: var(--secondary-light);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
   overflow: hidden;
-  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
   position: relative;
 }
 
 .product-ranking-card:hover {
-  transform: translateY(-5px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 .product-ranking-content {
@@ -137,19 +161,42 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: var(--accent);
-  color: var(--text-light);
+  background-color: var(--honey);
+  color: var(--char);
   display: flex;
   align-items: center;
   justify-content: center;
-  font-weight: bold;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 0.9rem;
 }
 
-/* First Place Special Styling */
-.product-ranking-card:first-child .product-rank-badge {
-  background-color: #ffc107;
-  color: var(--text-dark);
+/* Medal styling for top three */
+.product-ranking-card:nth-child(1) .product-rank-badge {
+  background-color: var(--gold);
+  color: var(--char);
+}
+
+.product-ranking-card:nth-child(2) .product-rank-badge {
+  background-color: var(--silver);
+  color: var(--char);
+}
+
+.product-ranking-card:nth-child(3) .product-rank-badge {
+  background-color: var(--bronze);
+  color: #fff;
+}
+
+.product-ranking-card:nth-child(1) {
+  border-top: 3px solid var(--gold);
+}
+
+.product-ranking-card:nth-child(2) {
+  border-top: 3px solid var(--silver);
+}
+
+.product-ranking-card:nth-child(3) {
+  border-top: 3px solid var(--bronze);
 }
 
 /* Product Info */
@@ -159,23 +206,26 @@
 }
 
 .product-name {
+  font-family: var(--font-display);
   font-size: 1.2rem;
+  font-weight: 700;
   margin: 0 0 5px 0;
-  color: var(--text-dark);
+  color: var(--char);
 }
 
 .product-bakery-info {
   display: flex;
   gap: 8px;
   align-items: center;
-  font-size: 0.9rem;
-  color: var(--text-dark);
+  font-size: 0.85rem;
+  color: var(--olive);
 }
 
 .product-bakery-name {
-  color: var(--accent-dark);
+  color: var(--crust);
   text-decoration: none;
-  font-weight: 500;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .product-bakery-name:hover {
@@ -183,29 +233,32 @@
 }
 
 .product-postal {
-  color: var(--accent);
-  font-size: 0.85rem;
+  color: var(--olive);
+  font-size: 0.82rem;
 }
 
 /* Review Section */
 .product-review-section {
   grid-area: review;
   padding-top: 10px;
-  border-top: 1px solid var(--accent);
+  border-top: 1px solid var(--line);
 }
 
 .product-review-heading {
-  font-size: 0.9rem;
+  font-size: 0.72rem;
   font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   margin-bottom: 5px;
-  color: var(--text-dark);
+  color: var(--olive);
 }
 
 .product-review-text {
   font-size: 0.9rem;
-  color: var(--accent);
+  color: var(--char);
+  opacity: 0.82;
   margin: 0;
-  line-height: 1.4;
+  line-height: 1.5;
   overflow: hidden;
   display: -webkit-box;
   -webkit-line-clamp: 3;
@@ -223,18 +276,20 @@
   justify-content: center;
   width: 150px;
   padding-left: 15px;
-  border-left: 1px solid var(--accent);
+  border-left: 1px solid var(--line);
 }
 
 .product-rating-value {
+  font-family: var(--font-display);
   font-size: 1.8rem;
-  font-weight: bold;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: var(--honey);
+  font-variant-numeric: tabular-nums;
 }
 
 .product-review-count {
-  font-size: 0.8rem;
-  color: var(--accent-light);
+  font-size: 0.78rem;
+  color: var(--olive);
   margin-top: 5px;
 }
 
@@ -278,45 +333,50 @@
 .product-loading-indicator {
   text-align: center;
   padding: 30px;
-  color: #666;
+  color: var(--olive);
 }
 
 .product-error-container {
   text-align: center;
   padding: 40px 20px;
-  background-color: var(--secondary);
-  border-radius: 8px;
+  background-color: var(--secondary-light);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
   margin: 30px 0;
 }
 
 .product-error-message {
-  color: #e74c3c;
+  color: var(--error);
   margin-bottom: 20px;
 }
 
 .product-no-rankings-message {
   text-align: center;
   padding: 40px 20px;
-  background-color: var(--secondary);
-  border-radius: 8px;
+  background-color: var(--secondary-light);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
 }
 
 .product-btn {
   display: inline-block;
-  padding: 10px 20px;
+  padding: 0.7rem 1.5rem;
   border: none;
-  border-radius: 4px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
-  font-weight: 500;
+  font-weight: 700;
+  font-size: 0.9rem;
   text-decoration: none;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
 }
 
 .product-btn-primary {
-  background-color: var(--primary);
-  color: var(--text-light);
+  background-color: var(--honey);
+  color: var(--char);
 }
 
 .product-btn-primary:hover {
-  background-color: var(--primary-dark);
+  background-color: var(--crust);
+  color: var(--glow);
+  transform: translateY(-1px);
 }

@@ -2,7 +2,7 @@
   max-width: 1200px;
   margin: 0 auto;
   background-color: var(--background);
-  width: 85%; 
+  width: 85%;
 }
 
 /* Header styling */
@@ -12,6 +12,8 @@
   background-size: cover;
   background-position: center;
   position: relative;
+  border-radius: 0 0 var(--border-radius) var(--border-radius);
+  overflow: hidden;
 }
 
 .bakery-header-overlay {
@@ -20,105 +22,117 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background-color: rgba(0, 0, 0, 0.4);
+  background: linear-gradient(160deg, rgba(51, 41, 28, 0.12) 0%, rgba(51, 41, 28, 0.42) 100%);
   display: flex;
   align-items: flex-end;
   padding: 20px;
 }
 
   .bakery-logo-container {
-    background-color: white;
-    border-radius: 10px;
+    background-color: var(--secondary-light);
+    border-radius: var(--border-radius);
     padding: 15px;
     width: 120px;
     height: 120px;
     display: flex;
     justify-content: center;
     align-items: center;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    box-shadow: var(--shadow);
     transform: translateY(50%);
   }
-  
+
   .bakery-logo {
     max-width: 100%;
     max-height: 100%;
     object-fit: contain;
   }
-  
+
   /* Main content styling */
   .bakery-content {
     padding: 20px;
     margin-top: 60px;
   }
-  
+
   .bakery-info-header {
     display: flex;
     justify-content: space-between;
     align-items: flex-start;
     margin-bottom: 30px;
   }
-  
+
   .bakery-title-section h1 {
-    margin: 0 0 10px 0;
+    margin: 0 0 6px 0;
+    font-family: var(--font-display);
     font-size: 2.2rem;
-    color: var(--text-theme);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--char);
   }
-  
+
   .bakery-address {
-    margin: 0 0 10px 0;
-    color: var(--text-theme);
-    font-size: 1rem;
+    margin: 0 0 12px 0;
+    color: var(--olive);
+    font-size: 0.9rem;
   }
-  
+
   .bakery-rating-summary {
     display: flex;
     align-items: center;
     gap: 8px;
   }
-  
+
   .bakery-rating-value {
-    font-weight: bold;
-    font-size: 1.2rem;
-    color: var(--text-theme);
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--honey);
+    font-variant-numeric: tabular-nums;
   }
-  
+
   .bakery-rating-stars {
-    color: var(--secondary);
+    color: var(--honey);
     font-size: 1.2rem;
   }
-  
+
   .bakery-review-count {
-    color: var(--text-theme);
-    font-size: 0.9rem;
+    color: var(--olive);
+    font-size: 0.85rem;
   }
-  
+
   .bakery-actions {
     display: flex;
     gap: 10px;
   }
-  
+
   /* Tab styling */
   .bakery-tabs {
     display: flex;
-    border-bottom: 1px solid var(--text-theme);
+    border-bottom: 1px solid var(--line);
     margin-bottom: 30px;
   }
-  
+
   .tab-button {
     padding: 15px 25px;
     background: none;
     border: none;
     font-size: 1rem;
     font-weight: 500;
-    color: var(--text-theme);
+    color: var(--olive);
     cursor: pointer;
     position: relative;
+    transition: color 0.2s ease;
   }
-  
+
+  .tab-button:hover {
+    color: var(--crust);
+  }
+
   .tab-button.active {
-    color: var(--text-theme);
+    color: var(--char);
+    font-weight: 600;
   }
-  
+
   .tab-button.active::after {
     content: '';
     position: absolute;
@@ -126,205 +140,248 @@
     left: 0;
     right: 0;
     height: 3px;
-    background-color: var(--primary);
+    background-color: var(--honey);
   }
-  
+
   .tab-content {
     min-height: 400px;
   }
-  
+
   /* About section styling */
   .about-section {
     display: grid;
     grid-template-columns: 1fr 300px;
     gap: 30px;
-    color: var(--text-theme);
+    color: var(--char);
   }
-  
+
+  .about-info h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--char);
+    margin-bottom: 0.9rem;
+  }
+
   .bakery-description {
     line-height: 1.6;
     margin-bottom: 30px;
-    color: var(--text-theme);
+    color: var(--char);
   }
-  
+
   .bakery-details {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 30px;
   }
-  
+
   .hours-section, .ratings-section {
     margin-bottom: 30px;
   }
-  
+
   .hours-section h3, .ratings-section h3 {
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
     margin-bottom: 15px;
-    color: var(--text-theme);
+    color: var(--char);
   }
-  
+
   .hours-list {
     list-style: none;
     padding: 0;
   }
-  
+
   .hours-list li {
     display: flex;
     justify-content: space-between;
     margin-bottom: 8px;
-    color: var(--text-theme);
+    color: var(--char);
   }
-  
+
   .hours-list li span {
     font-weight: 500;
   }
-  
+
   .rating-details {
     display: flex;
     flex-direction: column;
     gap: 10px;
   }
-  
+
   .rating-item {
     display: flex;
     align-items: center;
     gap: 15px;
   }
-  
+
   .rating-label {
     width: 100px;
-    font-weight: 500;
-    color: var(--text-theme);
+    font-weight: 600;
+    font-size: 0.85rem;
+    color: var(--char);
   }
-  
+
   /* Popular items styling */
   .most-popular-section {
-    background-color: var(--secondary-dark);
+    background-color: var(--honey-tint);
     padding: 20px;
-    border-radius: 10px;
+    border-radius: var(--border-radius);
+    border: 1px solid var(--line);
   }
-  
+
   .most-popular-section h3 {
-    font-size: 1.3rem;
+    font-family: var(--font-display);
+    font-size: 1.1rem;
+    font-weight: 700;
     margin-bottom: 20px;
-    color: var(--text-dark);
+    color: var(--char);
   }
-  
+
   .popular-items {
     display: flex;
     flex-direction: column;
     gap: 15px;
   }
-  
+
   .popular-item {
     display: flex;
-    background-color: var(--background-like);
-    border-radius: 8px;
+    background-color: var(--secondary-light);
+    border-radius: var(--border-radius);
     overflow: hidden;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
   }
-  
+
+  .popular-item:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-hover);
+  }
+
   .popular-item-img-placeholder {
     width: 80px;
     height: 80px;
-    background-color: var(--accent);
+    background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
   }
-  
+
   .popular-item-info {
     padding: 10px 15px;
     flex: 1;
   }
-  
+
   .popular-item-info h4 {
     margin: 0 0 5px 0;
+    font-family: var(--font-display);
+    font-weight: 600;
     font-size: 1rem;
+    color: var(--char);
   }
-  
+
   .popular-item-rating {
     display: flex;
     align-items: center;
     gap: 5px;
     font-size: 0.9rem;
+    color: var(--crust);
+    font-weight: 700;
   }
-  
+
   .popular-item-rating .stars {
-    color: var(--secondary);
+    color: var(--honey);
   }
-  
+
   /* Reviews section styling */
   .reviews-summary {
     display: flex;
     justify-content: space-between;
     align-items: center;
     margin-bottom: 30px;
-    color: var(--text-theme);
+    color: var(--char);
   }
-  
+
+  .reviews-section > h2 {
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    color: var(--char);
+    margin-bottom: 1.2rem;
+  }
+
   .reviews-total {
-    color: var(--text-theme);
+    color: var(--char);
     display: flex;
     flex-direction: column;
   }
-  
+
   .large-rating {
-    font-size: 2.5rem;
-    font-weight: bold;
-    color: var(--text-theme);
+    font-family: var(--font-display);
+    font-size: 2.8rem;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--honey);
+    font-variant-numeric: tabular-nums;
   }
-  
+
   .total-reviews {
-    color: var(--text-theme);
+    color: var(--olive);
+    font-size: 0.85rem;
+    margin-top: 0.3rem;
   }
-  
+
   .reviews-list {
     display: flex;
     flex-direction: column;
-    gap: 20px;
+    gap: 0.85rem;
   }
-  
+
   .review-card {
-    background-color: var(--background-like);
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+    background-color: var(--secondary-light);
+    padding: 0.95rem 1.05rem;
+    border-radius: var(--border-radius);
+    box-shadow: var(--shadow);
+    border-left: 3px solid var(--honey);
   }
-  
+
   .review-header {
-    color: var(--text-theme);
+    color: var(--char);
     display: flex;
     justify-content: space-between;
-    margin-bottom: 10px;
+    align-items: center;
+    margin-bottom: 0.42rem;
   }
-  
+
   .reviewer-name {
-    color: var(--text-theme);
-    font-weight: 500;
+    color: var(--char);
+    font-weight: 600;
+    font-size: 0.88rem;
   }
-  
+
   .review-date {
-    color: var(--text-theme);
-    font-size: 0.9rem;
+    color: var(--olive);
+    font-size: 0.85rem;
   }
-  
+
   .review-rating {
     margin-bottom: 10px;
   }
-  
+
   .star {
-    color: var(--accent);
+    color: var(--olive);
   }
-  
+
   .star.filled {
-    color: var(--secondary);
+    color: var(--honey);
   }
-  
+
   .review-text {
-    line-height: 1.6;
-    color: var(--text-theme);
+    line-height: 1.58;
+    font-size: 0.855rem;
+    color: var(--char);
+    opacity: 0.82;
   }
-  
+
   .load-more {
-    color: var(--text-theme);
+    color: var(--crust);
     align-self: center;
     margin-top: 20px;
   }

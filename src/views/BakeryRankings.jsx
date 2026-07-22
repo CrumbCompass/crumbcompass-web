@@ -77,6 +77,7 @@ const BakeryRankings = () => {
   return (
     <div className="container">
       <div className="rankings-header">
+        <p className="rankings-eyebrow">Copenhagen's bakery guide</p>
         <h1>Top Bakeries in Copenhagen</h1>
         <p>Discover the best bakeries based on user reviews and ratings</p>
       </div>

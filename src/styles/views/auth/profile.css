@@ -1,10 +1,10 @@
 /* Profile Page Styles */
 .profile-container {
-  width: 100%; 
+  width: 100%;
   margin: 0 auto;
   background-color: var(--secondary);
   border-radius: var(--border-radius);
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line);
   box-shadow: var(--shadow);
   overflow: hidden;
 }
@@ -13,8 +13,8 @@
 .profile-header {
   display: flex;
   padding: 2rem;
-  background-color: var(--secondary-dark);
-  border-bottom: 1px solid var(--accent);
+  background-color: var(--glow);
+  border-bottom: 1px solid var(--line);
   position: relative;
 }
 
@@ -22,13 +22,14 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background-color: var(--primary);
-  color: white;
+  background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
+  color: var(--glow);
   display: flex;
   align-items: center;
   justify-content: center;
+  font-family: var(--font-display);
   font-size: 2.5rem;
-  font-weight: bold;
+  font-weight: 700;
   margin-right: 1.5rem;
   flex-shrink: 0;
 }
@@ -38,21 +39,24 @@
 }
 
 .profile-header-info h1 {
-  margin: 0 0 0.5rem 0;
+  margin: 0 0 0.35rem 0;
+  font-family: var(--font-display);
   font-size: 1.8rem;
-  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--char);
 }
 
 .profile-email {
-  margin: 0 0 0.5rem 0;
-  color: var(--accent-dark);
-  font-size: 0.95rem;
+  margin: 0 0 0.4rem 0;
+  color: var(--olive);
+  font-size: 0.9rem;
 }
 
 .profile-member-since {
   margin: 0;
-  color: var(--accent-dark);
-  font-size: 0.85rem;
+  color: var(--olive);
+  font-size: 0.82rem;
 }
 
 .profile-actions {
@@ -64,7 +68,7 @@
 /* Profile Tabs */
 .profile-tabs {
   display: flex;
-  border-bottom: 1px solid var(--accent);
+  border-bottom: 1px solid var(--line);
 }
 
 .tab-button {
@@ -72,19 +76,19 @@
   background: none;
   border: none;
   font-size: 1rem;
-  color: var(--text);
+  color: var(--olive);
   cursor: pointer;
   position: relative;
   transition: color 0.3s ease;
 }
 
 .tab-button:hover {
-  color: var(--primary);
+  color: var(--crust);
 }
 
 .tab-button.active {
-  color: var(--primary);
-  font-weight: 500;
+  color: var(--char);
+  font-weight: 600;
 }
 
 .tab-button.active::after {
@@ -94,7 +98,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--primary);
+  background-color: var(--honey);
 }
 
 /* Profile Content */
@@ -104,8 +108,11 @@
 
 .profile-content h2 {
   margin-top: 0;
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--char);
   margin-bottom: 1.5rem;
 }
 
@@ -117,16 +124,17 @@
 }
 
 .review-card {
-  background-color: var(--background-200);
+  background-color: var(--secondary-light);
   border-radius: var(--border-radius);
   padding: 1.5rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  box-shadow: var(--shadow);
+  border-left: 3px solid var(--honey);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .review-card:hover {
   transform: translateY(-3px);
-  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  box-shadow: var(--shadow-hover);
 }
 
 .review-header {
@@ -138,17 +146,19 @@
 
 .review-item-name {
   margin: 0;
+  font-family: var(--font-display);
   font-size: 1.2rem;
-  color: var(--text-dark);
+  font-weight: 700;
+  color: var(--char);
 }
 
 .review-type-badge {
-  background-color: var(--primary);
-  color: white;
+  background-color: var(--honey-tint);
+  color: var(--crust);
   padding: 0.25rem 0.75rem;
-  border-radius: 15px;
-  font-size: 0.8rem;
-  font-weight: 500;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .review-rating {
@@ -159,24 +169,27 @@
 }
 
 .rating-value {
-  font-weight: bold;
+  font-family: var(--font-display);
+  font-weight: 700;
   font-size: 1.1rem;
-  color: var(--accent-dark);
+  color: var(--crust);
+  font-variant-numeric: tabular-nums;
 }
 
 .stars {
-  color: var(--secondary);
+  color: var(--honey);
 }
 
 .review-date {
   margin-left: auto;
-  font-size: 0.85rem;
-  color: var(--accent-dark);
+  font-size: 0.82rem;
+  color: var(--olive);
 }
 
 .review-comment {
   margin: 0 0 1rem 0;
-  color: var(--text);
+  color: var(--char);
+  opacity: 0.85;
   line-height: 1.5;
 }
 
@@ -189,7 +202,7 @@
 .review-action-btn {
   background: none;
   border: none;
-  color: var(--primary-dark);
+  color: var(--crust);
   font-size: 0.9rem;
   cursor: pointer;
   padding: 0.25rem;
@@ -208,39 +221,52 @@
 }
 
 .stat-card {
-  background-color: var(--accent);
+  background-color: var(--secondary-light);
   padding: 1.5rem;
-  border-radius: 8px;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  border: 1px solid var(--line);
   text-align: center;
   display: flex;
   flex-direction: column;
   justify-content: center;
   align-items: center;
-  transition: transform 0.3s ease;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
 .stat-card:hover {
-  transform: translateY(-3px);
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 .stat-value {
+  font-family: var(--font-display);
   font-size: 2rem;
-  font-weight: bold;
-  color: var(--primary);
+  font-weight: 700;
+  color: var(--honey);
   margin-bottom: 0.5rem;
+  font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  color: var(--accent-dark);
-  font-size: 0.9rem;
+  color: var(--olive);
+  font-size: 0.85rem;
+  font-weight: 500;
 }
 
 .additional-stats {
-  background-color: var(--background-100);
+  background-color: var(--honey-tint);
   border-radius: var(--border-radius);
+  border: 1px solid var(--line);
   padding: 1.5rem;
   margin-top: 1rem;
+}
+
+.additional-stats h3 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--char);
+  margin-bottom: 0.75rem;
 }
 
 .stat-row {
@@ -255,11 +281,11 @@
 .stat-row .stat-label {
   width: 140px;
   font-weight: 500;
-  color: var(--text);
+  color: var(--char);
 }
 
 .stat-detail {
-  color: var(--text-dark);
+  color: var(--char);
 }
 
 /* Placeholder image for any profile elements */
@@ -284,8 +310,11 @@
 .profile-edit-form h2 {
   margin-top: 0;
   margin-bottom: 1.5rem;
+  font-family: var(--font-display);
   font-size: 1.5rem;
-  color: var(--text-dark);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--char);
 }
 
 .form-group {
@@ -296,16 +325,25 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: var(--text);
+  color: var(--char);
 }
 
 .form-group input {
   width: 100%;
   max-width: 400px;
   padding: 0.75rem;
-  border: 1px solid var(--accent);
+  border: 1px solid var(--line);
   border-radius: var(--border-radius);
+  font-family: var(--font-body);
   font-size: 1rem;
+  color: var(--char);
+  background-color: var(--secondary-light);
+}
+
+.form-group input:focus {
+  outline: 2px solid var(--honey);
+  outline-offset: 1px;
+  border-color: var(--honey);
 }
 
 .form-actions {
@@ -317,11 +355,12 @@
 .no-reviews {
   text-align: center;
   padding: 3rem;
-  background-color: var(--background-100);
+  background-color: var(--honey-tint);
   border-radius: var(--border-radius);
+  border: 1px solid var(--line);
 }
 
 .no-reviews p {
   margin-bottom: 1.5rem;
-  color: var(--accent-dark);
+  color: var(--olive);
 }

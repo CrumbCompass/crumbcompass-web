@@ -46,6 +46,7 @@ const ProductCategorySelection = () => {
   return (
     <div className="container">
       <div className="category-selection-header">
+        <p className="category-selection-eyebrow">Pastry rankings</p>
         <h1>Product Categories</h1>
         <p>Browse our product categories and discover the best-rated Danish products</p>
       </div>
