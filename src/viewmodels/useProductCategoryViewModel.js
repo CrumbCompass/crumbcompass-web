@@ -17,13 +17,14 @@ export const useProductCategoryViewModel = () => {
         
         // Fetch categories from API
         const categoriesResponse = await productService.getAllCategories();
-        if (categoriesResponse && categoriesResponse.categories) {
-          setCategories(categoriesResponse.categories);
+        const categoryList = Array.isArray(categoriesResponse) ? categoriesResponse : categoriesResponse?.categories;
+        if (categoryList && categoryList.length) {
+          setCategories(categoryList);
           
           // For each category, fetch its subcategories
           const subcategoryMap = {};
           await Promise.all(
-            categoriesResponse.categories.map(async (category) => {
+            categoryList.map(async (category) => {
               try {
                 const subcategoriesResponse = await productService.getSubcategoriesByCategory(category.id);
                 if (subcategoriesResponse && subcategoriesResponse.subcategories) {

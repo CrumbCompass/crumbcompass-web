@@ -20,9 +20,11 @@ export const useHomeViewModel = () => {
       // Fetch top bakeries
       const response = await apiClient.get('/bakeries/top?limit=4&includeStats=true', true);
       console.log('API response for top bakeries:', response);
-      
-      if (response && response.bakeries && response.bakeries.length > 0) {
-        const bakeries = response.bakeries;
+
+      // API may return a bare array or a {bakeries: [...]} wrapper
+      const topList = Array.isArray(response) ? response : response?.bakeries;
+      if (topList && topList.length > 0) {
+        const bakeries = topList;
         
         // Fetch stats for each bakery
         const enrichedBakeries = await Promise.all(
@@ -58,8 +60,9 @@ export const useHomeViewModel = () => {
         // Fallback handling
         try {
           const fallbackResponse = await apiClient.get('/bakeries?limit=4&sort=rating', true);
-          if (fallbackResponse && fallbackResponse.bakeries) {
-            setTopBakeries(fallbackResponse.bakeries.slice(0, 4));
+          const fallbackList = Array.isArray(fallbackResponse) ? fallbackResponse : fallbackResponse?.bakeries;
+          if (fallbackList) {
+            setTopBakeries(fallbackList.slice(0, 4));
           } else {
             setTopBakeries([]);
           }

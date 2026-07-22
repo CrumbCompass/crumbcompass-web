@@ -36,7 +36,7 @@ const HomePage = () => {
     }
 
     // Always divide by 2 to convert from 10-scale to 5-scale
-    return (rating / 2).toFixed(1);
+    return rating.toFixed(1);
   };
 
   // Render a single Morning Light bakery card (preserves all data bindings + navigation)

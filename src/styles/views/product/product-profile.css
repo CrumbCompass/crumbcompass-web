@@ -89,7 +89,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background-image: url('../../../assets/bread.jpeg');
+  background-image: url('../../../assets/flatlay.webp');
   background-size: cover;
   background-position: center;
 }
@@ -320,7 +320,7 @@
 .similar-product-img-placeholder {
   height: 120px;
   background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
-  background-image: url('../../../assets/bread.jpeg');
+  background-image: url('../../../assets/flatlay.webp');
   background-size: cover;
   background-position: center;
 }

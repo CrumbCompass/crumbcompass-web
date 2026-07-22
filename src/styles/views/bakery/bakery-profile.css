@@ -38,7 +38,6 @@
     justify-content: center;
     align-items: center;
     box-shadow: var(--shadow);
-    transform: translateY(50%);
   }
 
   .bakery-logo {

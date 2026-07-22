@@ -27,7 +27,7 @@ export const useBakeryRankingsViewModel = () => {
     try {
       // First get all bakeries
       const response = await apiClient.get('/bakeries', true);
-      const bakeryData = response.bakeries || [];
+      const bakeryData = Array.isArray(response) ? response : (response?.bakeries || []);
       
       if (bakeryData.length === 0) {
         setBakeries([]);

@@ -11,11 +11,11 @@
   border-radius: 22px;
   margin: 1.5rem 0 2.75rem;
   padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.25rem, 5vw, 3.5rem);
+  /* Real golden-morning bakery photo under a soft wheat veil so the char text stays readable */
   background:
-    radial-gradient(ellipse 82% 72% at -4% -2%, rgba(251, 243, 226, 0.99) 0%, transparent 52%),
-    radial-gradient(ellipse 60% 68% at 9% 16%, rgba(217, 154, 78, 0.52) 0%, transparent 48%),
-    radial-gradient(ellipse 72% 52% at 26% 2%, rgba(244, 234, 215, 0.92) 0%, transparent 58%),
-    radial-gradient(ellipse 40% 80% at 0% 50%, rgba(251, 243, 226, 0.6) 0%, transparent 45%),
+    radial-gradient(ellipse 74% 88% at 50% 42%, rgba(251, 243, 226, 0.82) 0%, rgba(251, 243, 226, 0.42) 55%, rgba(251, 243, 226, 0.08) 78%, transparent 100%),
+    linear-gradient(180deg, rgba(244, 234, 215, 0.35) 0%, transparent 30%, transparent 72%, rgba(244, 234, 215, 0.55) 100%),
+    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
     linear-gradient(155deg, #FBF3E2 0%, #F4EAD7 42%, #EDD9B8 100%);
 }
 
@@ -118,7 +118,10 @@
 /* Promotional band */
 /* ---------------------- */
 .cc-promo {
-  background: var(--glow);
+  background:
+    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, rgba(251, 243, 226, 0.82) 58%, rgba(251, 243, 226, 0.12) 82%, transparent 100%),
+    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
+    var(--glow);
   border: 1px solid var(--line);
   border-radius: 18px;
   box-shadow: var(--shadow);
@@ -128,6 +131,19 @@
 
 .cc-promo-in {
   padding: clamp(1.75rem, 4vw, 2.6rem);
+  max-width: 62%;
+}
+
+@media (max-width: 768px) {
+  .cc-promo {
+    background:
+      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, rgba(251, 243, 226, 0.35) 100%),
+      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
+      var(--glow);
+  }
+  .cc-promo-in {
+    max-width: 100%;
+  }
 }
 
 .cc-promo-in h2 {
@@ -246,7 +262,7 @@
 .cc-card-ph {
   width: 100%;
   height: 100%;
-  background-image: url('/src/assets/bageri.png');
+  background-image: url('/src/assets/cardtile.webp');
   background-size: cover;
   background-position: center;
 }

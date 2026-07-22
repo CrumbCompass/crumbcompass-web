@@ -16,7 +16,8 @@ const ProductRankings = () => {
   } = useProductRankingsViewModel();
 
   const renderCookieRating = (rating) => {
-    const displayRating = parseFloat(rating);
+    // Icon row is 5 cookies; rating value is on the 1-10 cookie scale
+    const displayRating = parseFloat(rating) / 2;
     const fullCookies = Math.floor(displayRating);
     const hasHalfCookie = displayRating % 1 >= 0.5;
     const emptyCookies = 5 - fullCookies - (hasHalfCookie ? 1 : 0);

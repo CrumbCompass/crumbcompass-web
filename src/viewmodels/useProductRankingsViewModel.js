@@ -33,35 +33,37 @@ export const useProductRankingsViewModel = () => {
           
           // Fetch subcategories for this category
           const subcategoriesResponse = await productService.getSubcategoriesByCategory(categoryId);
-          if (subcategoriesResponse && subcategoriesResponse.subcategories) {
-            setSubcategories(subcategoriesResponse.subcategories);
+          const subcategoryList = Array.isArray(subcategoriesResponse) ? subcategoriesResponse : subcategoriesResponse?.subcategories;
+          if (subcategoryList && subcategoryList.length) {
+            setSubcategories(subcategoryList);
             
             // IMPORTANT: If subcategoryId is provided from URL params, always use it
             if (subcategoryId) {
               console.log(`Setting selected subcategory ID from URL: ${subcategoryId}`);
-              console.log(`Available subcategories:`, subcategoriesResponse.subcategories.map(sc => `${sc.id} (${typeof sc.id}): ${sc.name}`));
+              console.log(`Available subcategories:`, subcategoryList.map(sc => `${sc.id} (${typeof sc.id}): ${sc.name}`));
               console.log(`Setting selectedSubcategoryId to: ${subcategoryId} (${typeof subcategoryId})`);
               setSelectedSubcategoryId(subcategoryId);
               
               // Get the specific subcategory details
-              const matchingSubcategory = subcategoriesResponse.subcategories.find(
+              const matchingSubcategory = subcategoryList.find(
                 sc => sc.id === subcategoryId || String(sc.id) === subcategoryId
               );
               
               if (matchingSubcategory) {
                 setSubcategory(matchingSubcategory);
               }
-            } else if (subcategoriesResponse.subcategories.length > 0) {
+            } else if (subcategoryList.length > 0) {
               // Only default to first subcategory if none specified in URL
-              setSelectedSubcategoryId(subcategoriesResponse.subcategories[0].id);
-              setSubcategory(subcategoriesResponse.subcategories[0]);
+              setSelectedSubcategoryId(subcategoryList[0].id);
+              setSubcategory(subcategoryList[0]);
             }
           }
         } else {
           // If no categoryId, fetch all subcategories
           const allSubcategoriesResponse = await productService.getAllSubcategories();
-          if (allSubcategoriesResponse && allSubcategoriesResponse.subcategories) {
-            setSubcategories(allSubcategoriesResponse.subcategories);
+          const allSubcategoryList = Array.isArray(allSubcategoriesResponse) ? allSubcategoriesResponse : allSubcategoriesResponse?.subcategories;
+          if (allSubcategoryList && allSubcategoryList.length) {
+            setSubcategories(allSubcategoryList);
             
             // If subcategoryId is provided, set it as selected
             if (subcategoryId) {
@@ -69,26 +71,27 @@ export const useProductRankingsViewModel = () => {
               setSelectedSubcategoryId(subcategoryId);
               
               // Get the specific subcategory details
-              const matchingSubcategory = allSubcategoriesResponse.subcategories.find(
+              const matchingSubcategory = allSubcategoryList.find(
                 sc => sc.id === subcategoryId || String(sc.id) === subcategoryId
               );
               
               if (matchingSubcategory) {
                 setSubcategory(matchingSubcategory);
               }
-            } else if (allSubcategoriesResponse.subcategories.length > 0) {
+            } else if (allSubcategoryList.length > 0) {
               // Select the first subcategory by default
-              setSelectedSubcategoryId(allSubcategoriesResponse.subcategories[0].id);
-              setSubcategory(allSubcategoriesResponse.subcategories[0]);
+              setSelectedSubcategoryId(allSubcategoryList[0].id);
+              setSubcategory(allSubcategoryList[0]);
             }
           }
         }
         
         // Fetch bakeries for lookup
         const bakeriesResponse = await apiClient.get('/bakeries', true);
-        if (bakeriesResponse && bakeriesResponse.bakeries) {
+        const bakeryList = Array.isArray(bakeriesResponse) ? bakeriesResponse : bakeriesResponse?.bakeries;
+        if (bakeryList) {
           const bakeryMap = {};
-          bakeriesResponse.bakeries.forEach(bakery => {
+          bakeryList.forEach(bakery => {
             bakeryMap[bakery.id] = bakery;
           });
           setBakeries(bakeryMap);
@@ -116,15 +119,16 @@ export const useProductRankingsViewModel = () => {
         
         // Fetch products by subcategory
         const response = await productService.getProductsBySubcategory(selectedSubcategoryId);
-        if (response && response.products) {
-          const products = response.products.map(p => Product.fromApiResponse(p));
+        const productList = Array.isArray(response) ? response : response?.products;
+        if (productList) {
+          const products = productList.map(p => Product.fromApiResponse(p));
           
           // Process products and create rankings
           const rankingsWithReviews = await Promise.all(
             products.map(async (product, index) => {
               // Fetch reviews for this product
               const reviewsResponse = await apiClient.get(`/productreviews/product/${product.id}`, true);
-              const reviews = reviewsResponse?.productReviews || [];
+              const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
               
               // Calculate average rating
               let avgRating = 0;
@@ -153,7 +157,7 @@ export const useProductRankingsViewModel = () => {
                 bakeryName: bakery.name || 'Unknown Bakery',
                 address: formatBakeryAddress(bakery),
                 topReview: topReview?.review || 'No reviews yet',
-                rating: (avgRating / 2).toFixed(1),
+                rating: avgRating.toFixed(1),
                 reviewCount: reviews.length,
                 image: product.imageUrl || ''
               };
