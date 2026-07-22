@@ -81,6 +81,7 @@ const ProductRankings = () => {
   return (
     <div className="product-container">
       <div className="product-rankings-header">
+        <p className="product-rankings-eyebrow">Pastry rankings</p>
         <h1>Product Rankings: {getCategoryName()}</h1>
         <p>Compare the best places to get popular Danish products</p>
         

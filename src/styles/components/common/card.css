@@ -1,18 +1,29 @@
 .card {
-  background-color: var(--secondary);
+  background-color: var(--secondary-light);
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
   padding: 25px;
   width: 400px;
-  min-height: 500px; 
+  min-height: 500px;
   display: flex;
   flex-direction: column;
   margin: 0 auto;
+  border: 1px solid var(--line);
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
 }
 
 .card h1, .card h2 {
   text-align: center;
   margin-bottom: 1rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--char);
   font-size: 1.3rem;
 }
 
@@ -20,4 +31,5 @@
   text-align: center;
   margin-bottom: 1rem;
   font-size: 0.9rem;
+  color: var(--text-muted);
 }

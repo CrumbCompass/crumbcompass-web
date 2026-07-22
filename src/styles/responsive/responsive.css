@@ -40,9 +40,9 @@
   .progress-container::before {
     content: "Progress:";
     display: block;
-    font-weight: 500;
+    font-weight: 600;
     margin-bottom: 8px;
-    color: var(--text);
+    color: var(--text-muted);
   }
   
   /* Form adjustments */

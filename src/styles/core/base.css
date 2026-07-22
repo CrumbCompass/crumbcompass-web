@@ -1,4 +1,4 @@
-/* Base Styles */
+/* Base Styles (Morning Light) */
 * {
   margin: 0;
   padding: 0;
@@ -10,38 +10,49 @@ html {
 }
 
 body {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-body);
   font-weight: 400;
   background-color: var(--background);
-  color: var(--text);
+  color: var(--text-theme);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+:focus-visible {
+  outline: 2px solid var(--honey);
+  outline-offset: 3px;
+  border-radius: 4px;
 }
 
 /* Typography */
 h1, h2, h3, h4, h5 {
-  font-family: 'Bricolage Grotesque', sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
+  letter-spacing: -0.02em;
   margin-bottom: 0.5em;
+  color: var(--text-theme);
 }
 
 h1 {
-  font-size: 4.210rem; /* 67.36px */
+  font-size: clamp(2.5rem, 5vw, 3.9rem);
+  line-height: 1.08;
+  letter-spacing: -0.025em;
 }
 
 h2 {
-  font-size: 3.158rem; /* 50.56px */
+  font-size: clamp(1.55rem, 2.6vw, 2rem);
 }
 
 h3 {
-  font-size: 2.369rem; /* 37.92px */
+  font-size: 1.35rem;
 }
 
 h4 {
-  font-size: 1.777rem; /* 28.48px */
+  font-size: 1.1rem;
 }
 
 h5 {
-  font-size: 1.333rem; /* 21.28px */
+  font-size: 1rem;
 }
 
 small {
@@ -53,19 +64,19 @@ p {
 }
 
 a {
-  color: var(--primary-color);
+  color: var(--primary-dark);
   text-decoration: none;
   transition: var(--transition);
 }
 
 a:hover {
-  color: var(--primary-dark);
+  color: var(--primary);
 }
 
 /* Header and Navigation */
 .app-header {
   background-color: transparent;
-  color: var(--text);
+  color: var(--text-theme);
   padding: 1rem 0;
 }
 
@@ -73,14 +84,14 @@ a:hover {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  max-width: 1200px;
+  max-width: var(--container-width);
   margin: 0 auto;
   padding: 0 20px;
 }
 
 .logo {
   text-decoration: none;
-  color: var(--text);
+  color: var(--text-theme);
 }
 
 .logo h1 {
@@ -97,7 +108,7 @@ a:hover {
 
 .main-nav a,
 .btn-link {
-  color: var(--text);
+  color: var(--text-theme);
   text-decoration: none;
   padding: 6px 12px;
   border-radius: var(--border-radius);
@@ -110,5 +121,15 @@ a:hover {
 
 .main-nav a:hover,
 .btn-link:hover {
-  background-color: var(--primary-light);
+  background-color: var(--honey-tint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+  html {
+    scroll-behavior: auto;
+  }
 }

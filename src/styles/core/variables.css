@@ -1,90 +1,130 @@
-@import url('https://fonts.googleapis.com/css?family=Bricolage%20Grotesque:700|Bricolage%20Grotesque:400');
+/* Morning Light design system (final-morning-light.html, owner-approved 2026-06-28)
+   Core palette: wheat / honey / crust / olive / char / glow
+   Legacy variable names are remapped below so every existing view inherits the new look. */
 
-/* Light Theme */
+/* Light Theme (Morning Light) */
 :root[data-theme="light"] {
+  /* Morning Light core tokens */
+  --wheat: #F4EAD7;
+  --honey: #D99A4E;
+  --crust: #9C5A2C;
+  --olive: #6B6A4B;
+  --char: #33291C;
+  --glow: #FBF3E2;
+
   /* Background */
-  --background: #f7ebd4;
-  --background-like: #f7ebd4;
+  --background: var(--wheat);
+  --background-like: var(--glow);
 
   /* Text Colors */
-  --text-light: #eae9fc;
-  --text-dark: #050316;
-  --text-theme: #050316;
+  --text-light: var(--glow);
+  --text-dark: var(--char);
+  --text-theme: var(--char);
+  --text-muted: var(--olive);
 
-  /* Primary Colors (brown/gold theme) */
-  --primary-light: #CEA873;
-  --primary: #B59466;
-  --primary-dark: #9C8059;
+  /* Primary Colors (honey / crust) */
+  --primary-light: #E8B878;
+  --primary: var(--honey);
+  --primary-dark: var(--crust);
 
-  /* Secondary Colors (Box Colors) */
-  --secondary-light: #EFE0C8;
-  --secondary: #F3E4C4;
-  --secondary-dark: #E8D4AA;
+  /* Secondary Colors (card / panel surfaces) */
+  --secondary-light: #FFFFFF;
+  --secondary: var(--glow);
+  --secondary-dark: #EDD9B8;
 
-  /* Accent Colors (blue-grey theme) */
-  --accent-light: #a7b3be;
-  --accent: #6c7f93;
-  --accent-dark: #414c58;
+  /* Accent Colors (olive) */
+  --accent-light: #8A8968;
+  --accent: var(--olive);
+  --accent-dark: #4E4D36;
 
   /* Utility Colors */
-  --error: #d32f2f;
-  --success: #388e3c;
+  --error: #b3402a;
+  --success: #5c7a3f;
   --warning: #f57c00;
   --info: #0288d1;
 
   /* Medal Colors */
-  --gold: #FFD700;
+  --gold: #D99A4E;
   --silver: #C0C0C0;
   --bronze: #CD7F32;
 
+  /* Lines & tints */
+  --line: rgba(217, 154, 78, 0.28);
+  --honey-tint: rgba(217, 154, 78, 0.16);
 }
 
-/* Dark Theme */
+/* Dark Theme (warm espresso variant of Morning Light) */
 :root[data-theme="dark"] {
+  --wheat: #1B1512;
+  --honey: #D99A4E;
+  --crust: #C2724A;
+  --olive: #B6A695;
+  --char: #F3ECE2;
+  --glow: #241C18;
 
   /* Background */
-  --background: #0d2c45;
-  --background-like: #f7ebd4;
+  --background: #1B1512;
+  --background-like: #241C18;
 
   /* Text Colors */
-  --text-light: #eae9fc;
-  --text-dark: #050316;
-  --text-theme: #e9d6b4;
+  --text-light: #F3ECE2;
+  --text-dark: #F3ECE2;
+  --text-theme: #F3ECE2;
+  --text-muted: #B6A695;
 
-  /* Primary Colors (brown/gold theme) */
-  --primary-light: #CEA873;
-  --primary: #B59466;
-  --primary-dark: #9C8059;
+  /* Primary Colors */
+  --primary-light: #E8B878;
+  --primary: #D99A4E;
+  --primary-dark: #C2724A;
 
-  /* Secondary Colors (Box Colors) */
-  --secondary-light: #EFE0C8;
-  --secondary: #F3E4C4;
-  --secondary-dark: #E8D4AA;
+  /* Secondary Colors (card / panel surfaces) */
+  --secondary-light: #2E2520;
+  --secondary: #241C18;
+  --secondary-dark: #3A2F28;
 
-  /* Accent Colors (blue-grey theme) */
-  --accent-light: #a7b3be;
-  --accent: #6c7f93;
-  --accent-dark: #414c58;
+  /* Accent Colors */
+  --accent-light: #B6A695;
+  --accent: #857567;
+  --accent-dark: #6B5D50;
 
   /* Utility Colors */
-  --error: #d32f2f;
-  --success: #388e3c;
-  --warning: #f57c00;
-  --info: #0288d1;
+  --error: #e0674d;
+  --success: #8fb56d;
+  --warning: #f5a623;
+  --info: #5bb0e0;
 
   /* Medal Colors */
-  --gold: #FFD700;
+  --gold: #E0A64E;
   --silver: #C0C0C0;
   --bronze: #CD7F32;
 
+  /* Lines & tints */
+  --line: #3A2F28;
+  --honey-tint: rgba(224, 166, 78, 0.14);
 }
 
 /* Default theme if no data-theme attribute is set */
 :root {
+  /* Fallback core tokens (light) */
+  --wheat: #F4EAD7;
+  --honey: #D99A4E;
+  --crust: #9C5A2C;
+  --olive: #6B6A4B;
+  --char: #33291C;
+  --glow: #FBF3E2;
+  --line: rgba(217, 154, 78, 0.28);
+  --honey-tint: rgba(217, 154, 78, 0.16);
+
+  /* Typography */
+  --font-display: 'Petrona', Georgia, serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
+
   /* Layout variables */
-  --border-radius: 4px;
-  --shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
-  --transition: all 0.3s ease;
-  --container-width: 800px;
+  --border-radius: 12px;
+  --radius-pill: 24px;
+  --shadow: 0 2px 18px rgba(51, 41, 28, 0.10);
+  --shadow-hover: 0 10px 32px rgba(51, 41, 28, 0.17);
+  --transition: all 0.2s ease;
+  --container-width: 1180px;
   --card-width: 400px;
 }

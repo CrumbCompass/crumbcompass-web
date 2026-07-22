@@ -44,8 +44,9 @@
 .auth-error {
   margin: 1rem 0;
   padding: 0.5rem;
-  background-color: rgba(211, 47, 47, 0.1);
+  background-color: rgba(179, 64, 42, 0.1);
   border-radius: var(--border-radius);
+  color: var(--error);
   text-align: center;
 }
 

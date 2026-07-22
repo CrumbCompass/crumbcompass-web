@@ -67,11 +67,11 @@
   
   /* Button animation */
   .btn {
-    transition: transform 0.3s, box-shadow 0.3s;
+    transition: transform 0.2s, box-shadow 0.2s;
   }
-  
+
   .btn:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
   }
   
   /* Ensure navbar and footer don't have animations */
