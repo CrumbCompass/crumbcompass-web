@@ -381,3 +381,7 @@
   0% { transform: rotate(0deg); }
   100% { transform: rotate(360deg); }
 }
+
+.product-actions {
+  margin-top: 16px;
+}
