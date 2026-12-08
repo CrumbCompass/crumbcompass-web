@@ -31,6 +31,7 @@ const ProductProfile = () => {
     formatDate,
   } = useProductProfileViewModel(productId);
 
+  const openReviewModal = () => setIsReviewModalOpen(true);
   const closeReviewModal = () => setIsReviewModalOpen(false);
 
   // Helper to render cookie stars
@@ -127,6 +128,10 @@ const ProductProfile = () => {
           </div>
         ))}
       </div>
+
+          <div className="product-actions">
+            <button type="button" className="btn btn-primary" onClick={openReviewModal}>Write a Review</button>
+          </div>
         </div>
         <div className="product-image-container">
           {product.imageUrl ? (

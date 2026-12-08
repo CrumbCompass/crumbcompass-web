@@ -25,16 +25,18 @@ class UserService extends BaseService {
     return response;
   }
 
-  async updateProfile(userData) {
-    // Use the correct auth endpoint for updating profile
-    const response = await apiClient.patch('/auth/update-profile', userData);
-    return response;
+  // PATCH /users/{id}: owner or admin. userData uses the UserUpdate field names.
+  async updateProfile(userId, userData) {
+    return apiClient.patch(`/users/${userId}`, userData);
   }
 
-  async changePassword(passwordData) {
-    // Add change password functionality
-    const response = await apiClient.post('/auth/change-password', passwordData);
-    return response;
+  // POST /users/{id}/change-password: owner only. The backend checks the current
+  // password and requires the new one to be at least 8 characters.
+  async changePassword(userId, { currentPassword, newPassword }) {
+    return apiClient.post(`/users/${userId}/change-password`, {
+      current_password: currentPassword,
+      new_password: newPassword,
+    });
   }
 
   // Regular user management endpoints (for admin use)
