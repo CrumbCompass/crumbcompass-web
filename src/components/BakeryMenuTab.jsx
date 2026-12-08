@@ -7,18 +7,11 @@ const BakeryMenuTab = ({ bakeryProducts = [], bakeryName = "" }) => {
   
   // Group products by category
   useEffect(() => {
-    const groupedProducts = {};
-    
-    bakeryProducts.forEach(product => {
-      const category = product.category?.name || 
-                      (typeof product.category === 'string' ? product.category : 'Other');
-      
-      if (!groupedProducts[category]) {
-        groupedProducts[category] = [];
-      }
-      
-      groupedProducts[category].push(product);
-    });
+    const groupedProducts = Object.groupBy(
+      bakeryProducts,
+      product => product.category?.name ||
+        (typeof product.category === 'string' ? product.category : 'Other')
+    );
     
     setCategories(groupedProducts);
     

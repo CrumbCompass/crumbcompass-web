@@ -4,7 +4,7 @@ import App from './App';
 import './styles/main.css';
 
 // Performance optimization: Disable React StrictMode in production
-const StrictModeWrapper = process.env.NODE_ENV === 'production' 
+const StrictModeWrapper = import.meta.env.PROD 
   ? React.Fragment
   : React.StrictMode;
 

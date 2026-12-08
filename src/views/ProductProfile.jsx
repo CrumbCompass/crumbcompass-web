@@ -31,7 +31,6 @@ const ProductProfile = () => {
     formatDate,
   } = useProductProfileViewModel(productId);
 
-  const openReviewModal = () => setIsReviewModalOpen(true);
   const closeReviewModal = () => setIsReviewModalOpen(false);
 
   // Helper to render cookie stars

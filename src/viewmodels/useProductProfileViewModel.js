@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import apiClient from '../services/api';
 import productService from '../services/productService';
 import bakeryService from '../services/bakeryService';
 import reviewService from '../services/reviewService';

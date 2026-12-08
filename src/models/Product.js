@@ -159,7 +159,7 @@ export const ProductUtils = {
    * Works with both camelCase and snake_case properties
    */
   sortByRating(products, ascending = false) {
-    return [...products].sort((a, b) => {
+    return products.toSorted((a, b) => {
       const aRating = a.averageRating ?? a.average_rating ?? 0;
       const bRating = b.averageRating ?? b.average_rating ?? 0;
       return ascending ? aRating - bRating : bRating - aRating;
@@ -171,7 +171,7 @@ export const ProductUtils = {
    * Works with both camelCase and snake_case properties
    */
   sortByPopularity(products, ascending = false) {
-    return [...products].sort((a, b) => {
+    return products.toSorted((a, b) => {
       const aCount = a.reviewCount ?? a.review_count ?? 0;
       const bCount = b.reviewCount ?? b.review_count ?? 0;
       return ascending ? aCount - bCount : bCount - aCount;

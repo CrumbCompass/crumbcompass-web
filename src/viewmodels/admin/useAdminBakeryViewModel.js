@@ -19,7 +19,7 @@ export const useAdminBakeryViewModel = () => {
       const response = await apiClient.get('/bakeries', true);
       const bakeryModels = (response.bakeries || []).map(b => Bakery.fromApiResponse(b));
       setBakeries(bakeryModels);
-    } catch (err) {
+    } catch {
       setError('Failed to fetch bakeries. Please try again.');
       showError('Failed to fetch bakeries.');
     } finally {

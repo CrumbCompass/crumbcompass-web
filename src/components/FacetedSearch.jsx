@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import PropTypes from 'prop-types';
 import apiClient from '../services/api';
 // Import Lucide React icons
@@ -25,7 +25,7 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
   
   // State for tracking loading states and result count
   const [isLoading, setIsLoading] = useState(false);
-  const [resultCount, setResultCount] = useState(0);
+  const [, setResultCount] = useState(0);
   const [isSearching, setIsSearching] = useState(false);
   const [hasSearched, setHasSearched] = useState(initialHasSearched);
   const [validationErrors, setValidationErrors] = useState({});
@@ -391,7 +391,7 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
   const sortResults = (results, sortBy) => {
     switch (sortBy) {
       case 'rating':
-        return [...results].sort((a, b) => {
+        return results.toSorted((a, b) => {
           const aRating = a.average_rating || 0;
           const bRating = b.average_rating || 0;
     
@@ -404,13 +404,13 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
           return bRating - aRating;
         });
       case 'popular':
-        return [...results].sort((a, b) => {
+        return results.toSorted((a, b) => {
           const aReviews = a.review_count || 0;
           const bReviews = b.review_count || 0;
           return bReviews - aReviews;
         });
       case 'newest':
-        return [...results].sort((a, b) => {
+        return results.toSorted((a, b) => {
           const aDate = new Date(a.created_at || 0);
           const bDate = new Date(b.created_at || 0);
           return bDate - aDate;

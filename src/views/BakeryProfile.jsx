@@ -5,7 +5,6 @@ import CookieRating from '../components/CookieRatingComponent';
 import ReviewModal from '../components/ReviewModal';
 import bakeryLogo from '../assets/bageri-logo.jpeg';
 import bakeryHeader from '../assets/storefront.webp';
-import apiClient from '../services/api';
 import BakeryMenuTab from '../components/BakeryMenuTab';
 
 const BakeryProfile = () => {
@@ -96,17 +95,6 @@ const BakeryProfile = () => {
         ))}
       </div>
     );
-  };
-
-  // Mock opening hours
-  const openingHours = {
-    monday: "7:00 - 19:00",
-    tuesday: "7:00 - 19:00",
-    wednesday: "7:00 - 19:00",
-    thursday: "7:00 - 19:00",
-    friday: "7:00 - 19:00",
-    saturday: "7:00 - 19:00",
-    sunday: "7:00 - 18:00"
   };
 
   const ratings = bakeryStats?.ratings || {

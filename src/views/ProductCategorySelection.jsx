@@ -1,5 +1,4 @@
 import { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
 import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
 import artCardamom from '../assets/cat-cardamom.webp';
 import artKanelsnegl from '../assets/cat-kanelsnegl.webp';

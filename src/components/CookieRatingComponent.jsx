@@ -52,7 +52,7 @@ const CookieRating = ({
     
     // Convert to backend scale (1-10) and pass to handler
     const backendRating = newRating * 2;
-    onChange(backendRating);
+    onChange?.(backendRating);
   }, [onChange, disabled]);
 
   return (
@@ -113,7 +113,7 @@ const CookieRating = ({
 
 CookieRating.propTypes = {
   rating: PropTypes.number,
-  onChange: PropTypes.func.isRequired,
+  onChange: PropTypes.func, // optional: read-only displays (e.g. bakery profile) pass disabled and no handler
   max: PropTypes.number,
   disabled: PropTypes.bool,
   showValue: PropTypes.bool
