@@ -121,15 +121,16 @@ const ReviewModal = ({
       }
       
       const response = await apiClient.get(endpoint);
-      console.log('Search response:', response);
-      
-      // Handle response data based on the review type
+
+      // Both search endpoints return a plain list; accept the old wrapped shape too.
+      const asList = (data, key) => (Array.isArray(data) ? data : data?.[key] || []);
+
       let results = [];
       if (reviewType === 'bakery') {
-        results = response.bakeries || [];
+        results = asList(response, 'bakeries');
       } else {
         // For products, we need additional information about their bakeries
-        let products = response.products || [];
+        let products = asList(response, 'products');
         
         // First, check if we have the expected data structure
         const needsBakeryDetails = products.some(p => p.bakeryId && (!p.bakery || !p.bakery.name));
