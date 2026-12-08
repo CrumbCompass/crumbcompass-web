@@ -17,26 +17,15 @@ const BakeryReviewList = ({ reviews, updateReview, updateCallback }) => {
     }));
   };
 
-  const onDelete = async (id) => {
-    try {
-      if (!id) {
-        console.error("Missing review ID for deletion");
-        return;
-      }
-
-      const options = {
-        method: "DELETE",
-      };
-      const response = await fetch(`http://127.0.0.1:5000/bakeryreviews/delete/${id}`, options);
-      if (response.status === 200) {
-        if (typeof updateCallback === 'function') {
-          updateCallback();
-        }
-      } else {
-        console.error("Failed to delete review:", await response.text());
-      }
-    } catch (error) {
-      console.error("Error deleting review:", error);
+  // Deletion (confirm prompt + API call + refresh) lives in the view model,
+  // passed in as updateCallback; this list only reports which row was clicked.
+  const onDelete = (id) => {
+    if (!id) {
+      console.error("Missing review ID for deletion");
+      return;
+    }
+    if (typeof updateCallback === 'function') {
+      updateCallback(id);
     }
   };
 
