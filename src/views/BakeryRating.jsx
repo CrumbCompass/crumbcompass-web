@@ -9,7 +9,6 @@ const BakeryRating = () => {
     handleRatingChange,
     handleCommentsChange,
     handleSubmit,
-    goToNextStep
   } = useBakeryRatingViewModel();
   
   return (

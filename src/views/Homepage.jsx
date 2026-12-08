@@ -8,7 +8,6 @@ const HomePage = () => {
     topBakeries,
     loading: topBakeriesLoading,
     getBakeryDescription,
-    getBakeryRating,
   } = useHomeViewModel();
 
   const {
@@ -20,8 +19,6 @@ const HomePage = () => {
     hasSearched
   } = useFacetedSearchViewModel();
 
-  // Determine what to display: search results or top bakeries
-  const displayItems = hasSearched ? searchResults : topBakeries;
   const isLoading = searchResultsLoading || topBakeriesLoading;
 
   // Helper function to get proper bakery rating

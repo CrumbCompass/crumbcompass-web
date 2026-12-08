@@ -5,7 +5,7 @@ import { User, Plus } from 'lucide-react';
 import ReviewModal from './ReviewModal';
 
 const NavBar = () => {
-  const { currentUser, logout } = useUser();
+  const { currentUser } = useUser();
   const location = useLocation();
   const navigate = useNavigate();
   const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);

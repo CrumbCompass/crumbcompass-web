@@ -59,7 +59,7 @@ export const useAdminDashboardViewModel = () => {
           list.slice(0, 3).map(r => ({
             type,
             time: r.created_at,
-            text: `New review for \"${map.get(r[idKey]) || 'Unknown'}\"`
+            text: `New review for "${map.get(r[idKey]) || 'Unknown'}"`
           }));
 
         const recent = [

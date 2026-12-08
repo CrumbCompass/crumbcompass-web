@@ -1,4 +1,4 @@
-import { useState, useCallback, useEffect, useMemo } from 'react';
+import { useState, useCallback, useEffect } from 'react';
 import apiClient from '../services/api';
 
 // Simple debounce utility
@@ -29,7 +29,7 @@ export const useFacetedSearchViewModel = () => {
   
   // Track available filter options
   const [availableCategories, setAvailableCategories] = useState([]);
-  const [availableProducts, setAvailableProducts] = useState([]);
+  const [availableProducts] = useState([]);
   const [availablePriceRanges, setAvailablePriceRanges] = useState([]);
   const [availableRatings, setAvailableRatings] = useState([]);
 
@@ -41,7 +41,7 @@ export const useFacetedSearchViewModel = () => {
       
       try {
         // Fetch initial data
-        const [bakeryResponse, productResponse] = await Promise.all([
+        const [, productResponse] = await Promise.all([
           apiClient.get('/bakeries', true),
           apiClient.get('/products', true)
         ]);
@@ -70,7 +70,7 @@ export const useFacetedSearchViewModel = () => {
           { value: "1", label: "1+", minRating: 1 }
         ]);
         
-      } catch (err) {
+      } catch {
         setError('Failed to load data. Please try again.');
       } finally {
         setIsLoading(false);
@@ -147,7 +147,7 @@ export const useFacetedSearchViewModel = () => {
             
             // Update result
             result[index] = bakeryWithStats;
-          } catch (error) {
+          } catch {
             // Keep original bakery data if error occurs
           }
         })
@@ -169,7 +169,7 @@ export const useFacetedSearchViewModel = () => {
         
         // Show all matching results with stats
         setResults(enhancedResults);
-      } catch (error) {
+      } catch {
         // Still set the original results if there's an error fetching stats
         setResults(results);
         setSearched(true);

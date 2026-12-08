@@ -63,12 +63,9 @@ const Admin = () => {
     currentUser,
     logout,
     navigate,
-    showWarning,
     loading,
     stats,
     recentActivity,
-    createMockAdminUser,
-    proceedAnyway,
     formatDate
   } = useAdminDashboardViewModel();
   
