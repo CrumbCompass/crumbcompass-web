@@ -19,6 +19,7 @@ const BakeryRating = lazy(() => import('./views/BakeryRating'));
 const AdminDashboard = lazy(() => import('./views/AdminDashboard'));
 const Login = lazy(() => import('./views/Login'));
 const SignUp = lazy(() => import('./views/SignUp'));
+const ForgotPassword = lazy(() => import('./views/ForgotPassword'));
 const BakeryRankings = lazy(() => import('./views/BakeryRankings'));
 const ProductRankings = lazy(() => import('./views/ProductRankings'));
 const ProductCategorySelection = lazy(() => import('./views/ProductCategorySelection'));
@@ -67,6 +68,7 @@ function App() {
                       <Route path="/bakery-rating" element={<BakeryRating />} />
                       <Route path="/login" element={<Login />} />
                       <Route path="/signup" element={<SignUp />} />
+                      <Route path="/forgot-password" element={<ForgotPassword />} />
                       <Route path="/profile" element={<UserProfile />} />
                       <Route path="/bakery-rankings" element={<BakeryRankings />} />
                       <Route path="/product-categories" element={<ProductCategorySelection />} />

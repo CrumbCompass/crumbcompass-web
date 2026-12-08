@@ -196,6 +196,8 @@ const BakeryForm = ({ bakery = {}, onSubmit, onCancel, isSubmitting = false }) =
           type="text"
           id="zipCode"
           name="zipCode"
+          autoComplete="postal-code"
+          inputMode="numeric"
           value={formData.zipCode}
           onChange={handleChange}
           onBlur={() => setTouched(prev => ({ ...prev, zipCode: true }))}
