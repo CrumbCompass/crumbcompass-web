@@ -1,8 +1,5 @@
 import { useState, useEffect, useCallback } from 'react';
 import apiClient from '../services/api';
-import bakeryService from '../services/bakeryService';
-import reviewService from '../services/reviewService';
-import productService from '../services/productService';
 import { Bakery } from '../models/Bakery';
 import { Product } from '../models/Product';
 import { BakeryReview } from '../models/Review';
@@ -132,8 +129,8 @@ export const useBakeryProfileViewModel = (bakeryName) => {
       return [];
     }
 
-    return [...bakeryProducts]
-      .sort((a, b) => {
+    return bakeryProducts
+      .toSorted((a, b) => {
         const ratingA = a.rating || a.average_rating || 0;
         const ratingB = b.rating || b.average_rating || 0;
         return ratingB - ratingA;

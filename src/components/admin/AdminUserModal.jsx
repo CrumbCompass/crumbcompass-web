@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Button from "../Button";
 
@@ -13,7 +13,7 @@ const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) =
   });
   
   const [errors, setErrors] = useState({});
-  const [touched, setTouched] = useState({});
+  const [, setTouched] = useState({});
 
   // Initialize form with user data when provided
   useEffect(() => {

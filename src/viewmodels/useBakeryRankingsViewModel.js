@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import apiClient from '../services/api';
 import { Bakery } from '../models/Bakery';
 
@@ -12,12 +12,12 @@ export const useBakeryRankingsViewModel = () => {
   const [selectedRating, setSelectedRating] = useState('');
   
   // Pagination state
-  const [pageSize, setPageSize] = useState(25);
+  const [pageSize] = useState(25);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(false);
 
   // Create a cache for bakery stats to avoid redundant API calls
-  const [statsCache, setStatsCache] = useState({});
+  const [, setStatsCache] = useState({});
 
   // Fetch bakery stats in bulk rather than individually
   const fetchBakeriesWithStats = useCallback(async () => {
@@ -105,7 +105,7 @@ export const useBakeryRankingsViewModel = () => {
 
   // Separate sorting function for reuse
   const sortBakeriesByRating = (bakeriesList) => {
-    return [...bakeriesList].sort((a, b) => {
+    return bakeriesList.toSorted((a, b) => {
       const ratingA = a.average_rating || 0;
       const ratingB = b.average_rating || 0;
       

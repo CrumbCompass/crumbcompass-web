@@ -17,7 +17,7 @@ export const useAdminUserViewModel = () => {
     try {
       const response = await apiClient.get('/users', true);
       setUsers(response.users || []);
-    } catch (err) {
+    } catch {
       setError('Failed to fetch users. Please try again.');
       showError('Failed to fetch users.');
     } finally {

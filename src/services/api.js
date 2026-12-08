@@ -18,7 +18,7 @@ class ApiClient {
     this.tokenKey = 'access_token';
     this.refreshTokenKey = 'refresh_token';
     this.defaultTimeout = options.timeout || 30000; // 30 seconds default
-    this.enableLogging = options.logging ?? process.env.NODE_ENV !== 'production';
+    this.enableLogging = options.logging ?? !import.meta.env.PROD;
     this.pendingRequests = new Map();
     this.refreshPromise = null;
     
