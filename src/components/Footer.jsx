@@ -28,12 +28,12 @@ const Footer = () => {
           <div className="cc-ft-h">Connect</div>
           <ul className="cc-ft-ul">
             <li>
-              <a href="mailto:crumbcompass@gmail.com" aria-label="Email">
+              <a href="mailto:crumbcompass@gmail.com">
                 <Mail className="cc-ft-icon" /> crumbcompass@gmail.com
               </a>
             </li>
             <li>
-              <a href="https://instagram.com/crumbcompass" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <a href="https://instagram.com/crumbcompass" target="_blank" rel="noopener noreferrer">
                 <Instagram className="cc-ft-icon" /> @crumbcompass
               </a>
             </li>

@@ -29,7 +29,7 @@ const PrivacyPolicy = () => {
         <h2>Data Controller</h2>
         <p>
           <strong>CrumbCompass</strong> is not a juridical entity.
-          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="s235437@student.dtu.dk">rachid.moutiq@dtu.dk</a>.
+          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:rachid.moutiq@dtu.dk">rachid.moutiq@dtu.dk</a>.
         </p>
 
         {/* Breach Notification */}

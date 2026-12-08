@@ -32,7 +32,8 @@ select {
 input:focus,
 textarea:focus,
 select:focus {
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
 }
@@ -136,7 +137,7 @@ textarea.success {
   justify-content: center;
   gap: 6px;
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   font-weight: 700;
   padding: 0.8rem 2rem;
   border: none;
@@ -193,7 +194,8 @@ textarea.success {
 .search-bar input:focus {
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
 }
 
 .search-icon {
@@ -248,7 +250,8 @@ textarea.success {
 .admin-search-input:focus {
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
 }
 
 /* Enhanced textarea container for character count display */

@@ -34,7 +34,7 @@
 
 .review-type-button.active {
   background: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 /* Search Section */
@@ -64,7 +64,8 @@
 }
 
 .search-input:focus {
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
 }
@@ -376,7 +377,7 @@
 
 .review-type-button.active {
   background: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 /* Search input styling */
@@ -395,7 +396,8 @@
 }
 
 .search-input:focus {
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
 }

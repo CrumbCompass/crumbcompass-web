@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useId } from 'react';
 import PropTypes from 'prop-types';
 import { Search, X, Filter } from 'lucide-react';
 
@@ -104,14 +104,16 @@ const FilterInput = ({
   label = "Filter",
   disabled = false
 }) => {
+  const selectId = useId();
   return (
     <div className="filter-input-container">
-      <label className="filter-input-label">
+      <label className="filter-input-label" htmlFor={selectId}>
         <Filter size={16} className="filter-input-icon" />
         {label}
       </label>
       <div className="select-wrapper">
         <select
+          id={selectId}
           value={value}
           onChange={onChange}
           disabled={disabled}

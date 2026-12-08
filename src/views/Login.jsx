@@ -18,7 +18,7 @@ const Login = () => {
   return (
     <div className="container">
       <div className="card">
-        <h2>Login</h2>
+        <h1>Login</h1>
         <p>Enter credentials to review</p>
 
         <form className="login-form" onSubmit={handleSubmit}>

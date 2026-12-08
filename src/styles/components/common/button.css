@@ -20,7 +20,7 @@
   margin-left: auto;
   margin-right: auto;
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .btn:hover {
@@ -33,7 +33,7 @@
 /* Button Types */
 .btn-primary {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .btn-primary:hover {
@@ -57,7 +57,7 @@
 
 .btn-secondary:hover {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   transform: translateY(-1px);
   box-shadow: var(--shadow);
 }
@@ -106,7 +106,7 @@
 
 .login-button {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   padding: 0.55rem 1.25rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -159,7 +159,7 @@
 
 .start-review-btn {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   font-size: 1.05rem;
   padding: 0.8rem 2rem;
   letter-spacing: 0.01em;

@@ -24,7 +24,7 @@ const ForgotPassword = () => {
   return (
     <div className="container">
       <div className="card">
-        <h2>Reset your password</h2>
+        <h1>Reset your password</h1>
 
         {status === 'sent' ? (
           <div className="login-form">

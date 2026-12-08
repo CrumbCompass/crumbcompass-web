@@ -60,11 +60,16 @@ const BookTab = () => {
 
   return (
     <>
-      <div className="book-tab">
+      <aside className="book-tab" aria-label="Site tools">
         <div className="book-tab-content">
           <div className="theme-section">
-              <button onClick={toggleTheme} className="theme-button">
-                  {theme === 'light' ? <Sun size={24} /> : <Moon size={24} />}
+              <button
+                type="button"
+                onClick={toggleTheme}
+                className="theme-button"
+                aria-label={theme === 'light' ? 'Light theme, switch to dark' : 'Dark theme, switch to light'}
+              >
+                  {theme === 'light' ? <Sun size={24} aria-hidden="true" /> : <Moon size={24} aria-hidden="true" />}
                       <span className="theme-label">{theme === 'light' ? 'Light' : 'Dark'}</span>
               </button>
           </div>
@@ -72,13 +77,17 @@ const BookTab = () => {
           <div className="divider"></div>
           
           <div className="bug-section">
-              <a href="mailto:crumbcompass@gmail.com?subject=[Bug Report]" className="bug-button">
-                  <Bug size={24} />
+              <a
+                href="mailto:crumbcompass@gmail.com?subject=[Bug Report]"
+                className="bug-button"
+                aria-label="Report a bug by email"
+              >
+                  <Bug size={24} aria-hidden="true" />
                       <span className="bug-label">Report</span>
               </a>
           </div>
         </div>
-      </div>
+      </aside>
       
       {/* Using Notification component with info type */}
       <Notification
