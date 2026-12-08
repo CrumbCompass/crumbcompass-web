@@ -52,6 +52,7 @@
 @import 'views/userprofile/reviewcard.css';
 
 /* Shared styles */
+@import 'shared/modal.css';
 @import 'shared/review-modal.css';
 @import 'shared/notification.css';
 @import 'shared/footer.css';
