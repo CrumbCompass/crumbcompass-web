@@ -383,5 +383,11 @@
 }
 
 .product-actions {
+  display: flex;
+  justify-content: flex-start;
   margin-top: 16px;
+}
+
+.product-actions .btn {
+  margin: 0;
 }
