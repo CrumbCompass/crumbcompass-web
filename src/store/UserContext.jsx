@@ -31,26 +31,21 @@ export const UserProvider = ({ children }) => {
     }
   }, []);
 
+  // Keep both tokens: api.js uses the refresh token to renew an expired access token.
+  const storeTokens = ({ access_token, refresh_token }) => {
+    if (access_token) localStorage.setItem('access_token', access_token);
+    if (refresh_token) localStorage.setItem('refresh_token', refresh_token);
+  };
+
   const login = useCallback(async (email, password) => {
     setIsLoading(true);
     setError(null);
     try {
-      console.log('Attempting login for user:', email);
+      // Backend schema UserLogin is { email, password }. Never log the password.
+      const response = await apiClient.post('/auth/login', { email, password });
 
-      // Create a payload that matches the backend's expected format
-      // The backend expects 'username' not 'email'
-      const payload = {
-        username: email, // Use email as username since Login.jsx collects email
-        password: password
-      };
-      
-      console.log('Sending login payload:', payload);
-      const response = await apiClient.post('/auth/login', payload);
-
-      const { access_token, user } = response;
-
-      console.log('Login successful, received token:', !!access_token);
-      localStorage.setItem('access_token', access_token);
+      const { user } = response;
+      storeTokens(response);
       setCurrentUser(User.fromApiResponse(user));
       return User.fromApiResponse(user);
     } catch (err) {
@@ -72,10 +67,8 @@ export const UserProvider = ({ children }) => {
       // Use apiClient directly without creating a new User instance
       const response = await apiClient.post('/auth/register', userData);
   
-      const { access_token, user: registeredUser } = response;
-  
-      console.log('Registration successful, received token:', !!access_token);
-      localStorage.setItem('access_token', access_token);
+      const { user: registeredUser } = response;
+      storeTokens(response);
       setCurrentUser(User.fromApiResponse(registeredUser));
       return User.fromApiResponse(registeredUser);
     } catch (err) {
@@ -102,8 +95,12 @@ export const UserProvider = ({ children }) => {
   }, []);
 
   const logout = useCallback(() => {
-    console.log('Logging out user, removing access token');
+    // Revoke the session server-side (best effort), then forget it locally.
+    if (localStorage.getItem('access_token')) {
+      apiClient.post('/auth/logout', {}).catch(() => {});
+    }
     localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
     setCurrentUser(null);
   }, []);
 
