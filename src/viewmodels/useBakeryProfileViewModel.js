@@ -46,7 +46,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
           // Use search endpoint as last resort
           if (!match) {
             const searchResp = await apiClient.get(
-              `/bakeries/search?q=${encodeURIComponent(bakeryName.replace(/-/g, ' '))}`,
+              `/bakeries?search=${encodeURIComponent(bakeryName.replace(/-/g, ' '))}`,
               true
             );
             match = (Array.isArray(searchResp) ? searchResp : (searchResp?.bakeries || []))[0];
@@ -62,7 +62,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
           apiClient.get(`/bakeries/${bakeryId}`, true),
           apiClient.get(`/bakeries/${bakeryId}/stats`, true),
           apiClient.get(`/bakeries/${bakeryId}/products`, true),
-          apiClient.get(`/bakeryreviews/bakery/${bakeryId}`, true)
+          apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true)
         ]);
 
         if (cancelled) return;
@@ -80,7 +80,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
           products.map(async (product) => {
             try {
               // Fetch product reviews
-              const reviewsResponse = await apiClient.get(`/productreviews/product/${product.id}`, true);
+              const reviewsResponse = await apiClient.get(`/reviews/product/product/${product.id}`, true);
               const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
               
               // Calculate average rating if there are reviews

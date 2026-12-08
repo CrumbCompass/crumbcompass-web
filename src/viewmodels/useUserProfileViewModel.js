@@ -87,7 +87,7 @@ export const useUserProfileViewModel = () => {
       setLoading(true);
       
       // Call the API to update the user profile
-      const updatedUser = await apiClient.patch(`/users/update/${currentUser.id}`, {
+      const updatedUser = await apiClient.patch(`/users/${currentUser.id}`, {
         username: userInfo.username,
         email: userInfo.email
       });

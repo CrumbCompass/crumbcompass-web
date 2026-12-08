@@ -34,7 +34,7 @@ class ProductService extends BaseService {
   }
   
   async getAllSubcategories() {
-    const response = await apiClient.get(`/categories/subcategories`, true);
+    const response = await apiClient.get(`/categories/subcategories/all`, true);
     return response;
   }
   
@@ -45,42 +45,42 @@ class ProductService extends BaseService {
 
   // Create a new category 
   async createCategory(categoryData) {
-    const response = await apiClient.post(`/categories/create`, categoryData);
+    const response = await apiClient.post(`/categories`, categoryData);
     return response;
   }
 
   // Update an existing category
   async updateCategory(categoryId, categoryData) {
-    const response = await apiClient.patch(`/categories/update/${categoryId}`, categoryData);
+    const response = await apiClient.patch(`/categories/${categoryId}`, categoryData);
     return response;
   }
 
   // Delete a category
   async deleteCategory(categoryId) {
-    const response = await apiClient.delete(`/categories/delete/${categoryId}`);
+    const response = await apiClient.delete(`/categories/${categoryId}`);
     return response;
   }
 
   // Create a new subcategory
   async createSubcategory(subcategoryData) {
-    const response = await apiClient.post(`/categories/subcategories/create`, subcategoryData);
+    const response = await apiClient.post(`/categories/subcategories`, subcategoryData);
     return response;
   }
 
   // Update an existing subcategory
   async updateSubcategory(subcategoryId, subcategoryData) {
-    const response = await apiClient.patch(`/categories/subcategories/update/${subcategoryId}`, subcategoryData);
+    const response = await apiClient.patch(`/categories/subcategories/${subcategoryId}`, subcategoryData);
     return response;
   }
 
   // Delete a subcategory
   async deleteSubcategory(subcategoryId) {
-    const response = await apiClient.delete(`/categories/subcategories/delete/${subcategoryId}`);
+    const response = await apiClient.delete(`/categories/subcategories/${subcategoryId}`);
     return response;
   }
 
   async searchProducts(query) {
-    const response = await apiClient.get(`${this.endpoint}/search?q=${query}`, true);
+    const response = await apiClient.get(`${this.endpoint}/search/?q=${encodeURIComponent(query)}`, true);
     return response;
   }
 

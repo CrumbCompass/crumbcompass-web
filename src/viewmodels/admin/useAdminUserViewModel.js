@@ -61,11 +61,11 @@ export const useAdminUserViewModel = () => {
     try {
       if (currentUser?.id) {
         // Update
-        await apiClient.patch(`/users/update/${currentUser.id}`, userData);
+        await apiClient.patch(`/users/${currentUser.id}`, userData);
         showSuccess('User updated successfully!');
       } else {
         // Create
-        await apiClient.post('/users/create', userData);
+        await apiClient.post('/users', userData);
         showSuccess('User created successfully!');
       }
       
@@ -89,7 +89,7 @@ export const useAdminUserViewModel = () => {
         throw new Error('User ID is required for deletion');
       }
       
-      await apiClient.delete(`/users/delete/${id}`, false);
+      await apiClient.delete(`/users/${id}`, false);
       showSuccess('User deleted successfully!');
       await fetchUsers();
     } catch (err) {

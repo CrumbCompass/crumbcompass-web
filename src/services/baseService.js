@@ -16,17 +16,17 @@ export class BaseService {
   }
 
   async create(data) {
-    const response = await apiClient.post(`${this.endpoint}/create`, data);
+    const response = await apiClient.post(this.endpoint, data);
     return response;
   }
 
   async update(id, data) {
-    const response = await apiClient.patch(`${this.endpoint}/update/${id}`, data);
+    const response = await apiClient.patch(`${this.endpoint}/${id}`, data);
     return response;
   }
 
   async delete(id) {
-    const response = await apiClient.delete(`${this.endpoint}/delete/${id}`);
+    const response = await apiClient.delete(`${this.endpoint}/${id}`);
     return response;
   }
 }
