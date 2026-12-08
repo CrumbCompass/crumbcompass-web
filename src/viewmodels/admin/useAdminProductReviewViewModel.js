@@ -31,7 +31,7 @@ export const useAdminProductReviewViewModel = () => {
     try {
       // Fetch reviews, products, and users in parallel without caching for fresh data
       const [reviewsResponse, productsResponse, usersResponse] = await Promise.all([
-        apiClient.get('/productreviews', false), // Don't use cache for reviews
+        apiClient.get('/reviews/product', false), // Don't use cache for reviews
         apiClient.get('/products', true),
         apiClient.get('/users', true)
       ]);
@@ -138,11 +138,11 @@ export const useAdminProductReviewViewModel = () => {
     try {
       if (currentReview?.id) {
         // Update
-        await apiClient.patch(`/productreviews/update/${currentReview.id}`, reviewData, false);
+        await apiClient.patch(`/reviews/product/${currentReview.id}`, reviewData, false);
         showSuccess('Review updated successfully!');
       } else {
         // Create
-        await apiClient.post('/productreviews/create', reviewData, false);
+        await apiClient.post('/reviews/product', reviewData, false);
         showSuccess('Review created successfully!');
       }
       
@@ -164,7 +164,7 @@ export const useAdminProductReviewViewModel = () => {
 
     setIsLoading(true);
     try {
-      await apiClient.delete(`/productreviews/delete/${id}`, false);
+      await apiClient.delete(`/reviews/product/${id}`, false);
       showSuccess('Review deleted successfully!');
       await fetchReviews(1, false); // Reset to first page after deletion
     } catch (err) {

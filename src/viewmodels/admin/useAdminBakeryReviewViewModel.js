@@ -31,7 +31,7 @@ export const useAdminBakeryReviewViewModel = () => {
     try {
       // Fetch reviews, bakeries, and users in parallel
       const [reviewsResponse, bakeriesResponse, usersResponse] = await Promise.all([
-        apiClient.get('/bakeryreviews', false), // Fetch fresh data, don't use cache
+        apiClient.get('/reviews/bakery', false), // Fetch fresh data, don't use cache
         apiClient.get('/bakeries', true),
         apiClient.get('/users', true)
       ]);
@@ -138,11 +138,11 @@ export const useAdminBakeryReviewViewModel = () => {
     try {
       if (currentReview?.id) {
         // Update
-        await apiClient.patch(`/bakeryreviews/update/${currentReview.id}`, reviewData, false);
+        await apiClient.patch(`/reviews/bakery/${currentReview.id}`, reviewData, false);
         showSuccess('Review updated successfully!');
       } else {
         // Create
-        await apiClient.post('/bakeryreviews/create', reviewData, false);
+        await apiClient.post('/reviews/bakery', reviewData, false);
         showSuccess('Review created successfully!');
       }
       
@@ -164,7 +164,7 @@ export const useAdminBakeryReviewViewModel = () => {
 
     setIsLoading(true);
     try {
-      await apiClient.delete(`/bakeryreviews/delete/${id}`, false);
+      await apiClient.delete(`/reviews/bakery/${id}`, false);
       showSuccess('Review deleted successfully!');
       await fetchReviews(1, false); // Reset to first page after deletion
     } catch (err) {

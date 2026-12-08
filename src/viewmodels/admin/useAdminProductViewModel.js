@@ -105,10 +105,10 @@ const useAdminProductViewModel = () => {
 
       if (!currentProduct?.id) {
         const { id, ...dataWithoutId } = validData;
-        await apiClient.post('/products/create', dataWithoutId, false);
+        await apiClient.post('/products', dataWithoutId, false);
         showSuccess('Product created successfully!');
       } else {
-        await apiClient.patch(`/products/update/${currentProduct.id}`, validData, false);
+        await apiClient.patch(`/products/${currentProduct.id}`, validData, false);
         showSuccess('Product updated successfully!');
       }
       
@@ -131,7 +131,7 @@ const useAdminProductViewModel = () => {
 
     setIsLoading(true);
     try {
-      await apiClient.delete(`/products/delete/${id}`, false);
+      await apiClient.delete(`/products/${id}`, false);
       showSuccess('Product deleted successfully!');
       await fetchProducts();
     } catch (err) {

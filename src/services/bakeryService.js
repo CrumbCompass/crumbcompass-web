@@ -17,7 +17,7 @@ class BakeryService extends BaseService {
   }
 
   async searchBakeries(query) {
-    const response = await apiClient.get(`${this.endpoint}/search?q=${query}`, true);
+    const response = await apiClient.get(`${this.endpoint}?search=${encodeURIComponent(query)}`, true);
     return response;
   }
 

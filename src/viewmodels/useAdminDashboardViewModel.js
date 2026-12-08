@@ -32,8 +32,8 @@ export const useAdminDashboardViewModel = () => {
         const endpoints = [
           { key: 'bakeries', path: '/bakeries' },
           { key: 'products', path: '/products' },
-          { key: 'bakeryReviews', path: '/bakeryreviews' },
-          { key: 'productReviews', path: '/productreviews' },
+          { key: 'bakeryReviews', path: '/reviews/bakery' },
+          { key: 'productReviews', path: '/reviews/product' },
           { key: 'users', path: '/users' }
         ];
 

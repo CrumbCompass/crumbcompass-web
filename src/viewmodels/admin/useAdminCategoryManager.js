@@ -80,11 +80,11 @@ export const useAdminCategoryManager = () => {
       
       if (categoryData.id) {
         // Update existing category
-        await apiClient.patch(`/categories/update/${categoryData.id}`, payload);
+        await apiClient.patch(`/categories/${categoryData.id}`, payload);
         showSuccess('Category updated successfully');
       } else {
         // Create new category
-        await apiClient.post('/categories/create', payload);
+        await apiClient.post('/categories', payload);
         showSuccess('Category created successfully');
       }
       
@@ -113,12 +113,12 @@ export const useAdminCategoryManager = () => {
       if (subcategoryData.id) {
         // Update existing subcategory
         console.log("Updating subcategory:", subcategoryData.id);
-        await apiClient.patch(`/categories/subcategories/update/${subcategoryData.id}`, payload);
+        await apiClient.patch(`/categories/subcategories/${subcategoryData.id}`, payload);
         showSuccess('Subcategory updated successfully');
       } else {
         // Create new subcategory
         console.log("Creating new subcategory");
-        await apiClient.post('/categories/subcategories/create', payload);
+        await apiClient.post('/categories/subcategories', payload);
         showSuccess('Subcategory created successfully');
       }
       
@@ -137,7 +137,7 @@ export const useAdminCategoryManager = () => {
       setLoading(true);
       
       // Delete the category
-      await apiClient.delete(`/categories/delete/${categoryId}`);
+      await apiClient.delete(`/categories/${categoryId}`);
       showSuccess('Category deleted successfully');
       
       // Update state after successful deletion
@@ -174,7 +174,7 @@ export const useAdminCategoryManager = () => {
       console.log("Deleting subcategory:", subcategory);
       
       // Delete the subcategory
-      await apiClient.delete(`/categories/subcategories/delete/${subcategory.id}`);
+      await apiClient.delete(`/categories/subcategories/${subcategory.id}`);
       showSuccess('Subcategory deleted successfully');
       
       // Update state after successful deletion
