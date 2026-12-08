@@ -75,7 +75,7 @@
 .cookie.full {
   opacity: 1;
   filter: grayscale(0%);
-  color: var(--primary);
+  color: var(--honey-text);
 }
 
 /* Half state */
@@ -91,7 +91,7 @@
   top: 0;
   width: 50%;
   overflow: hidden;
-  color: var(--primary);
+  color: var(--honey-text);
 }
 
 .cookie.half::after {
@@ -118,12 +118,13 @@
 
 /* Disabled state */
 .cookie-rating-container.disabled {
-  opacity: 0.7;
   cursor: not-allowed;
 }
 
+/* Dim only the cookies, so the numeric value keeps AA contrast */
 .cookie-rating-container.disabled .cookie-rating {
   cursor: not-allowed;
+  opacity: 0.7;
 }
 
 .cookie-rating-container.disabled .cookie-wrapper {

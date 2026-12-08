@@ -12,7 +12,7 @@
   gap: 0.7rem;
   justify-content: center;
   align-items: stretch;
-  background: #fff;
+  background: var(--surface);
   border: 1.5px solid rgba(217, 154, 78, 0.45);
   padding: 0.9rem;
   border-radius: 20px;
@@ -62,7 +62,8 @@
 }
 
 .search-dropdown:focus {
-  outline: none;
+  outline: 2px solid var(--crust);
+  outline-offset: 1px;
   border-color: var(--honey);
   box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
 }

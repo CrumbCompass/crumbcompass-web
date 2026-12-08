@@ -6,7 +6,7 @@
 }
 
 .cookie-filled {
-  color: var(--primary);
+  color: var(--honey-text);
   font-size: 1.2rem;
 }
 
@@ -32,7 +32,7 @@
   position: absolute;
   left: -0.15rem; /* Aligns the cookie to the left edge of the container */
   font-size: 1.2rem; /* Matches .cookie-filled and .cookie-empty */
-  color: var(--primary);
+  color: var(--honey-text);
   clip-path: inset(0 50% 0 0); /* Clips the right half of the cookie */
 }
 
@@ -104,7 +104,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  color: var(--honey);
+  color: var(--honey-text);
   margin-bottom: 5px;
 }
 

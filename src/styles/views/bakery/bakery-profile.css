@@ -85,12 +85,12 @@
     font-weight: 700;
     font-size: 1.6rem;
     line-height: 1;
-    color: var(--honey);
+    color: var(--honey-text);
     font-variant-numeric: tabular-nums;
   }
 
   .bakery-rating-stars {
-    color: var(--honey);
+    color: var(--honey-text);
     font-size: 1.2rem;
   }
 
@@ -286,7 +286,7 @@
   }
 
   .popular-item-rating .stars {
-    color: var(--honey);
+    color: var(--honey-text);
   }
 
   /* Reviews section styling */
@@ -317,7 +317,7 @@
     font-size: 2.8rem;
     font-weight: 700;
     line-height: 1;
-    color: var(--honey);
+    color: var(--honey-text);
     font-variant-numeric: tabular-nums;
   }
 
@@ -369,7 +369,7 @@
   }
 
   .star.filled {
-    color: var(--honey);
+    color: var(--honey-text);
   }
 
   .review-text {

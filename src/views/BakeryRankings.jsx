@@ -18,6 +18,7 @@ const BakeryRankings = () => {
     bakeries: [
       {
         name: 'zipCode',
+        label: 'Postal code',
         options: [
           { value: '', label: 'All Postal Codes' },
           { value: '1000-1499', label: '1000-1499 - Copenhagen K (City Center)' },
@@ -37,6 +38,7 @@ const BakeryRankings = () => {
       },
       {
         name: 'rating',
+        label: 'Minimum rating',
         options: [
           { value: '', label: 'All Ratings' },
           { value: '4.5', label: '4.5+' },
@@ -120,7 +122,7 @@ const BakeryRankings = () => {
                     </div>
                   </div>
                   <div className="bakery-details">
-                    <h3>{bakery.name}</h3>
+                    <h2>{bakery.name}</h2>
                     <p className="bakery-location">
                       {bakery.streetName ? `${bakery.streetName} ${bakery.streetNumber || ''}` : ''} 
                       {bakery.zipCode ? `${bakery.streetName ? ', ' : ''}${bakery.zipCode} Copenhagen` : ''}

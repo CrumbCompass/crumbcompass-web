@@ -19,6 +19,14 @@
     linear-gradient(155deg, #FBF3E2 0%, #F4EAD7 42%, #EDD9B8 100%);
 }
 
+/* Dark theme: an espresso veil over the photo so the light text stays readable */
+:root[data-theme="dark"] .cc-hero {
+  background:
+    radial-gradient(ellipse 74% 88% at 50% 42%, rgba(27, 21, 18, 0.86) 0%, rgba(27, 21, 18, 0.62) 55%, rgba(27, 21, 18, 0.3) 78%, rgba(27, 21, 18, 0.15) 100%),
+    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
+    #1B1512;
+}
+
 .cc-hero::before {
   content: '';
   position: absolute;
@@ -129,6 +137,14 @@
   overflow: hidden;
 }
 
+/* Dark theme: fade into the dark glow instead of the light one */
+:root[data-theme="dark"] .cc-promo {
+  background:
+    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, rgba(36, 28, 24, 0.82) 58%, rgba(36, 28, 24, 0.12) 82%, transparent 100%),
+    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
+    var(--glow);
+}
+
 .cc-promo-in {
   padding: clamp(1.75rem, 4vw, 2.6rem);
   max-width: 62%;
@@ -138,6 +154,12 @@
   .cc-promo {
     background:
       linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, rgba(251, 243, 226, 0.35) 100%),
+      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
+      var(--glow);
+  }
+  :root[data-theme="dark"] .cc-promo {
+    background:
+      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, rgba(36, 28, 24, 0.35) 100%),
       url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
       var(--glow);
   }
@@ -168,7 +190,7 @@
 .cc-btn {
   display: inline-block;
   background: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   border: none;
   border-radius: var(--radius-pill);
   padding: 0.7rem 1.7rem;
@@ -197,7 +219,7 @@
 
 .cc-btn-outline:hover {
   background: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .cc-reset {
@@ -231,7 +253,7 @@
 .cc-card {
   display: flex;
   flex-direction: column;
-  background: #fff;
+  background: var(--surface);
   border-radius: var(--border-radius);
   overflow: hidden;
   box-shadow: var(--shadow);

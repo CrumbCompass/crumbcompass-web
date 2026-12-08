@@ -10,7 +10,7 @@
 
 /* Minimalist sticky nav: translucent wheat + blur + honey hairline */
 .cc-nav {
-  background: rgba(244, 234, 215, 0.92);
+  background: var(--nav-bg);
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
   border-bottom: 1px solid var(--line);
@@ -63,7 +63,7 @@
   font-weight: 500;
   color: var(--char);
   text-decoration: none;
-  opacity: 0.66;
+  opacity: 0.82;
   transition: opacity 0.18s ease;
 }
 
@@ -105,7 +105,6 @@
   color: var(--crust);
   text-decoration: none;
   padding: 0.45rem 0.4rem;
-  opacity: 0.9;
   transition: opacity 0.18s ease;
 }
 
@@ -119,7 +118,7 @@
   align-items: center;
   gap: 0.35rem;
   background: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   border: none;
   border-radius: 22px;
   padding: 0.45rem 1.15rem;

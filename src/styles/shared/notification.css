@@ -52,7 +52,7 @@
 
 .notification-warning {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .notification-info {

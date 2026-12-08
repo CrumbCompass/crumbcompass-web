@@ -20,7 +20,7 @@ const CookieBanner = () => {
   if (!isVisible) return null;
   
   return (
-    <div className="cookie-banner">
+    <section className="cookie-banner" aria-label="Cookie notice">
       <div className="cookie-banner-content">
         <p>
           We use necessary cookies and store some data (e.g., IP addresses, email addresses, usernames, and passwords) 
@@ -35,7 +35,7 @@ const CookieBanner = () => {
           </button>
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

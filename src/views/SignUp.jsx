@@ -13,7 +13,7 @@ const SignUp = () => {
   return (
     <div className="container">
       <div className="card">
-        <h2>Create Account</h2>
+        <h1>Create Account</h1>
         <p>Join CrumbCompass to start reviewing bakeries and products</p>
         
                         <form onSubmit={handleSubmit} className="signup-form">
