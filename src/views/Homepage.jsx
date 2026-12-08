@@ -37,7 +37,9 @@ const HomePage = () => {
   };
 
   // Render a single Morning Light bakery card (preserves all data bindings + navigation)
-  const renderBakeryCard = (bakery) => (
+  // The first card image is usually the page's largest paint: load it first.
+  // Cards below the first row load lazily. (React 18 needs lowercase fetchpriority.)
+  const renderBakeryCard = (bakery, index) => (
     <Link
       to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`}
       key={bakery.id}
@@ -45,7 +47,16 @@ const HomePage = () => {
     >
       <div className="cc-card-tile">
         {bakery.imageUrl ? (
-          <img src={bakery.imageUrl} alt={bakery.name} className="cc-card-img" />
+          <img
+            src={bakery.imageUrl}
+            alt={bakery.name}
+            className="cc-card-img"
+            width={400}
+            height={152}
+            decoding="async"
+            loading={index < 3 ? 'eager' : 'lazy'}
+            fetchpriority={index === 0 ? 'high' : undefined}
+          />
         ) : (
           <div className="cc-card-ph" aria-hidden="true"></div>
         )}
@@ -121,7 +132,7 @@ const HomePage = () => {
               </div>
             ) : searchResults.length > 0 ? (
               <div className="cc-grid">
-                {searchResults.map(bakery => renderBakeryCard(bakery))}
+                {searchResults.map((bakery, i) => renderBakeryCard(bakery, i))}
               </div>
             ) : (
               <div className="no-bakeries-message">
@@ -146,7 +157,7 @@ const HomePage = () => {
             ) : topBakeries.length > 0 ? (
               <>
                 <div className="cc-grid">
-                  {topBakeries.map(bakery => renderBakeryCard(bakery))}
+                  {topBakeries.map((bakery, i) => renderBakeryCard(bakery, i))}
                 </div>
 
                 {/* View All Bakeries button */}
