@@ -3,10 +3,10 @@ import { Bug, Sun, Moon, Info } from 'lucide-react';
 import Notification from './SuccessNotification';
 
 const BookTab = () => {
-  const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem('theme');
-    return savedTheme || 'light';
-  });
+  // index.html applies the theme before first paint; read what it chose.
+  const [theme, setTheme] = useState(
+    () => document.documentElement.getAttribute('data-theme') || 'light'
+  );
   
   const [notification, setNotification] = useState({
     message: '',
@@ -41,7 +41,8 @@ const BookTab = () => {
     const newTheme = theme === 'light' ? 'dark' : 'light';
     setTheme(newTheme);
     document.documentElement.setAttribute('data-theme', newTheme);
-    localStorage.setItem('theme', newTheme);
+    document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', newTheme);
+    localStorage.setItem('theme-preference', newTheme); // explicit choice overrides the system
     
     // Show notification when switching to dark mode
     if (newTheme === 'dark') {

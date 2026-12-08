@@ -114,7 +114,13 @@ const BakeryProfile = () => {
       <div className="bakery-header" style={{ backgroundImage: `url(${bakeryImageUrl})` }}>
         <div className="bakery-header-overlay">
           <div className="bakery-logo-container">
-            <img src={bakeryLogoUrl} alt={`${bakery.name} logo`} className="bakery-logo" />
+            <img
+              src={bakeryLogoUrl}
+              alt={`${bakery.name} logo`}
+              className="bakery-logo"
+              width={90}
+              height={90}
+            />
           </div>
         </div>
       </div>

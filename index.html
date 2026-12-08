@@ -4,6 +4,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="color-scheme" content="light dark" />
+  <script>
+    // Apply the theme before first paint (no flash). An explicit choice from the
+    // theme toggle is stored under 'theme-preference'; otherwise follow the system
+    // and keep following it if it changes. Nothing is stored until the user chooses.
+    (function () {
+      var root = document.documentElement;
+      var query = window.matchMedia('(prefers-color-scheme: dark)');
+      var meta = document.querySelector('meta[name="color-scheme"]');
+      function apply(theme) {
+        root.setAttribute('data-theme', theme);
+        if (meta) meta.setAttribute('content', theme);
+      }
+      function stored() {
+        try { return localStorage.getItem('theme-preference'); } catch (e) { return null; }
+      }
+      try { localStorage.removeItem('theme'); } catch (e) { /* old key: always 'light', never a real choice */ }
+      apply(stored() || (query.matches ? 'dark' : 'light'));
+      query.addEventListener('change', function (e) {
+        if (!stored()) apply(e.matches ? 'dark' : 'light');
+      });
+    })();
+  </script>
   <title>CrumbCompass</title>
   <meta name="description" content="Copenhagen's independent bakery guide. Browse bakeries and pastries rated on a cookie scale, so you always know what to bite into next." />
   <meta property="og:title" content="CrumbCompass" />

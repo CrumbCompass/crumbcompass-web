@@ -135,7 +135,14 @@ const ProductProfile = () => {
         </div>
         <div className="product-image-container">
           {product.imageUrl ? (
-            <img src={product.imageUrl} alt={product.name} className="product-image" />
+            <img
+              src={product.imageUrl}
+              alt={product.name}
+              className="product-image"
+              width={200}
+              height={200}
+              fetchpriority="high"
+            />
           ) : (
             <div className="product-image-placeholder"></div>
           )}
@@ -230,6 +237,10 @@ const ProductProfile = () => {
                             src={item.imageUrl}
                             alt={item.name}
                             className="similar-product-image"
+                            width={240}
+                            height={120}
+                            loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="similar-product-img-placeholder"></div>

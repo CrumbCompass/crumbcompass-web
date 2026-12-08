@@ -108,8 +108,12 @@ const BakeryMenuTab = ({ bakeryProducts = [], bakeryName = "" }) => {
                       <div className="product-image">
                         {product.imageUrl ? (
                           <img 
-                            src={product.imageUrl} 
-                            alt={product.name} 
+                            src={product.imageUrl}
+                            alt={product.name}
+                            width={300}
+                            height={180}
+                            loading="lazy"
+                            decoding="async"
                           />
                         ) : (
                           <div className="product-image-placeholder">
