@@ -127,7 +127,7 @@ export const useProductRankingsViewModel = () => {
           const rankingsWithReviews = await Promise.all(
             products.map(async (product, index) => {
               // Fetch reviews for this product
-              const reviewsResponse = await apiClient.get(`/productreviews/product/${product.id}`, true);
+              const reviewsResponse = await apiClient.get(`/reviews/product/product/${product.id}`, true);
               const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
               
               // Calculate average rating

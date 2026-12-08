@@ -9,7 +9,7 @@ class ReviewService extends BaseService {
   // Bakery Reviews
   async getAllBakeryReviews() {
     try {
-      const response = await apiClient.get('/bakeryreviews', true);
+      const response = await apiClient.get('/reviews/bakery', true);
       return response;
     } catch (error) {
       console.error('Error fetching bakery reviews:', error);
@@ -19,7 +19,7 @@ class ReviewService extends BaseService {
 
   async getBakeryReviewsByUser(userId) {
     try {
-      const response = await apiClient.get(`/bakeryreviews/user/${userId}`, true);
+      const response = await apiClient.get(`/reviews/bakery/user/${userId}`, true);
       return response;
     } catch (error) {
       console.error(`Error fetching bakery reviews for user ${userId}:`, error);
@@ -29,7 +29,7 @@ class ReviewService extends BaseService {
   
   async getBakeryReviewsByBakery(bakeryId) {
     try {
-      const response = await apiClient.get(`/bakeryreviews/bakery/${bakeryId}`, true);
+      const response = await apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true);
       return response;
     } catch (error) {
       console.error(`Error fetching reviews for bakery ${bakeryId}:`, error);
@@ -39,7 +39,7 @@ class ReviewService extends BaseService {
 
   async createBakeryReview(reviewData) {
     try {
-      const response = await apiClient.post('/bakeryreviews/create', reviewData);
+      const response = await apiClient.post('/reviews/bakery', reviewData);
       return response;
     } catch (error) {
       console.error('Error creating bakery review:', error);
@@ -49,7 +49,7 @@ class ReviewService extends BaseService {
 
   async updateBakeryReview(id, reviewData) {
     try {
-      const response = await apiClient.patch(`/bakeryreviews/update/${id}`, reviewData);
+      const response = await apiClient.patch(`/reviews/bakery/${id}`, reviewData);
       return response;
     } catch (error) {
       console.error(`Error updating bakery review ${id}:`, error);
@@ -59,7 +59,7 @@ class ReviewService extends BaseService {
 
   async deleteBakeryReview(id) {
     try {
-      const response = await apiClient.delete(`/bakeryreviews/delete/${id}`);
+      const response = await apiClient.delete(`/reviews/bakery/${id}`);
       return response;
     } catch (error) {
       console.error(`Error deleting bakery review ${id}:`, error);
@@ -70,7 +70,7 @@ class ReviewService extends BaseService {
   // Product Reviews
   async getAllProductReviews() {
     try {
-      const response = await apiClient.get('/productreviews', true);
+      const response = await apiClient.get('/reviews/product', true);
       return response;
     } catch (error) {
       console.error('Error fetching product reviews:', error);
@@ -80,7 +80,7 @@ class ReviewService extends BaseService {
 
   async getProductReviewsByUser(userId) {
     try {
-      const response = await apiClient.get(`/productreviews/user/${userId}`, true);
+      const response = await apiClient.get(`/reviews/product/user/${userId}`, true);
       return response;
     } catch (error) {
       console.error(`Error fetching product reviews for user ${userId}:`, error);
@@ -90,7 +90,7 @@ class ReviewService extends BaseService {
   
   async getProductReviewsByProduct(productId) {
     try {
-      const response = await apiClient.get(`/productreviews/product/${productId}`, true);
+      const response = await apiClient.get(`/reviews/product/product/${productId}`, true);
       return response;
     } catch (error) {
       console.error(`Error fetching reviews for product ${productId}:`, error);
@@ -100,7 +100,7 @@ class ReviewService extends BaseService {
 
   async createProductReview(reviewData) {
     try {
-      const response = await apiClient.post('/productreviews/create', reviewData);
+      const response = await apiClient.post('/reviews/product', reviewData);
       return response;
     } catch (error) {
       console.error('Error creating product review:', error);
@@ -110,7 +110,7 @@ class ReviewService extends BaseService {
 
   async updateProductReview(id, reviewData) {
     try {
-      const response = await apiClient.patch(`/productreviews/update/${id}`, reviewData);
+      const response = await apiClient.patch(`/reviews/product/${id}`, reviewData);
       return response;
     } catch (error) {
       console.error(`Error updating product review ${id}:`, error);
@@ -120,7 +120,7 @@ class ReviewService extends BaseService {
 
   async deleteProductReview(id) {
     try {
-      const response = await apiClient.delete(`/productreviews/delete/${id}`);
+      const response = await apiClient.delete(`/reviews/product/${id}`);
       return response;
     } catch (error) {
       console.error(`Error deleting product review ${id}:`, error);

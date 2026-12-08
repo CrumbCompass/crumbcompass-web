@@ -115,9 +115,9 @@ const ReviewModal = ({
     try {
       let endpoint = '';
       if (reviewType === 'bakery') {
-        endpoint = `/bakeries/search?q=${encodeURIComponent(searchTerm)}`;
+        endpoint = `/bakeries?search=${encodeURIComponent(searchTerm)}`;
       } else {
-        endpoint = `/products/search?q=${encodeURIComponent(searchTerm)}`;
+        endpoint = `/products/search/?q=${encodeURIComponent(searchTerm)}`;
       }
       
       const response = await apiClient.get(endpoint);
@@ -225,7 +225,7 @@ const handleSubmitReview = async () => {
       };
       
       // Send to bakery reviews endpoint
-      await apiClient.post('/bakeryreviews/create', reviewData);
+      await apiClient.post('/reviews/bakery', reviewData);
     } else {
       // Product review specific fields - explicitly set null for 0 ratings
       reviewData = {
@@ -237,7 +237,7 @@ const handleSubmitReview = async () => {
       };
       
       // Send to product reviews endpoint
-      await apiClient.post('/productreviews/create', reviewData);
+      await apiClient.post('/reviews/product', reviewData);
     }
     
     showSuccess(`Your ${reviewType} review has been submitted!`);

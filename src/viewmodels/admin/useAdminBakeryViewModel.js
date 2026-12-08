@@ -63,11 +63,11 @@ export const useAdminBakeryViewModel = () => {
     try {
       if (currentBakery?.id) {
         // Update
-        await apiClient.patch(`/bakeries/update/${currentBakery.id}`, bakeryData, false);
+        await apiClient.patch(`/bakeries/${currentBakery.id}`, bakeryData, false);
         showSuccess('Bakery updated successfully!');
       } else {
         // Create
-        await apiClient.post('/bakeries/create', bakeryData, false);
+        await apiClient.post('/bakeries', bakeryData, false);
         showSuccess('Bakery created successfully!');
       }
       
@@ -89,7 +89,7 @@ export const useAdminBakeryViewModel = () => {
 
     setIsLoading(true);
     try {
-      await apiClient.delete(`/bakeries/delete/${id}`, false);
+      await apiClient.delete(`/bakeries/${id}`, false);
       showSuccess('Bakery deleted successfully!');
       await fetchBakeries();
     } catch (err) {

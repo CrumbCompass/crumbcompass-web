@@ -123,7 +123,7 @@ cp .env.example .env
 
 Edit `.env` if needed:
 ```env
-# Leave empty for development (Vite proxy will forward to backend)
+# Leave empty to use /api/v1 on the same host (Vite proxy / nginx forward it)
 VITE_API_BASE_URL=
 
 # Application theme
@@ -163,10 +163,6 @@ The development server proxies API requests to avoid CORS issues:
 // vite.config.js
 proxy: {
   '/api': { target: 'http://localhost:8000' },
-  '/auth': { target: 'http://localhost:8000/api/v1' },
-  '/bakeries': { target: 'http://localhost:8000/api/v1' },
-  '/products': { target: 'http://localhost:8000/api/v1' },
-  // ... other endpoints
 }
 ```
 
@@ -271,9 +267,9 @@ npm run test:cucumber
 - API Proxy: Configured in `vite.config.js`
 
 ### Production
-Set `VITE_API_BASE_URL` to your deployed backend URL:
+If the API is on a separate host, set `VITE_API_BASE_URL` to its versioned root:
 ```env
-VITE_API_BASE_URL=https://api.crumbcompass.com
+VITE_API_BASE_URL=https://api.crumbcompass.com/api/v1
 ```
 
 ---
