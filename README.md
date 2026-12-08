@@ -222,7 +222,7 @@ npm run build
 # Preview production build
 npm run preview
 
-# Run linter
+# Run linter (must report 0 errors; warnings are tolerated for now)
 npm run lint
 
 # Run Cucumber tests
@@ -352,6 +352,12 @@ Dark and light themes configurable via `VITE_THEME`:
 
 ## 🧪 Testing
 
+### Before opening a PR
+```bash
+npm run lint    # 0 errors required
+npm run build
+```
+
 ### Cucumber E2E Tests
 ```bash
 npm run test:cucumber
@@ -400,8 +406,9 @@ This frontend was originally built for a Flask backend and has been updated to w
 - Backend CORS configuration updated
 - Environment variable structure aligned
 
-### Backwards Compatibility
-The FastAPI backend provides compatibility aliases for legacy routes, ensuring smooth transition.
+### No legacy aliases
+The Flask-era alias URLs (`/bakeryreviews/*`, `/bakeries/create`, ...) were removed from the backend in December 2026.
+The web calls `/api/v1/...` directly; the Vite proxy and nginx only forward `/api`. Web and backend must be deployed together when the API contract changes.
 
 ---
 
