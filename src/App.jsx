@@ -44,12 +44,13 @@ function App() {
         <ReviewProvider>
           <NotificationProvider>
             <div className="app">
+              <a className="skip-link" href="#main-content">Skip to main content</a>
               <NavBar />
               <BookTab />
               <CookieBanner /> {/* Add CookieBanner component */}
 
               <div className="content-section">
-                <main className="app-content">
+                <main className="app-content" id="main-content" tabIndex={-1}>
                   <Suspense fallback={<Loading />}>
                     <Routes>
                       <Route path="/" element={<HomePage />} />

@@ -7,7 +7,7 @@
   /* Morning Light core tokens */
   --wheat: #F4EAD7;
   --honey: #D99A4E;
-  --crust: #9C5A2C;
+  --crust: #8A4B22;
   --olive: #6B6A4B;
   --char: #33291C;
   --glow: #FBF3E2;
@@ -51,13 +51,19 @@
   /* Lines & tints */
   --line: rgba(217, 154, 78, 0.28);
   --honey-tint: rgba(217, 154, 78, 0.16);
+
+  /* Accessible pairings (WCAG AA): text on honey, honey-coloured text, nav glass */
+  --on-honey: #33291C;
+  --honey-text: #8A5514;
+  --nav-bg: rgba(244, 234, 215, 0.92);
+  --surface: #FFFFFF;
 }
 
 /* Dark Theme (warm espresso variant of Morning Light) */
 :root[data-theme="dark"] {
   --wheat: #1B1512;
   --honey: #D99A4E;
-  --crust: #C2724A;
+  --crust: #DD9468;
   --olive: #B6A695;
   --char: #F3ECE2;
   --glow: #241C18;
@@ -75,7 +81,7 @@
   /* Primary Colors */
   --primary-light: #E8B878;
   --primary: #D99A4E;
-  --primary-dark: #C2724A;
+  --primary-dark: #DD9468;
 
   /* Secondary Colors (card / panel surfaces) */
   --secondary-light: #2E2520;
@@ -101,6 +107,12 @@
   /* Lines & tints */
   --line: #3A2F28;
   --honey-tint: rgba(224, 166, 78, 0.14);
+
+  /* Accessible pairings (WCAG AA): text on honey, honey-coloured text, nav glass */
+  --on-honey: #33291C;
+  --honey-text: #E0A64E;
+  --nav-bg: rgba(27, 21, 18, 0.92);
+  --surface: #2E2520;
 }
 
 /* Default theme if no data-theme attribute is set */
@@ -108,12 +120,16 @@
   /* Fallback core tokens (light) */
   --wheat: #F4EAD7;
   --honey: #D99A4E;
-  --crust: #9C5A2C;
+  --crust: #8A4B22;
   --olive: #6B6A4B;
   --char: #33291C;
   --glow: #FBF3E2;
   --line: rgba(217, 154, 78, 0.28);
   --honey-tint: rgba(217, 154, 78, 0.16);
+  --on-honey: #33291C;
+  --honey-text: #8A5514;
+  --nav-bg: rgba(244, 234, 215, 0.92);
+  --surface: #FFFFFF;
 
   /* Typography */
   --font-display: 'Petrona', Georgia, serif;

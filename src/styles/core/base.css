@@ -18,10 +18,32 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
+/* Crust gives the focus ring at least 3:1 against every surface in both themes */
 :focus-visible {
-  outline: 2px solid var(--honey);
+  outline: 2px solid var(--crust);
   outline-offset: 3px;
-  border-radius: 4px;
+}
+
+/* Skip link: hidden until focused by keyboard */
+.skip-link {
+  position: absolute;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 2000;
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  background: var(--honey);
+  color: var(--on-honey);
+  font-weight: 600;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus {
+  transform: none;
+}
+
+#main-content:focus {
+  outline: none;
 }
 
 /* Typography */
@@ -70,7 +92,7 @@ a {
 }
 
 a:hover {
-  color: var(--primary);
+  color: var(--honey-text);
 }
 
 /* Header and Navigation */

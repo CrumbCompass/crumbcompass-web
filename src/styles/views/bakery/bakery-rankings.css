@@ -91,7 +91,7 @@
   width: 30px;
   height: 30px;
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -105,17 +105,17 @@
 /* Top rank colors */
 .bakery-card:nth-child(1) .bakery-rank {
   background-color: var(--gold);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .bakery-card:nth-child(2) .bakery-rank {
   background-color: var(--silver);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 .bakery-card:nth-child(3) .bakery-rank {
   background-color: var(--bronze);
-  color: #fff;
+  color: var(--on-honey);
 }
 
 .bakery-image {
@@ -171,7 +171,7 @@
   position: relative;
 }
 
-.bakery-details h3 {
+.bakery-details h2 {
   margin: 0;
   padding: 0;
   font-family: var(--font-display);
@@ -229,7 +229,7 @@
 }
 
 .stars {
-  color: var(--honey);
+  color: var(--honey-text);
   font-size: 1rem;
 }
 

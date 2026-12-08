@@ -56,6 +56,7 @@ const SearchDropdown = ({
               value={searchType} 
               onChange={handleTypeChange}
               className="search-dropdown"
+              aria-label="Search type"
             >
               {searchTypes.map(type => (
                 <option key={type.value} value={type.value}>
@@ -75,6 +76,7 @@ const SearchDropdown = ({
                 value={filters[filter.name] || ''}
                 onChange={(e) => handleFilterChange(filter.name, e.target.value)}
                 className="search-dropdown"
+                aria-label={filter.label || filter.name}
               >
                 {filter.options.map(option => (
                   <option key={option.value} value={option.value}>

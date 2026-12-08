@@ -61,7 +61,7 @@
 
 .category-button.active {
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
 }
 
 /* Products grid */
@@ -203,7 +203,7 @@
   font-weight: 600;
   padding: 0.3rem 0.8rem;
   background-color: var(--honey);
-  color: var(--char);
+  color: var(--on-honey);
   border-radius: var(--radius-pill);
   transition: background-color 0.2s ease, color 0.2s ease;
 }

@@ -185,7 +185,7 @@
 
 .subcategory-link:hover,
 .product-list a:hover {
-  color: var(--honey);
+  color: var(--honey-text);
   text-decoration: underline;
 }
 
