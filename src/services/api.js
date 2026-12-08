@@ -169,7 +169,7 @@ class ApiClient {
               errorData = { message: errorText || 'Invalid credentials' };
             }
             
-            const error = new Error(errorData.message || 'Authentication failed');
+            const error = new Error(this._errorMessage(errorData, 'Authentication failed'));
             error.status = response.status;
             error.data = errorData;
             throw error;
@@ -203,7 +203,7 @@ class ApiClient {
           errorData = { message: errorText || `HTTP error ${response.status}` };
         }
 
-        const error = new Error(errorData.message || 'API request failed');
+        const error = new Error(this._errorMessage(errorData, 'API request failed'));
         error.status = response.status;
         error.data = errorData;
         throw error;
@@ -282,6 +282,18 @@ class ApiClient {
     }
     
     return this.refreshPromise;
+  }
+
+  /**
+   * Human-readable message from an error body. FastAPI puts it in `detail`
+   * (a string, or a list of validation errors); older code used `message`.
+   * @private
+   */
+  _errorMessage(errorData, fallback) {
+    const detail = errorData?.detail;
+    if (typeof detail === 'string') return detail;
+    if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
+    return errorData?.message || fallback;
   }
 
   /**

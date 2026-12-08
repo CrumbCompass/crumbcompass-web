@@ -155,6 +155,7 @@ const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) =
           type="password"
           id="password"
           name="password"
+          autoComplete="new-password"
           value={formData.password}
           onChange={handleChange}
           className={errors.password ? "error" : ""}

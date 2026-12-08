@@ -24,6 +24,8 @@ const SignUp = () => {
                       type="text"
                       id="username"
                       name="username"
+                      autoComplete="username"
+                      autoCapitalize="none"
                       value={formData.username}
                       onChange={handleChange}
                       required
@@ -44,6 +46,7 @@ const SignUp = () => {
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
                       value={formData.email}
                       onChange={handleChange}
                       required
@@ -62,10 +65,11 @@ const SignUp = () => {
               type="password"
               id="password"
               name="password"
+              autoComplete="new-password"
               value={formData.password}
               onChange={handleChange}
               required
-              minLength={6}
+              minLength={8}
               disabled={isSubmitting}
             />
           </div>
@@ -76,10 +80,11 @@ const SignUp = () => {
               type="password"
               id="confirmPassword"
               name="confirmPassword"
+              autoComplete="new-password"
               value={formData.confirmPassword}
               onChange={handleChange}
               required
-              minLength={6}
+              minLength={8}
               disabled={isSubmitting}
             />
           </div>
