@@ -1,0 +1,43 @@
+# crumbcompass-web
+
+The CrumbCompass website: React 18 + Vite, plain CSS, served by nginx in Docker. Talks to `crumbcompass-backend` over `/api/v1`.
+
+@../crumbcompass-docs/claude/WORKFLOW.md
+
+## Commands
+
+- `npm ci`: install.
+- `npm run dev`: http://localhost:5173. Vite forwards `/api` to the backend on `localhost:8000`, so start the backend too (see its `CLAUDE.md`).
+- `npm run lint`: must report 0 errors.
+- `npm run build`: must succeed.
+
+**Checks before a PR:** `npm run lint && npm run build` (CI runs the same). There is no unit test suite, so check UI changes in the browser and say in the PR what you clicked through.
+
+## Layout (MVVM)
+
+| Folder | Holds | Rule |
+|---|---|---|
+| `src/views/` | One component per page/route | Render only; no fetching or business logic |
+| `src/viewmodels/` | `use<Page>ViewModel.js` hooks | Page state, and calls into services |
+| `src/services/` | API calls per resource; `api.js` is the HTTP client (auth header, token refresh) | All paths are relative to `/api/v1` (`src/config.js`) |
+| `src/models/` | Classes that map API responses | Keep field mapping here, not in views |
+| `src/store/` | React contexts: user, reviews, notifications | |
+| `src/components/` | Shared UI; `admin/` for admin-only | |
+| `src/styles/` | Plain CSS. Tokens in `core/variables.css`; themes via `:root[data-theme]` | No CSS-in-JS, no Tailwind |
+
+A new page is usually a view, a viewmodel, and maybe a service method.
+
+## Modern web guidance (required)
+
+Before writing or changing HTML, CSS or client-side JS, use the `modern-web-guidance` skill: search for the pattern, retrieve the guide, follow it. List the guides you used in the PR. Skip it for config, tooling, test-only or copy-only changes.
+
+CI also runs `legacy-scan` on every PR as a report (it does not fail the build). Fix new findings that your change introduced.
+
+## Pitfalls
+
+- **The backend contract is the most common source of bugs.** Before adding or changing a service call, check the route exists in `../crumbcompass-backend/app/api/v1/endpoints/`, with the same method, path and field names. If the backend must change too, link the two PRs.
+- **Dark mode** follows the system setting, and an inline script in `index.html` applies the saved choice before first paint. Don't move theme logic into `useEffect`; that brings back the flash.
+- **Modals:** `src/components/Modal.jsx` is built on the native `<dialog>`. Reuse it; don't build new overlay divs.
+- **Images:** always set `width`/`height`. Add `loading="lazy"` below the fold and `fetchpriority="high"` on the first image of a page.
+- **Forms** are real `<form onSubmit>` elements with `autocomplete` attributes. No Enter-key handlers.
+- `npm run test:cucumber` is a leftover; `cucumber.cjs` is commented out and there are no feature files.
