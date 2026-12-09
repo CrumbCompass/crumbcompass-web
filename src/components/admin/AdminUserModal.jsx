@@ -2,123 +2,103 @@ import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Button from "../Button";
 
-const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) => {
-  // State for form fields - using camelCase because the API expects this format
-  const [formData, setFormData] = useState({
-    username: existingUser?.username || "",
-    email: existingUser?.email || "",
-    password: "", // Start with empty password, not REDACTED-password
-    profilePicture: existingUser?.profilePicture || 1,
-    isAdmin: existingUser?.isAdmin || false
-  });
-  
-  const [errors, setErrors] = useState({});
-  const [, setTouched] = useState({});
+// Limits match the backend: POST /users (AdminUserCreate) and PATCH /users/{id}.
+const USERNAME_MAX = 24;
+const PASSWORD_MIN = 8;
 
-  // Initialize form with user data when provided
+const emptyForm = (user) => ({
+  username: user?.username || "",
+  email: user?.email || "",
+  password: "",
+  profilePicture: user?.profilePicture || 1,
+  isAdmin: user?.isAdmin || false,
+});
+
+/**
+ * Create or edit a user (admin).
+ *
+ * Create sends POST /users {username, email, password, profilePicture, isAdmin}.
+ * Edit sends PATCH /users/{id} {username, email, profilePicture}: the backend
+ * doesn't let an admin change another user's password or admin flag there, so
+ * those fields only show when creating.
+ */
+const UserForm = ({ existingUser = null, onSave, onCancel }) => {
+  const isEditing = Boolean(existingUser?.id);
+  const [formData, setFormData] = useState(() => emptyForm(existingUser));
+  const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
   useEffect(() => {
-    if (existingUser && existingUser.id) {
-      setFormData({
-        username: existingUser.username || "",
-        email: existingUser.email || "",
-        password: "",
-        profilePicture: existingUser.profilePicture || 1,
-        isAdmin: existingUser.isAdmin || false
-      });
-    }
+    setFormData(emptyForm(existingUser));
+    setErrors({});
   }, [existingUser]);
 
-  // Form validation
   const validateForm = () => {
     const newErrors = {};
-    
-    if (!formData.username.trim()) {
-      newErrors.username = "Username is required";
+    const username = formData.username.trim();
+
+    if (!username) {
+      newErrors.username = "Username is required.";
+    } else if (username.length > USERNAME_MAX) {
+      newErrors.username = `Username must be at most ${USERNAME_MAX} characters.`;
     }
-    
+
     if (!formData.email.trim()) {
-      newErrors.email = "Email is required";
+      newErrors.email = "Email is required.";
     } else if (!/\S+@\S+\.\S+/.test(formData.email)) {
-      newErrors.email = "Email is invalid";
+      newErrors.email = "Enter an email address in the format you@example.com.";
     }
-    
-    // Password is only required for new users, not for updates
-    if (!isEditing && !formData.password.trim()) {
-      newErrors.password = "Password is required";
+
+    if (!isEditing && formData.password.length < PASSWORD_MIN) {
+      newErrors.password = `Password must be at least ${PASSWORD_MIN} characters.`;
     }
-    
+
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
   };
 
-  // Handle field change
   const handleChange = (e) => {
     const { name, value, type, checked } = e.target;
-    const fieldValue = type === 'checkbox' ? checked : value;
-    
-    setFormData(prev => ({
-      ...prev,
-      [name]: fieldValue
-    }));
-    
-    setTouched(prev => ({
-      ...prev,
-      [name]: true
-    }));
-    
-    // Clear error when field is changed
-    if (errors[name]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: null
-      }));
+    setFormData((prev) => ({ ...prev, [name]: type === "checkbox" ? checked : value }));
+    if (errors[name] || errors.form) {
+      setErrors((prev) => ({ ...prev, [name]: null, form: null }));
     }
   };
 
-  // Handle form submission
   const handleSubmit = async (e) => {
     e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
+    if (!validateForm()) return;
+
+    const userData = {
+      username: formData.username.trim(),
+      email: formData.email.trim(),
+      profilePicture: Number(formData.profilePicture) || 1,
+    };
+    if (!isEditing) {
+      userData.password = formData.password;
+      userData.isAdmin = formData.isAdmin;
     }
-    
+
+    setIsSubmitting(true);
     try {
-      // Create a copy of the form data
-      const userData = {
-        username: formData.username,
-        email: formData.email,
-        profilePicture: Number(formData.profilePicture) || 1,
-        isAdmin: formData.isAdmin
-      };
-      
-      // Only include password in the payload if it's actually been entered
-      if (formData.password && formData.password.trim() !== '') {
-        userData.password = formData.password;
-      }
-      
-      console.log("Submitting user data:", userData);
-      
-      // Call the update callback with the prepared data
-      if (typeof updateCallback === 'function') {
-        updateCallback(userData);
-      }
+      await onSave(userData);
     } catch (err) {
-      console.error("Error saving user:", err);
-      setErrors(prev => ({
-        ...prev,
-        form: err.message || "Failed to save user. Please try again."
-      }));
+      // e.g. 409 "Username already taken" / "Email already registered" from the backend
+      setErrors((prev) => ({ ...prev, form: err.message || "Failed to save user. Please try again." }));
+    } finally {
+      setIsSubmitting(false);
     }
   };
 
-  // Helper to check if user exists and has an id
-  const isEditing = existingUser && existingUser.id;
+  // Lists a field's error in aria-describedby only while it is shown.
+  const describedBy = (name, hintId) =>
+    [hintId, errors[name] ? `${name}-error` : null].filter(Boolean).join(" ") || undefined;
 
   return (
-    <form onSubmit={handleSubmit} className="form user-form">
+    <form onSubmit={handleSubmit} className="form user-form" noValidate>
       <div className="form-group">
         <label htmlFor="username">Username: *</label>
+        <span id="username-hint" className="help-text">At most {USERNAME_MAX} characters.</span>
         <input
           type="text"
           id="username"
@@ -126,12 +106,18 @@ const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) =
           value={formData.username}
           onChange={handleChange}
           className={errors.username ? "error" : ""}
+          aria-invalid={Boolean(errors.username)}
+          aria-describedby={describedBy("username", "username-hint")}
+          maxLength={USERNAME_MAX}
+          autoComplete="off"
+          spellCheck="false"
+          autoCapitalize="none"
           disabled={isSubmitting}
           required
         />
-        {errors.username && <div className="error-text">{errors.username}</div>}
+        {errors.username && <div id="username-error" className="error-text">{errors.username}</div>}
       </div>
-      
+
       <div className="form-group">
         <label htmlFor="email">Email: *</label>
         <input
@@ -141,35 +127,40 @@ const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) =
           value={formData.email}
           onChange={handleChange}
           className={errors.email ? "error" : ""}
+          aria-invalid={Boolean(errors.email)}
+          aria-describedby={describedBy("email")}
+          autoComplete="off"
+          spellCheck="false"
           disabled={isSubmitting}
           required
         />
-        {errors.email && <div className="error-text">{errors.email}</div>}
+        {errors.email && <div id="email-error" className="error-text">{errors.email}</div>}
       </div>
-      
-      <div className="form-group">
-        <label htmlFor="password">
-          {isEditing ? "New Password (leave blank to keep current):" : "Password: *"}
-        </label>
-        <input
-          type="password"
-          id="password"
-          name="password"
-          autoComplete="new-password"
-          value={formData.password}
-          onChange={handleChange}
-          className={errors.password ? "error" : ""}
-          disabled={isSubmitting}
-          required={!isEditing} // Only required for new users
-        />
-        {errors.password && <div className="error-text">{errors.password}</div>}
-        {isEditing && (
-          <p className="help-text" style={{ fontSize: '0.8rem', color: '#666', marginTop: '4px' }}>
-            Only enter a new password if you want to change it. Leave blank to keep the current password.
-          </p>
-        )}
-      </div>
-      
+
+      {!isEditing && (
+        <div className="form-group">
+          <label htmlFor="password">Password: *</label>
+          <span id="password-hint" className="help-text">
+            At least {PASSWORD_MIN} characters. The user can log in with it right away and change it later.
+          </span>
+          <input
+            type="password"
+            id="password"
+            name="password"
+            autoComplete="new-password"
+            value={formData.password}
+            onChange={handleChange}
+            className={errors.password ? "error" : ""}
+            aria-invalid={Boolean(errors.password)}
+            aria-describedby={describedBy("password", "password-hint")}
+            minLength={PASSWORD_MIN}
+            disabled={isSubmitting}
+            required
+          />
+          {errors.password && <div id="password-error" className="error-text">{errors.password}</div>}
+        </div>
+      )}
+
       <div className="form-group">
         <label htmlFor="profilePicture">Profile Picture ID:</label>
         <input
@@ -179,41 +170,38 @@ const UserForm = ({ existingUser = {}, updateCallback, isSubmitting = false }) =
           value={formData.profilePicture}
           onChange={handleChange}
           min="1"
+          inputMode="numeric"
+          autoComplete="off"
           disabled={isSubmitting}
         />
       </div>
-      
-      <div className="form-group checkbox-group">
-        <label htmlFor="isAdmin" className="checkbox-label">
-          <input
-            type="checkbox"
-            id="isAdmin"
-            name="isAdmin"
-            checked={formData.isAdmin}
-            onChange={handleChange}
-            disabled={isSubmitting}
-          />
-          Administrator
-        </label>
-      </div>
-      
-      {errors.form && <div className="error-text form-error">{errors.form}</div>}
-      
+
+      {!isEditing && (
+        <div className="form-group checkbox-group">
+          <label htmlFor="isAdmin" className="checkbox-label">
+            <input
+              type="checkbox"
+              id="isAdmin"
+              name="isAdmin"
+              checked={formData.isAdmin}
+              onChange={handleChange}
+              disabled={isSubmitting}
+            />
+            Administrator
+          </label>
+        </div>
+      )}
+
+      {errors.form && (
+        <div className="error-text form-error" role="alert">{errors.form}</div>
+      )}
+
       <div className="form-actions">
-        <Button 
-          type="button" 
-          variant="secondary" 
-          onClick={updateCallback} 
-          disabled={isSubmitting}
-        >
+        <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
           Cancel
         </Button>
-        <Button 
-          type="submit" 
-          variant="primary" 
-          disabled={isSubmitting}
-        >
-          {isSubmitting ? "Saving..." : isEditing ? "Update" : "Create"}
+        <Button type="submit" variant="primary" disabled={isSubmitting}>
+          {isSubmitting ? "Saving..." : isEditing ? "Save changes" : "Create user"}
         </Button>
       </div>
     </form>
@@ -226,10 +214,10 @@ UserForm.propTypes = {
     username: PropTypes.string,
     email: PropTypes.string,
     isAdmin: PropTypes.bool,
-    profilePicture: PropTypes.oneOfType([PropTypes.string, PropTypes.number])
+    profilePicture: PropTypes.oneOfType([PropTypes.string, PropTypes.number]),
   }),
-  updateCallback: PropTypes.func.isRequired,
-  isSubmitting: PropTypes.bool
+  onSave: PropTypes.func.isRequired,
+  onCancel: PropTypes.func.isRequired,
 };
 
 export default UserForm;
