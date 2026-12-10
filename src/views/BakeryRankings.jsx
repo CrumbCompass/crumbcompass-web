@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewModel';
 import SearchDropdown from '../components/SearchDropdown';
 import Button from '../components/Button';
+import RatingStar from '../components/RatingStar';
 
 const BakeryRankings = () => {
   const {
@@ -132,7 +133,7 @@ const BakeryRankings = () => {
                     </p>
                     <div className="bakery-rating">
                       <span className="rating-value">{getBakeryRating(bakery)}</span>
-                      <span className="cookie">🍪</span>
+                      <RatingStar fill="full" />
                       <span className="review-count">({bakery.review_count || 0} reviews)</span>
                     </div>
                   </div>

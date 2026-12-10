@@ -2,6 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewModel';
 import ReviewModal from '../components/ReviewModal';
+import RatingStar from '../components/RatingStar';
 
 const ProductProfile = () => {
   const { productId } = useParams();
@@ -45,17 +46,15 @@ const ProductProfile = () => {
                       size === 'small' ? 'cookie-small' : '';
 
     return (
-      <div className={`cookie-display ${sizeClass}`}>
+      <div className={`cookie-display ${sizeClass}`} role="img" aria-label={`Rated ${Math.round(rating * 10) / 10} out of 10`}>
         {Array(full).fill().map((_, i) => (
-          <span key={`full-${i}`} className="cookie-filled">🍪</span>
+          <RatingStar key={`full-${i}`} fill="full" />
         ))}
         {half && (
-          <div className="cookie-half-container">
-            <span className="cookie-half">🍪</span>
-          </div>
+          <RatingStar fill="half" />
         )}
         {Array(empty).fill().map((_, i) => (
-          <span key={`empty-${i}`} className="cookie-empty">🍪</span>
+          <RatingStar key={`empty-${i}`} fill="empty" />
         ))}
       </div>
     );

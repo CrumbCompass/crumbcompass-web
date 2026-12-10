@@ -4,7 +4,7 @@
     left: 0;
     right: 0;
     background-color: var(--secondary-dark);
-    box-shadow: 0 -2px 18px rgba(51, 41, 28, 0.10);
+    box-shadow: 0 -2px 18px var(--ink-shadow);
     z-index: 1000;
     padding: 1rem;
     animation: slideUp 0.5s ease-out;

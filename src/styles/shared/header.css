@@ -8,7 +8,7 @@
   background: transparent;
 }
 
-/* Minimalist sticky nav: translucent wheat + blur + honey hairline */
+/* Minimalist sticky nav: translucent wheat + blur + saffron hairline */
 .cc-nav {
   background: var(--nav-bg);
   backdrop-filter: blur(14px);
@@ -43,8 +43,20 @@
   letter-spacing: -0.01em;
 }
 
-.cc-nav-wm span {
-  color: var(--crust);
+/* Logo: Char C and wordmark, Saffron star. --char turns light in dark mode. */
+.cc-mark {
+  flex: none;
+}
+
+.cc-mark-c {
+  fill: none;
+  stroke: var(--char);
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.cc-mark-star {
+  fill: var(--brand-saffron);
 }
 
 /* Quiet centered links */
@@ -94,7 +106,7 @@
 
 .cc-nav-icon:hover {
   background: var(--glow);
-  border-color: var(--honey);
+  border-color: var(--saffron);
 }
 
 /* Quiet text link (Log in) */
@@ -117,8 +129,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--saffron);
+  color: var(--on-saffron);
   border: none;
   border-radius: 22px;
   padding: 0.45rem 1.15rem;
@@ -131,14 +143,14 @@
 }
 
 .cc-btn-si:hover {
-  background: var(--crust);
-  color: var(--glow);
+  background: var(--saffron-hover);
+  color: var(--on-saffron);
   transform: translateY(-1px);
 }
 
 /* Solid variant reads identically today, reserved for future emphasis */
 .cc-btn-si--solid {
-  background: var(--honey);
+  background: var(--saffron);
 }
 
 @media (max-width: 768px) {

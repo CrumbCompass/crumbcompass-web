@@ -48,7 +48,7 @@ const AdminBakeryView = () => {
           onChange={(e) => setSearchTerm(e.target.value)}
           style={{
             padding: '8px 12px',
-            border: '1px solid var(--accent-300)',
+            border: '1px solid var(--line)',
             borderRadius: 'var(--border-radius)',
             width: '100%',
             maxWidth: '400px'

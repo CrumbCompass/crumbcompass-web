@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import RatingStar from './RatingStar';
 
 
 const BakeryMenuTab = ({ bakeryProducts = [], bakeryName = "" }) => {
@@ -35,17 +36,15 @@ const BakeryMenuTab = ({ bakeryProducts = [], bakeryName = "" }) => {
                      size === 'small' ? 'cookie-small' : '';
     
     return (
-      <div className={`cookie-display ${sizeClass}`}>
+      <div className={`cookie-display ${sizeClass}`} role="img" aria-label={`Rated ${Math.round(rating * 10) / 10} out of 10`}>
         {Array(fullCookies).fill().map((_, i) => (
-          <span key={`full-${i}`} className="cookie-filled">🍪</span>
+          <RatingStar key={`full-${i}`} fill="full" />
         ))}
         {hasHalfCookie && (
-          <div className="cookie-half-container">
-            <span className="cookie-half">🍪</span>
-          </div>
+          <RatingStar fill="half" />
         )}
         {Array(emptyCookies).fill().map((_, i) => (
-          <span key={`empty-${i}`} className="cookie-empty">🍪</span>
+          <RatingStar key={`empty-${i}`} fill="empty" />
         ))}
       </div>
     );

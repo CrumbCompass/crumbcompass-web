@@ -86,7 +86,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(160deg, rgba(51, 41, 28, 0.35) 0%, rgba(51, 41, 28, 0.62) 100%);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--brand-char) 35%, transparent) 0%, color-mix(in oklab, var(--brand-char) 62%, transparent) 100%);
   z-index: 1;
 }
 
@@ -100,7 +100,7 @@
   transition: opacity 0.5s ease;
   position: relative;
   z-index: 2;
-  text-shadow: 1px 1px 3px rgba(51, 41, 28, 0.7);
+  text-shadow: 1px 1px 3px color-mix(in oklab, var(--brand-char) 70%, transparent);
 }
 
 .category-card p {
@@ -108,7 +108,7 @@
   margin-top: 0.5rem;
   position: relative;
   z-index: 2;
-  text-shadow: 1px 1px 2px rgba(51, 41, 28, 0.7);
+  text-shadow: 1px 1px 2px color-mix(in oklab, var(--brand-char) 70%, transparent);
 }
 
 /* Product Overlay */
@@ -185,7 +185,7 @@
 
 .subcategory-link:hover,
 .product-list a:hover {
-  color: var(--honey-text);
+  color: var(--saffron-text);
   text-decoration: underline;
 }
 
@@ -207,7 +207,7 @@
   width: 40px;
   height: 40px;
   border: 3px solid var(--line);
-  border-top: 3px solid var(--honey);
+  border-top: 3px solid var(--saffron);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;

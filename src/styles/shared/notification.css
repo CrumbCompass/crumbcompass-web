@@ -51,8 +51,8 @@
 }
 
 .notification-warning {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
 }
 
 .notification-info {
