@@ -41,3 +41,6 @@ coverage
 *.tmp
 *.temp
 .cache
+
+# Personal Claude Code settings
+.claude/settings.local.json

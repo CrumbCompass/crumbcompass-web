@@ -26,3 +26,25 @@ jobs:
       - run: npm ci
       - run: npm run lint
       - run: npm run build
+
+  modern-web-report:
+    name: modern web report (non-blocking)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    # Report only: findings show in the job summary and never fail the PR.
+    continue-on-error: true
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: legacy-scan src
+        run: |
+          npx -y modern-web-guidance@latest legacy-scan src --json --telemetry=false > scan.json
+          {
+            echo "## Modern web guidance: legacy-scan"
+            echo
+            echo "**$(jq .totalFindings scan.json) finding(s)** in $(jq .scannedFileCount scan.json) files. Fix any your PR introduced; see \`CLAUDE.md\`."
+            echo
+            jq -r '.guides[] | .guideId as $g | .rules[].findings[] | "- `src/\(.file):\(.line)`: \(.message) (guide: `\($g)`)"' scan.json
+          } >> "$GITHUB_STEP_SUMMARY"
