@@ -15,8 +15,9 @@ export const useAdminUserViewModel = () => {
     setIsLoading(true);
     setError(null);
     try {
-      const response = await apiClient.get('/users', true);
-      setUsers(response.users || []);
+      // GET /users returns a plain array (admin only, max 100)
+      const response = await apiClient.get('/users', false);
+      setUsers(Array.isArray(response) ? response : response?.users || []);
     } catch {
       setError('Failed to fetch users. Please try again.');
       showError('Failed to fetch users.');
@@ -64,7 +65,7 @@ export const useAdminUserViewModel = () => {
         await apiClient.patch(`/users/${currentUser.id}`, userData);
         showSuccess('User updated successfully!');
       } else {
-        // Create
+        // Create: POST /users (admin only) makes the Supabase login and the profile
         await apiClient.post('/users', userData);
         showSuccess('User created successfully!');
       }
@@ -72,9 +73,8 @@ export const useAdminUserViewModel = () => {
       handleCloseModal();
       await fetchUsers();
     } catch (err) {
-      setError(err.message || 'Failed to save user.');
       showError(`Failed to save user: ${err.message}`);
-      throw err; // Re-throw for form error handling
+      throw err; // The form shows the message next to its fields
     } finally {
       setIsLoading(false);
     }

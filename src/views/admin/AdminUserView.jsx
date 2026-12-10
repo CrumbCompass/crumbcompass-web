@@ -72,9 +72,10 @@ const AdminUserView = () => {
         onClose={handleCloseModal}
         title={currentUser ? "Edit User" : "Create User"}
       >
-        <UserForm 
-          existingUser={currentUser} 
-          updateCallback={handleSaveUser} 
+        <UserForm
+          existingUser={currentUser}
+          onSave={handleSaveUser}
+          onCancel={handleCloseModal}
         />
       </Modal>
     </div>
