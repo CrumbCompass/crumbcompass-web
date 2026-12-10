@@ -40,14 +40,13 @@ const NavBar = () => {
       <nav className="cc-nav" aria-label="Main navigation">
         <div className="cc-nav-inner">
           <Link to="/" className="cc-nav-brand" aria-label="CrumbCompass home">
-            <svg width="30" height="30" viewBox="0 0 30 30" fill="none" aria-hidden="true">
-              <circle cx="15" cy="15" r="13.5" fill="#FBF3E2" stroke="#D99A4E" strokeWidth="1.5" />
-              <path d="M15 4 L16.8 14 15 26 13.2 14Z" fill="#D99A4E" />
-              <path d="M4 15 L14 13.2 26 15 14 16.8Z" fill="rgba(156,90,44,.42)" />
-              <circle cx="15" cy="15" r="2.5" fill="#9C5A2C" />
-              <circle cx="15" cy="4.5" r="1.3" fill="#D99A4E" />
+            {/* C-compass mark (code-drawn stand-in until the final logo files exist).
+                Colours come from header.css so the C turns light in dark mode. */}
+            <svg className="cc-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
+              <path className="cc-mark-c" d="M25.19 8.29A12 12 0 1 0 25.19 23.71" />
+              <path className="cc-mark-star" d="M16 8.5 17.4 14.6 23.5 16 17.4 17.4 16 23.5 14.6 17.4 8.5 16 14.6 14.6Z" />
             </svg>
-            <span className="cc-nav-wm">Crumb<span>Compass</span></span>
+            <span className="cc-nav-wm">CrumbCompass</span>
           </Link>
 
           <ul className="cc-nav-links">

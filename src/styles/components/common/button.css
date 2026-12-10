@@ -19,26 +19,26 @@
   overflow: hidden;
   margin-left: auto;
   margin-right: auto;
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
 }
 
 .btn:hover {
-  background-color: var(--crust);
-  color: var(--glow);
+  background-color: var(--saffron-hover);
+  color: var(--on-saffron);
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
 }
 
 /* Button Types */
 .btn-primary {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
 }
 
 .btn-primary:hover {
-  background-color: var(--crust);
-  color: var(--glow);
+  background-color: var(--saffron-hover);
+  color: var(--on-saffron);
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
 }
@@ -51,13 +51,13 @@
 .btn-secondary {
   background-color: transparent;
   color: var(--crust);
-  border: 1.5px solid var(--honey);
+  border: 1.5px solid var(--saffron);
   box-shadow: none;
 }
 
 .btn-secondary:hover {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   transform: translateY(-1px);
   box-shadow: var(--shadow);
 }
@@ -72,7 +72,7 @@
 }
 
 .btn-danger:hover {
-  background-color: #922f1f;
+  background-color: var(--error-hover);
   color: var(--glow);
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
@@ -84,7 +84,7 @@
 }
 
 .btn-success:hover {
-  background-color: #4b6533;
+  background-color: var(--success-hover);
   color: var(--glow);
   transform: translateY(-1px);
   box-shadow: var(--shadow-hover);
@@ -99,14 +99,14 @@
 }
 
 .btn-link:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--crust);
   transform: none;
 }
 
 .login-button {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   padding: 0.55rem 1.25rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -116,8 +116,8 @@
 }
 
 .login-button:hover {
-  background-color: var(--crust);
-  color: var(--glow);
+  background-color: var(--saffron-hover);
+  color: var(--on-saffron);
   text-decoration: none;
   transform: translateY(-1px);
 }
@@ -158,8 +158,8 @@
 }
 
 .start-review-btn {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   font-size: 1.05rem;
   padding: 0.8rem 2rem;
   letter-spacing: 0.01em;
@@ -171,7 +171,7 @@
 .btn::after {
   content: '';
   position: absolute;
-  background: rgba(251, 243, 226, 0.3);
+  background: color-mix(in oklab, var(--glow) 30%, transparent);
   border-radius: 50%;
   transform: scale(0);
   animation: ripple 0.6s linear;

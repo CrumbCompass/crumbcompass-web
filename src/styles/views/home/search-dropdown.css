@@ -13,16 +13,16 @@
   justify-content: center;
   align-items: stretch;
   background: var(--surface);
-  border: 1.5px solid rgba(217, 154, 78, 0.45);
+  border: 1.5px solid var(--saffron-border);
   padding: 0.9rem;
   border-radius: 20px;
-  box-shadow: 0 4px 28px rgba(217, 154, 78, 0.22), 0 1px 4px rgba(51, 41, 28, 0.07);
+  box-shadow: 0 4px 28px var(--saffron-track), 0 1px 4px color-mix(in oklab, var(--brand-char) 7%, transparent);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .search-dropdown-form:focus-within {
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.16), 0 6px 30px rgba(217, 154, 78, 0.2);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo), 0 6px 30px var(--saffron-glow);
 }
 
 .search-type-selector,
@@ -58,14 +58,14 @@
 }
 
 .search-dropdown:hover {
-  border-color: var(--honey);
+  border-color: var(--saffron);
 }
 
 .search-dropdown:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 .search-button {
@@ -73,20 +73,21 @@
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.6rem;
-  background: linear-gradient(135deg, var(--honey), var(--crust));
-  color: var(--glow);
+  background: var(--saffron);
+  color: var(--on-saffron);
   border: none;
   border-radius: var(--radius-pill);
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
   min-width: 120px;
-  box-shadow: 0 4px 16px rgba(217, 154, 78, 0.28);
+  box-shadow: 0 4px 16px var(--saffron-glow);
 }
 
 .search-button:hover {
+  background: var(--saffron-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px rgba(217, 154, 78, 0.34);
+  box-shadow: 0 8px 22px var(--saffron-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {

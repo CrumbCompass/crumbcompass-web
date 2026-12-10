@@ -1,7 +1,8 @@
 import { useState, useCallback, memo } from 'react';
 import PropTypes from 'prop-types';
+import RatingStar from './RatingStar';
 
-// Cookie rating component with left/right click zones for half/full ratings
+// Rating input (brand compass stars) with left/right click zones for half/full ratings
 const CookieRating = ({ 
   rating = 0, 
   onChange, 
@@ -90,8 +91,8 @@ const CookieRating = ({
               </div>
               
               {/* The actual cookie with appropriate fill level */}
-              <div className={`cookie ${fillClass}`}>
-                🍪
+              <div className="cookie">
+                <RatingStar fill={fillClass} />
               </div>
             </div>
           );

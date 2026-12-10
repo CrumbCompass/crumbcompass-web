@@ -60,12 +60,12 @@
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--honey-text);
+  color: var(--saffron-text);
   font-variant-numeric: tabular-nums;
 }
 
 .product-rating-stars {
-  color: var(--honey-text);
+  color: var(--saffron-text);
   font-size: 1.2rem;
 }
 
@@ -129,7 +129,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--honey);
+  background-color: var(--saffron);
 }
 
 .product-content {
@@ -159,7 +159,7 @@
   font-size: 2.8rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--honey-text);
+  color: var(--saffron-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -205,7 +205,7 @@
   padding: 0.95rem 1.05rem;
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
-  border-left: 3px solid var(--honey);
+  border-left: 3px solid var(--saffron);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -241,7 +241,7 @@
 }
 
 .star.filled {
-  color: var(--honey-text);
+  color: var(--saffron-text);
 }
 
 .review-text {
@@ -319,7 +319,7 @@
 
 .similar-product-img-placeholder {
   height: 120px;
-  background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
+  background: linear-gradient(142deg, var(--saffron) 0%, var(--crust) 100%);
   background-image: url('../../../assets/flatlay.webp');
   background-size: cover;
   background-position: center;
@@ -371,7 +371,7 @@
   width: 40px;
   height: 40px;
   border: 3px solid var(--line);
-  border-top: 3px solid var(--honey);
+  border-top: 3px solid var(--saffron);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;

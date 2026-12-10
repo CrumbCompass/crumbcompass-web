@@ -1,5 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useProductRankingsViewModel } from '../viewmodels/useProductRankingsViewModel';
+import RatingStar from '../components/RatingStar';
 
 const ProductRankings = () => {
   const navigate = useNavigate();
@@ -23,17 +24,15 @@ const ProductRankings = () => {
     const emptyCookies = 5 - fullCookies - (hasHalfCookie ? 1 : 0);
     
     return (
-      <div className="cookie-display cookie-small">
+      <div className="cookie-display cookie-small" role="img" aria-label={`Rated ${Math.round(rating * 10) / 10} out of 10`}>
         {Array(fullCookies).fill().map((_, i) => (
-          <span key={`full-${i}`} className="cookie-filled">🍪</span>
+          <RatingStar key={`full-${i}`} fill="full" />
         ))}
         {hasHalfCookie && (
-          <div className="cookie-half-container">
-            <span className="cookie-half">🍪</span>
-          </div>
+          <RatingStar fill="half" />
         )}
         {Array(emptyCookies).fill().map((_, i) => (
-          <span key={`empty-${i}`} className="cookie-empty">🍪</span>
+          <RatingStar key={`empty-${i}`} fill="empty" />
         ))}
       </div>
     );
