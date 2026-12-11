@@ -6,6 +6,7 @@ import CookieRating from './CookieRatingComponent';
 import { useNotification } from '../store/NotificationContext';
 import { useUser } from '../store/UserContext';
 import apiClient from '../services/api';
+import { reviewSubmittedMessage } from '../models/Review';
 
 const ReviewModal = ({ 
   isOpen, 
@@ -206,6 +207,7 @@ const handleSubmitReview = async () => {
   
   setIsSubmitting(true);
   
+  let created = null;
   try {
     // Prepare review data based on review type
     let reviewData = {
@@ -226,7 +228,7 @@ const handleSubmitReview = async () => {
       };
       
       // Send to bakery reviews endpoint
-      await apiClient.post('/reviews/bakery', reviewData);
+      created = await apiClient.post('/reviews/bakery', reviewData);
     } else {
       // Product review specific fields - explicitly set null for 0 ratings
       reviewData = {
@@ -238,10 +240,10 @@ const handleSubmitReview = async () => {
       };
       
       // Send to product reviews endpoint
-      await apiClient.post('/reviews/product', reviewData);
+      created = await apiClient.post('/reviews/product', reviewData);
     }
     
-    showSuccess(`Your ${reviewType} review has been submitted!`);
+    showSuccess(reviewSubmittedMessage(created, reviewType));
     onClose();
   } catch (error) {
     console.error('Review submission error:', error);

@@ -24,7 +24,11 @@ const AdminBakeryReviewView = () => {
     handleOpenEditModal,
     handleCloseModal,
     handleSaveReview,
-    handleDeleteReview
+    handleDeleteReview,
+    handleModerateReview,
+    statusFilter,
+    setStatusFilter,
+    pendingCount
   } = useAdminBakeryReviewViewModel();
 
   return (
@@ -60,6 +64,30 @@ const AdminBakeryReviewView = () => {
         />
       </div>
 
+      <fieldset className="review-status-filter">
+        <legend>Show</legend>
+        <label>
+          <input
+            type="radio"
+            name="review-status-filter"
+            value="all"
+            checked={statusFilter === 'all'}
+            onChange={() => setStatusFilter('all')}
+          />
+          All reviews
+        </label>
+        <label>
+          <input
+            type="radio"
+            name="review-status-filter"
+            value="pending"
+            checked={statusFilter === 'pending'}
+            onChange={() => setStatusFilter('pending')}
+          />
+          Held by AI moderation ({pendingCount})
+        </label>
+      </fieldset>
+
       {error && <div className="error-message">{error}</div>}
       
       {isLoading && !reviews.length ? (
@@ -69,7 +97,8 @@ const AdminBakeryReviewView = () => {
           <BakeryReviewList 
             reviews={filteredReviews} 
             updateReview={handleOpenEditModal} 
-            updateCallback={handleDeleteReview} 
+            updateCallback={handleDeleteReview}
+            onModerate={handleModerateReview}
           />
           
           {hasMore && (

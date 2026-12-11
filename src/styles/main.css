@@ -22,6 +22,7 @@
 /* Component styles - other */
 @import 'components/other/book-tab.css';
 @import 'components/other/progress-bar.css';
+@import 'components/other/review-summary.css';
 
 /* View styles - auth */
 @import 'views/auth/login.css';
