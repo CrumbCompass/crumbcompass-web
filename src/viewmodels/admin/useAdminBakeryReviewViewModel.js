@@ -3,6 +3,10 @@ import apiClient from '../../services/api';
 import { BakeryReview } from '../../models/Review';
 import { Bakery } from '../../models/Bakery';
 import { useNotification } from '../../store/NotificationContext';
+import reviewService from '../../services/reviewService';
+
+// The API returns plain arrays; older code expected { <key>: [...] }.
+const asList = (response, key) => (Array.isArray(response) ? response : (response?.[key] || []));
 
 export const useAdminBakeryReviewViewModel = () => {
   const [reviews, setReviews] = useState([]);
@@ -14,6 +18,8 @@ export const useAdminBakeryReviewViewModel = () => {
   const [isLoadingMore, setIsLoadingMore] = useState(false);
   const [error, setError] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
+  // 'all' or 'pending' (held by AI moderation)
+  const [statusFilter, setStatusFilter] = useState('all');
   const [pageSize] = useState(50);
   const [currentPage, setCurrentPage] = useState(1);
   const [hasMore, setHasMore] = useState(true);
@@ -39,12 +45,13 @@ export const useAdminBakeryReviewViewModel = () => {
       console.log("Bakery reviews API response:", reviewsResponse);
       
       // Extract reviews and add bakery information
-      let bakeryReviews = reviewsResponse.bakeryReviews || [];
+      let bakeryReviews = asList(reviewsResponse, 'bakeryReviews');
       const bakeryMap = {};
       
       // Create a lookup map for bakeries
-      if (bakeriesResponse.bakeries && bakeriesResponse.bakeries.length > 0) {
-        bakeriesResponse.bakeries.forEach(bakery => {
+      const bakeriesList = asList(bakeriesResponse, 'bakeries');
+      if (bakeriesList.length > 0) {
+        bakeriesList.forEach(bakery => {
           bakeryMap[bakery.id] = bakery;
         });
       }
@@ -77,8 +84,8 @@ export const useAdminBakeryReviewViewModel = () => {
         setReviews(bakeryReviews.slice(0, page * pageSize));
       }
       
-      setBakeries(bakeriesResponse.bakeries || []);
-      setUsers(usersResponse.users || []);
+      setBakeries(bakeriesList);
+      setUsers(asList(usersResponse, 'users'));
       setCurrentPage(page);
       
       console.log("Processed bakery reviews:", bakeryReviews);
@@ -102,20 +109,21 @@ export const useAdminBakeryReviewViewModel = () => {
 
   // Filter reviews based on search term
   const filteredReviews = useMemo(() => {
-    if (!searchTerm.trim()) {
+    if (!searchTerm.trim() && statusFilter === 'all') {
       return reviews;
     }
     
     const normalizedSearchTerm = searchTerm.toLowerCase().trim();
     // Filter from all reviews (not just currently displayed ones)
-    const filtered = allReviews.filter(review => 
-      review.review && review.review.toLowerCase().includes(normalizedSearchTerm)
+    const filtered = allReviews.filter(review =>
+      (statusFilter === 'all' || review.status === statusFilter) &&
+      (!normalizedSearchTerm || (review.review && review.review.toLowerCase().includes(normalizedSearchTerm)))
     );
     
     // Reset pagination when searching
     setHasMore(filtered.length > pageSize);
     return filtered.slice(0, pageSize);
-  }, [reviews, allReviews, searchTerm, pageSize]);
+  }, [reviews, allReviews, searchTerm, statusFilter, pageSize]);
 
   const handleOpenCreateModal = useCallback(() => {
     setCurrentReview(null);
@@ -157,6 +165,25 @@ export const useAdminBakeryReviewViewModel = () => {
     }
   }, [currentReview, handleCloseModal, fetchReviews, showSuccess, showError]);
 
+  const pendingCount = useMemo(
+    () => allReviews.filter(review => review.status === 'pending').length,
+    [allReviews]
+  );
+
+  // Publish ('approve') or hide ('reject') a review held by AI moderation.
+  const handleModerateReview = useCallback(async (id, decision) => {
+    setIsLoading(true);
+    try {
+      await reviewService.setReviewStatus('bakery', id, decision);
+      showSuccess(decision === 'approve' ? 'Review published.' : 'Review hidden.');
+      await fetchReviews(1, false);
+    } catch (err) {
+      showError(`Failed to update review: ${err.message}`);
+    } finally {
+      setIsLoading(false);
+    }
+  }, [fetchReviews, showSuccess, showError]);
+
   const handleDeleteReview = useCallback(async (id) => {
     if (!window.confirm('Are you sure you want to delete this review?')) {
       return;
@@ -193,6 +220,10 @@ export const useAdminBakeryReviewViewModel = () => {
     handleOpenEditModal,
     handleCloseModal,
     handleSaveReview,
-    handleDeleteReview
+    handleDeleteReview,
+    handleModerateReview,
+    statusFilter,
+    setStatusFilter,
+    pendingCount
   };
 };

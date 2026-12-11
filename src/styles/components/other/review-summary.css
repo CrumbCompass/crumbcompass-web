@@ -1,0 +1,28 @@
+/* AI review summary on bakery and product profiles (components/ReviewSummary.jsx) */
+.ai-review-summary {
+  margin-block: 1.25rem;
+  padding: 1rem 1.25rem;
+  background: var(--background-like);
+  border: 1px solid var(--line);
+  border-inline-start: 4px solid var(--primary);
+  border-radius: var(--border-radius);
+}
+
+.ai-review-summary-title {
+  margin: 0 0 0.5rem;
+  font-size: 1.05rem;
+  color: var(--text-theme);
+}
+
+.ai-review-summary-text {
+  margin: 0;
+  line-height: 1.6;
+  color: var(--text-theme);
+  text-wrap: pretty;
+}
+
+.ai-review-summary-meta {
+  margin: 0.5rem 0 0;
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
