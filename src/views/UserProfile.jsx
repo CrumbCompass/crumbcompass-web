@@ -3,6 +3,8 @@ import { useUserProfileViewModel } from '../viewmodels/useUserProfileViewModel';
 import Button from '../components/Button';
 import { Link } from 'react-router-dom';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 // New component for collapsible review text
 const CollapsibleReviewText = ({ text }) => {
@@ -29,6 +31,7 @@ const CollapsibleReviewText = ({ text }) => {
 };
 
 const UserProfile = () => {
+  useDocumentMeta(staticPageMeta('/profile'));
   const {
     currentUser,
     userStats,

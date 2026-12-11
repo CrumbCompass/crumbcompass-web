@@ -3,8 +3,11 @@ import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
 import { useFacetedSearchViewModel } from '../viewmodels/useFacetedSearchViewModel';
 import FacetedSearch from '../components/FacetedSearch';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const HomePage = () => {
+  useDocumentMeta(staticPageMeta('/'));
   const {
     topBakeries,
     loading: topBakeriesLoading,

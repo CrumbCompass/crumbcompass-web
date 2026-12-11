@@ -3,8 +3,11 @@ import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewM
 import SearchDropdown from '../components/SearchDropdown';
 import Button from '../components/Button';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const BakeryRankings = () => {
+  useDocumentMeta(staticPageMeta('/bakery-rankings'));
   const {
     bakeries,
     totalBakeries,

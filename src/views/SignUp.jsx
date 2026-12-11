@@ -1,8 +1,11 @@
 import { useSignUpViewModel } from '../viewmodels/useSignUpViewModel';
 import Button from '../components/Button';
 import BrandName from '../components/BrandName';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const SignUp = () => {
+  useDocumentMeta(staticPageMeta('/signup'));
   const {
     formData,
     isSubmitting,

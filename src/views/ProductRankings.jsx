@@ -1,8 +1,12 @@
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, useNavigate, useLocation } from 'react-router-dom';
 import { useProductRankingsViewModel } from '../viewmodels/useProductRankingsViewModel';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const ProductRankings = () => {
+  const { pathname } = useLocation();
+  useDocumentMeta(staticPageMeta('/product-rankings', pathname));
   const navigate = useNavigate();
   const {
     category,
