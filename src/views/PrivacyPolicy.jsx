@@ -1,5 +1,6 @@
 import React from 'react';
 import '../styles/components/other/privacypolicy.css';
+import BrandName from '../components/BrandName';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
@@ -10,7 +11,7 @@ const PrivacyPolicy = () => {
       <div className="privacy-policy">
         <h1>Data Usage and Privacy Policy</h1>
         <p>
-          At <strong>CrumbCompass</strong>, we are committed to protecting your personal data and ensuring your privacy.
+          At <strong><BrandName /></strong>, we are committed to protecting your personal data and ensuring your privacy.
           We strictly adhere to the guidelines set forth by the General Data Protection Regulation (GDPR) to safeguard your information and respect your rights.
         </p>
 
@@ -31,7 +32,7 @@ const PrivacyPolicy = () => {
         {/* Entity and Data Responsibility */}
         <h2>Data Controller</h2>
         <p>
-          <strong>CrumbCompass</strong> is not a juridical entity.
+          <strong><BrandName /></strong> is not a juridical entity.
           Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:crumbcompass@gmail.com">crumbcompass@gmail.com</a>.
         </p>
 
