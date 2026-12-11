@@ -96,13 +96,13 @@
 }
 
 .admin-sidebar nav a:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--text-theme);
 }
 
 .admin-sidebar nav a.active {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   border-left: 3px solid var(--crust);
   font-weight: 500;
 }
@@ -233,7 +233,7 @@
 }
 
 .table tr:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .table .actions {
@@ -270,8 +270,8 @@
 .form-group textarea:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.16);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 .form-actions {
@@ -348,7 +348,7 @@
 }
 
 .section-icon {
-  color: var(--honey-text);
+  color: var(--saffron-text);
 }
 
 .section-description {
@@ -390,8 +390,8 @@
 }
 
 .admin-search-input:focus {
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.16);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
   outline: 2px solid var(--crust);
   outline-offset: 1px;
 }
@@ -407,7 +407,7 @@
 }
 
 .admin-search-input:focus + .admin-search-icon {
-  color: var(--honey-text);
+  color: var(--saffron-text);
 }
 
 .admin-clear-button {
@@ -428,7 +428,7 @@
 }
 
 .admin-clear-button:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--text-dark);
 }
 
@@ -485,7 +485,7 @@
 }
 
 .admin-table tr:hover td {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 /* Table actions */
@@ -513,7 +513,7 @@
 }
 
 .action-button.edit:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--text-dark);
 }
 
@@ -523,5 +523,5 @@
 }
 
 .action-button.delete:hover {
-  background-color: rgba(179, 64, 42, 0.1);
+  background-color: var(--error-tint);
 }

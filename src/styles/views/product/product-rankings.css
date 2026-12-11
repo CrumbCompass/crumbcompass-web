@@ -62,7 +62,7 @@
 
 .product-nav-item {
   padding: 0.5rem 1.1rem;
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   cursor: pointer;
@@ -78,9 +78,9 @@
 }
 
 .product-nav-item.product-active {
-  background-color: var(--honey);
-  color: var(--on-honey);
-  border-color: var(--honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
+  border-color: var(--saffron);
 }
 
 /* Ranking Section */
@@ -113,7 +113,7 @@
   width: 80px;
   height: 3px;
   border-radius: 3px;
-  background-color: var(--honey);
+  background-color: var(--saffron);
 }
 
 /* Product Rankings Grid */
@@ -161,8 +161,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,17 +174,17 @@
 /* Medal styling for top three */
 .product-ranking-card:nth-child(1) .product-rank-badge {
   background-color: var(--gold);
-  color: var(--on-honey);
+  color: var(--on-saffron);
 }
 
 .product-ranking-card:nth-child(2) .product-rank-badge {
   background-color: var(--silver);
-  color: var(--on-honey);
+  color: var(--on-saffron);
 }
 
 .product-ranking-card:nth-child(3) .product-rank-badge {
   background-color: var(--bronze);
-  color: var(--on-honey);
+  color: var(--on-saffron);
 }
 
 .product-ranking-card:nth-child(1) {
@@ -283,7 +283,7 @@
   font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--honey-text);
+  color: var(--saffron-text);
   font-variant-numeric: tabular-nums;
 }
 
@@ -291,42 +291,6 @@
   font-size: 0.78rem;
   color: var(--olive);
   margin-top: 5px;
-}
-
-/* Cookie Rating Display */
-.product-cookie-display {
-  display: flex;
-  align-items: center;
-  margin: 5px 0;
-}
-
-.product-cookie-filled,
-.product-cookie-empty {
-  font-size: 1.2rem;
-  margin: 0 1px;
-}
-
-.product-cookie-filled {
-  opacity: 1;
-}
-
-.product-cookie-empty {
-  opacity: 0.3;
-}
-
-.product-cookie-half-container {
-  position: relative;
-  width: 1.2rem;
-  height: 1.2rem;
-  overflow: hidden;
-  margin: 0 1px;
-}
-
-.product-cookie-half {
-  position: absolute;
-  font-size: 1.2rem;
-  width: 0.6rem;
-  height: 1.2rem;
 }
 
 /* Loading and Error States */
@@ -371,12 +335,12 @@
 }
 
 .product-btn-primary {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
 }
 
 .product-btn-primary:hover {
-  background-color: var(--crust);
-  color: var(--glow);
+  background-color: var(--saffron-hover);
+  color: var(--on-saffron);
   transform: translateY(-1px);
 }

@@ -22,7 +22,7 @@
   left: 0;
   right: 0;
   bottom: 0;
-  background: linear-gradient(160deg, rgba(51, 41, 28, 0.12) 0%, rgba(51, 41, 28, 0.42) 100%);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--brand-char) 12%, transparent) 0%, color-mix(in oklab, var(--brand-char) 42%, transparent) 100%);
   display: flex;
   align-items: flex-end;
   padding: 20px;
@@ -85,12 +85,12 @@
     font-weight: 700;
     font-size: 1.6rem;
     line-height: 1;
-    color: var(--honey-text);
+    color: var(--saffron-text);
     font-variant-numeric: tabular-nums;
   }
 
   .bakery-rating-stars {
-    color: var(--honey-text);
+    color: var(--saffron-text);
     font-size: 1.2rem;
   }
 
@@ -139,7 +139,7 @@
     left: 0;
     right: 0;
     height: 3px;
-    background-color: var(--honey);
+    background-color: var(--saffron);
   }
 
   .tab-content {
@@ -223,7 +223,7 @@
 
   /* Popular items styling */
   .most-popular-section {
-    background-color: var(--honey-tint);
+    background-color: var(--saffron-tint);
     padding: 20px;
     border-radius: var(--border-radius);
     border: 1px solid var(--line);
@@ -260,7 +260,7 @@
   .popular-item-img-placeholder {
     width: 80px;
     height: 80px;
-    background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
+    background: linear-gradient(142deg, var(--saffron) 0%, var(--crust) 100%);
   }
 
   .popular-item-info {
@@ -286,7 +286,7 @@
   }
 
   .popular-item-rating .stars {
-    color: var(--honey-text);
+    color: var(--saffron-text);
   }
 
   /* Reviews section styling */
@@ -317,7 +317,7 @@
     font-size: 2.8rem;
     font-weight: 700;
     line-height: 1;
-    color: var(--honey-text);
+    color: var(--saffron-text);
     font-variant-numeric: tabular-nums;
   }
 
@@ -338,7 +338,7 @@
     padding: 0.95rem 1.05rem;
     border-radius: var(--border-radius);
     box-shadow: var(--shadow);
-    border-left: 3px solid var(--honey);
+    border-left: 3px solid var(--saffron);
   }
 
   .review-header {
@@ -369,7 +369,7 @@
   }
 
   .star.filled {
-    color: var(--honey-text);
+    color: var(--saffron-text);
   }
 
   .review-text {

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
 import { useFacetedSearchViewModel } from '../viewmodels/useFacetedSearchViewModel';
 import FacetedSearch from '../components/FacetedSearch';
+import RatingStar from '../components/RatingStar';
 
 const HomePage = () => {
   const {
@@ -65,7 +66,7 @@ const HomePage = () => {
         <h3 className="cc-card-name">{bakery.name}</h3>
         <p className="cc-card-desc">{getBakeryDescription(bakery)}</p>
         <div className="cc-card-ft">
-          <span className="cc-sc">🍪 {getDisplayRating(bakery)}</span>
+          <span className="cc-sc"><RatingStar fill="full" /> {getDisplayRating(bakery)}</span>
           <span className="cc-card-rev">{bakery.review_count || 0} reviews</span>
         </div>
       </div>
@@ -80,7 +81,7 @@ const HomePage = () => {
           <p className="cc-eyebrow">Copenhagen's bakery guide</p>
           <h1 id="cc-hero-h">Find the <em>perfect</em> bakery morning</h1>
           <p className="cc-hero-sub">
-            Browse Copenhagen's bakeries and pastries, rated on a cookie scale,
+            Browse Copenhagen's bakeries and pastries, rated out of 10,
             so you always know what to bite into next.
           </p>
         </div>

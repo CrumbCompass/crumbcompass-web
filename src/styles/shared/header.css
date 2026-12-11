@@ -8,7 +8,7 @@
   background: transparent;
 }
 
-/* Minimalist sticky nav: translucent wheat + blur + honey hairline */
+/* Minimalist sticky nav: translucent wheat + blur + saffron hairline */
 .cc-nav {
   background: var(--nav-bg);
   backdrop-filter: blur(14px);
@@ -30,21 +30,24 @@
 .cc-nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   justify-self: start;
   text-decoration: none;
 }
 
-.cc-nav-wm {
-  font-family: var(--font-display, 'Petrona', serif);
-  font-weight: 700;
-  font-size: 1.08rem;
-  color: var(--char);
-  letter-spacing: -0.01em;
+/* Logo: Char line art and wordmark, Saffron star. --char turns light in dark mode. */
+.cc-nav-brand .cc-mark,
+.cc-nav-brand .cc-wordmark {
+  flex: none;
+  display: block;
 }
 
-.cc-nav-wm span {
-  color: var(--crust);
+.cc-mark-line {
+  fill: var(--char);
+}
+
+.cc-mark-star {
+  fill: var(--brand-saffron);
 }
 
 /* Quiet centered links */
@@ -94,7 +97,7 @@
 
 .cc-nav-icon:hover {
   background: var(--glow);
-  border-color: var(--honey);
+  border-color: var(--saffron);
 }
 
 /* Quiet text link (Log in) */
@@ -117,8 +120,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--saffron);
+  color: var(--on-saffron);
   border: none;
   border-radius: 22px;
   padding: 0.45rem 1.15rem;
@@ -131,14 +134,14 @@
 }
 
 .cc-btn-si:hover {
-  background: var(--crust);
-  color: var(--glow);
+  background: var(--saffron-hover);
+  color: var(--on-saffron);
   transform: translateY(-1px);
 }
 
 /* Solid variant reads identically today, reserved for future emphasis */
 .cc-btn-si--solid {
-  background: var(--honey);
+  background: var(--saffron);
 }
 
 @media (max-width: 768px) {
@@ -176,8 +179,9 @@
   .cc-btn-si--solid {
     padding: 0.45rem 0.9rem;
   }
-  .cc-nav-wm {
-    font-size: 0.98rem;
+  /* Symbol only on small screens: the compact-navigation use in the guidelines */
+  .cc-nav-brand .cc-wordmark {
+    display: none;
   }
 }
 

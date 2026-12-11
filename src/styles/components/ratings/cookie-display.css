@@ -1,69 +1,48 @@
-/* Improved Cookie Display for Profile Pages */
+/* Rating stars: the brand four-point compass star (RatingStar.jsx).
+   Filled stars are Saffron with a --saffron-text outline, so the shape keeps
+   3:1 contrast on Wheat; empty stars are an Olive outline. */
+.cc-star {
+  position: relative;
+  display: inline-flex;
+  line-height: 1;
+}
+
+.cc-star svg {
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.cc-star--full svg,
+.cc-star .cc-star-half {
+  fill: var(--saffron);
+  stroke: var(--saffron-text);
+}
+
+.cc-star--empty svg,
+.cc-star--half svg {
+  fill: transparent;
+  stroke: var(--olive);
+}
+
+.cc-star .cc-star-half {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 50% 0 0);
+}
+
 .cookie-display {
   display: flex;
   align-items: center;
+  gap: 0.2em;
   margin: 0 5px;
-}
-
-.cookie-filled {
-  color: var(--honey-text);
   font-size: 1.2rem;
 }
 
-.cookie-empty {
-  color: var(--olive); /* Muted olive tint for unfilled cookies */
-  opacity: 0.3;
-  filter: grayscale(85%);
-  font-size: 1.2rem;
-}
-
-.cookie-half-container {
-  position: relative;
-  width: 0.6rem; /* Matches half the width of a filled cookie */
-  height: 1.2rem; /* Matches the height of a filled cookie */
-  overflow: hidden; /* Ensures only part of the cookie is visible */
-  margin-left: 3.5px;
-  margin-right: 5px;
-  display: flex; /* Ensures proper alignment */
-  align-items: center; /* Centers the half cookie vertically */
-}
-
-.cookie-half {
-  position: absolute;
-  left: -0.15rem; /* Aligns the cookie to the left edge of the container */
-  font-size: 1.2rem; /* Matches .cookie-filled and .cookie-empty */
-  color: var(--honey-text);
-  clip-path: inset(0 50% 0 0); /* Clips the right half of the cookie */
-}
-
-/* Sizes */
-.cookie-display.cookie-large .cookie-filled,
-.cookie-display.cookie-large .cookie-empty {
+.cookie-display.cookie-large {
   font-size: 1.8rem;
 }
 
-.cookie-display.cookie-large .cookie-half-container {
-  width: 0.9rem;
-  height: 1.8rem;
-  margin-right: 10px;
-}
-
-.cookie-display.cookie-large .cookie-half {
-  font-size: 1.8rem;
-}
-
-.cookie-display.cookie-small .cookie-filled,
-.cookie-display.cookie-small .cookie-empty {
-  font-size: 0.9rem;
-}
-
-.cookie-display.cookie-small .cookie-half-container {
-  width: 0.45rem;
-  height: 0.9rem;
-  margin-right: 5px;
-}
-
-.cookie-display.cookie-small .cookie-half {
+.cookie-display.cookie-small {
   font-size: 0.9rem;
 }
 
@@ -104,7 +83,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  color: var(--honey-text);
+  color: var(--saffron-text);
   margin-bottom: 5px;
 }
 

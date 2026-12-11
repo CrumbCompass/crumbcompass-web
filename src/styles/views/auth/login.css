@@ -2,8 +2,8 @@
 .auth-error {
   margin: 1rem 0;
   padding: 0.6rem 0.8rem;
-  background-color: rgba(179, 64, 42, 0.1);
-  border: 1px solid rgba(179, 64, 42, 0.28);
+  background-color: var(--error-tint);
+  border: 1px solid var(--error-border);
   border-radius: var(--border-radius);
   color: var(--error);
   font-size: 0.875rem;
@@ -53,8 +53,8 @@
 .login-form .form-group input:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.16);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 .login-form .form-group input:disabled {
