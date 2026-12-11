@@ -3,6 +3,7 @@ import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useUser } from '../store/UserContext';
 import { User, Plus } from 'lucide-react';
 import ReviewModal from './ReviewModal';
+import { BrandSymbol, BrandWordmark } from './BrandLogo';
 
 const NavBar = () => {
   const { currentUser } = useUser();
@@ -40,13 +41,8 @@ const NavBar = () => {
       <nav className="cc-nav" aria-label="Main navigation">
         <div className="cc-nav-inner">
           <Link to="/" className="cc-nav-brand" aria-label="CrumbCompass home">
-            {/* C-compass mark (code-drawn stand-in until the final logo files exist).
-                Colours come from header.css so the C turns light in dark mode. */}
-            <svg className="cc-mark" width="30" height="30" viewBox="0 0 32 32" aria-hidden="true">
-              <path className="cc-mark-c" d="M25.19 8.29A12 12 0 1 0 25.19 23.71" />
-              <path className="cc-mark-star" d="M16 8.5 17.4 14.6 23.5 16 17.4 17.4 16 23.5 14.6 17.4 8.5 16 14.6 14.6Z" />
-            </svg>
-            <span className="cc-nav-wm">CrumbCompass</span>
+            <BrandSymbol />
+            <BrandWordmark />
           </Link>
 
           <ul className="cc-nav-links">

@@ -30,29 +30,20 @@
 .cc-nav-brand {
   display: flex;
   align-items: center;
-  gap: 0.5rem;
+  gap: 0.6rem;
   justify-self: start;
   text-decoration: none;
 }
 
-.cc-nav-wm {
-  font-family: var(--font-display, 'Petrona', serif);
-  font-weight: 700;
-  font-size: 1.08rem;
-  color: var(--char);
-  letter-spacing: -0.01em;
-}
-
-/* Logo: Char C and wordmark, Saffron star. --char turns light in dark mode. */
-.cc-mark {
+/* Logo: Char line art and wordmark, Saffron star. --char turns light in dark mode. */
+.cc-nav-brand .cc-mark,
+.cc-nav-brand .cc-wordmark {
   flex: none;
+  display: block;
 }
 
-.cc-mark-c {
-  fill: none;
-  stroke: var(--char);
-  stroke-width: 3;
-  stroke-linecap: round;
+.cc-mark-line {
+  fill: var(--char);
 }
 
 .cc-mark-star {
@@ -188,8 +179,9 @@
   .cc-btn-si--solid {
     padding: 0.45rem 0.9rem;
   }
-  .cc-nav-wm {
-    font-size: 0.98rem;
+  /* Symbol only on small screens: the compact-navigation use in the guidelines */
+  .cc-nav-brand .cc-wordmark {
+    display: none;
   }
 }
 
