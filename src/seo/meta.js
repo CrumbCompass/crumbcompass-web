@@ -1,0 +1,284 @@
+// Page metadata for search engines, AI search and link previews.
+//
+// Plain functions with no React or DOM, so the same code runs in the browser
+// (useDocumentMeta) and at build time (scripts/prerender.mjs). Each builder
+// returns { title, description, path, image, imageAlt, type, noindex, jsonLd }.
+
+// Brand rule: CRUMB.COMPASS is the styled name; plain text that can't be styled uses CRUMB_COMPASS.
+export const SITE_NAME = 'CRUMB_COMPASS';
+// Other ways people write the name, so search engines connect them to the site
+export const SITE_ALTERNATE_NAMES = ['CRUMB.COMPASS', 'Crumb Compass', 'CrumbCompass'];
+export const SITE_URL = 'https://crumbcompass.dk';
+export const DEFAULT_IMAGE = '/og-image.jpg';
+export const DEFAULT_IMAGE_ALT = "CRUMB.COMPASS logo: Copenhagen's bakery guide";
+export const DEFAULT_DESCRIPTION =
+  "Copenhagen's independent bakery guide. Browse bakeries and pastries rated out of 10, so you always know what to bite into next.";
+
+// Same slug the app's links use: lower case, whitespace to hyphens.
+export const bakerySlug = (name = '') => name.toLowerCase().replace(/\s+/g, '-');
+export const bakeryPath = (name) => `/bakery/${encodeURIComponent(bakerySlug(name))}`;
+export const productPath = (id) => `/product/${encodeURIComponent(id)}`;
+
+export const absoluteUrl = (pathOrUrl) => {
+  if (!pathOrUrl) return SITE_URL;
+  if (/^https?:\/\//i.test(pathOrUrl)) return pathOrUrl;
+  return `${SITE_URL}${pathOrUrl.startsWith('/') ? '' : '/'}${pathOrUrl}`;
+};
+
+const withSiteName = (title) => (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
+
+// API fields come camelCase from the backend; accept snake_case too.
+const pick = (obj, ...keys) => {
+  for (const key of keys) {
+    if (obj?.[key] !== undefined && obj?.[key] !== null) return obj[key];
+  }
+  return undefined;
+};
+
+export const ratingOf = (item) => {
+  const value = Number(pick(item, 'averageRating', 'average_rating'));
+  const count = Number(pick(item, 'reviewCount', 'review_count'));
+  return {
+    value: Number.isFinite(value) && value > 0 ? Math.round(value * 10) / 10 : null,
+    count: Number.isFinite(count) ? count : 0,
+  };
+};
+
+const aggregateRating = ({ value, count }) =>
+  value && count > 0
+    ? {
+        '@type': 'AggregateRating',
+        ratingValue: value,
+        reviewCount: count,
+        bestRating: 10,
+        worstRating: 1,
+      }
+    : undefined;
+
+export const bakeryAddress = (bakery) => {
+  const street = [pick(bakery, 'streetName', 'street_name'), pick(bakery, 'streetNumber', 'street_number')]
+    .filter(Boolean)
+    .join(' ');
+  const zip = pick(bakery, 'zipCode', 'zip_code');
+  return { street, zip, text: [street, zip].filter(Boolean).join(', ') };
+};
+
+const ratingSentence = ({ value, count }) =>
+  value && count > 0
+    ? `Rated ${value}/10 from ${count} review${count === 1 ? '' : 's'}`
+    : 'Not rated yet';
+
+// Static routes. noindex pages are private or forms: no value in search results.
+const STATIC_PAGES = {
+  '/': {
+    title: null,
+    description: DEFAULT_DESCRIPTION,
+  },
+  '/bakery-rankings': {
+    title: 'Best bakeries in Copenhagen, ranked',
+    description:
+      'Every independent bakery in Copenhagen on CRUMB_COMPASS, ranked by reviewers on a 1 to 10 scale for taste, service, price and atmosphere.',
+  },
+  '/product-categories': {
+    title: 'Pastry and bread rankings by category',
+    description:
+      'Find the best cinnamon swirls, croissants, sourdough and more in Copenhagen. Pick a category to see every pastry ranked out of 10.',
+  },
+  '/product-rankings': {
+    title: 'Best pastries in Copenhagen, ranked',
+    description:
+      'The best-rated pastries and breads from Copenhagen bakeries, ranked by CRUMB_COMPASS reviewers on a 1 to 10 scale.',
+  },
+  '/privacy-policy': {
+    title: 'Privacy policy',
+    description: 'How CRUMB_COMPASS collects, uses and protects your data.',
+  },
+  '/login': { title: 'Log in', noindex: true },
+  '/signup': { title: 'Sign up', noindex: true },
+  '/forgot-password': { title: 'Reset your password', noindex: true },
+  '/profile': { title: 'Your profile', noindex: true },
+  '/bakery-rating': { title: 'Rate a bakery', noindex: true },
+  '/product-rating': { title: 'Rate a pastry', noindex: true },
+  '/admin-dashboard': { title: 'Admin', noindex: true },
+};
+
+export const INDEXABLE_STATIC_PATHS = Object.entries(STATIC_PAGES)
+  .filter(([, page]) => !page.noindex)
+  .map(([path]) => path);
+
+export const STATIC_PATHS = Object.keys(STATIC_PAGES);
+
+const organizationJsonLd = () => ({
+  '@type': 'Organization',
+  '@id': `${SITE_URL}/#organization`,
+  name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAMES,
+  url: SITE_URL,
+  logo: absoluteUrl('/android-chrome-512x512.png'),
+  email: 'crumbcompass@gmail.com',
+});
+
+const websiteJsonLd = () => ({
+  '@type': 'WebSite',
+  '@id': `${SITE_URL}/#website`,
+  name: SITE_NAME,
+  alternateName: SITE_ALTERNATE_NAMES,
+  url: SITE_URL,
+  description: DEFAULT_DESCRIPTION,
+  inLanguage: 'en',
+  publisher: { '@id': `${SITE_URL}/#organization` },
+});
+
+// key: an entry of STATIC_PAGES. path: the canonical path, when it differs
+// from the key (e.g. /product-rankings/3 uses the /product-rankings text).
+export const staticPageMeta = (key, path = key) => {
+  const page = STATIC_PAGES[key] || STATIC_PAGES['/'];
+  return {
+    title: withSiteName(page.title),
+    description: page.description || DEFAULT_DESCRIPTION,
+    path,
+    image: DEFAULT_IMAGE,
+    imageAlt: DEFAULT_IMAGE_ALT,
+    type: 'website',
+    noindex: Boolean(page.noindex),
+    jsonLd:
+      key === '/'
+        ? { '@context': 'https://schema.org', '@graph': [websiteJsonLd(), organizationJsonLd()] }
+        : null,
+  };
+};
+
+// products: optional list of this bakery's products, for the menu in JSON-LD.
+export const bakeryMeta = (bakery, products = []) => {
+  const name = pick(bakery, 'name') || 'Bakery';
+  const path = bakeryPath(name);
+  const rating = ratingOf(bakery);
+  const address = bakeryAddress(bakery);
+  const image = pick(bakery, 'imageUrl', 'image_url');
+  const website = pick(bakery, 'websiteUrl', 'website_url');
+
+  const description = [
+    `${name} is an independent bakery in Copenhagen${address.text ? ` at ${address.text}` : ''}.`,
+    `${ratingSentence(rating)} on CRUMB_COMPASS.`,
+  ].join(' ');
+
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Bakery',
+    '@id': `${absoluteUrl(path)}#bakery`,
+    name,
+    url: absoluteUrl(path),
+    description,
+    image: image ? absoluteUrl(image) : undefined,
+    sameAs: website ? [website] : undefined,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: address.street || undefined,
+      postalCode: address.zip || undefined,
+      addressLocality: 'Copenhagen',
+      addressCountry: 'DK',
+    },
+    aggregateRating: aggregateRating(rating),
+    hasMenu: products.length
+      ? {
+          '@type': 'Menu',
+          hasMenuItem: products.map((product) => ({
+            '@type': 'MenuItem',
+            name: product.name,
+            url: absoluteUrl(productPath(product.id)),
+          })),
+        }
+      : undefined,
+  };
+
+  return {
+    title: withSiteName(`${name}: reviews and ratings`),
+    description,
+    path,
+    image: image || DEFAULT_IMAGE,
+    imageAlt: image ? name : DEFAULT_IMAGE_ALT,
+    type: 'website',
+    noindex: false,
+    jsonLd,
+  };
+};
+
+export const productMeta = (product, bakery) => {
+  const name = pick(product, 'name') || 'Pastry';
+  const id = pick(product, 'id');
+  const path = productPath(id);
+  const rating = ratingOf(product);
+  const bakeryName = pick(bakery, 'name');
+  const image = pick(product, 'imageUrl', 'image_url');
+  const own = pick(product, 'description');
+
+  const description = [
+    `${name}${bakeryName ? ` from ${bakeryName}` : ''} in Copenhagen.`,
+    `${ratingSentence(rating)} on CRUMB_COMPASS.`,
+    own ? String(own).trim() : '',
+  ]
+    .filter(Boolean)
+    .join(' ')
+    .slice(0, 300);
+
+  // Product with aggregateRating is valid for Google review snippets.
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    '@id': `${absoluteUrl(path)}#product`,
+    name,
+    url: absoluteUrl(path),
+    description,
+    image: image ? absoluteUrl(image) : undefined,
+    brand: bakeryName ? { '@type': 'Brand', name: bakeryName } : undefined,
+    aggregateRating: aggregateRating(rating),
+    isRelatedTo: bakeryName
+      ? { '@type': 'Bakery', name: bakeryName, url: absoluteUrl(bakeryPath(bakeryName)) }
+      : undefined,
+  };
+
+  return {
+    title: withSiteName(bakeryName ? `${name} from ${bakeryName}` : name),
+    description,
+    path,
+    image: image || DEFAULT_IMAGE,
+    imageAlt: image ? name : DEFAULT_IMAGE_ALT,
+    type: 'website',
+    noindex: false,
+    jsonLd,
+  };
+};
+
+// JSON.stringify drops undefined fields, so optional schema.org fields vanish.
+// "<" is escaped so the JSON can't close the <script> it sits in.
+export const serializeJsonLd = (data) => JSON.stringify(data).replace(/</g, '\\u003c');
+
+// The <head> tags for a page, as [tagName, attributes] pairs. The browser hook
+// turns them into elements; the prerender script into HTML.
+export const headTags = (meta) => {
+  // path null: the SPA fallback shell (index.html), served for every route
+  // that has no prerendered file, so it must not claim a canonical URL.
+  const url = meta.path ? absoluteUrl(meta.path) : null;
+  const image = absoluteUrl(meta.image || DEFAULT_IMAGE);
+  const isDefaultImage = !meta.image || meta.image === DEFAULT_IMAGE;
+  const tags = [
+    ['meta', { name: 'description', content: meta.description }],
+    ['meta', { property: 'og:site_name', content: SITE_NAME }],
+    ['meta', { property: 'og:type', content: meta.type || 'website' }],
+    ['meta', { property: 'og:title', content: meta.title }],
+    ['meta', { property: 'og:description', content: meta.description }],
+    ['meta', { property: 'og:image', content: image }],
+    ['meta', { property: 'og:image:alt', content: meta.imageAlt || DEFAULT_IMAGE_ALT }],
+    ['meta', { name: 'twitter:card', content: 'summary_large_image' }],
+  ];
+  if (url) {
+    tags.push(['link', { rel: 'canonical', href: url }]);
+    tags.push(['meta', { property: 'og:url', content: url }]);
+  }
+  if (isDefaultImage) {
+    tags.push(['meta', { property: 'og:image:width', content: '1200' }]);
+    tags.push(['meta', { property: 'og:image:height', content: '630' }]);
+  }
+  if (meta.noindex) tags.push(['meta', { name: 'robots', content: 'noindex' }]);
+  return tags;
+};

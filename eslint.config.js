@@ -11,6 +11,12 @@ export default [
     languageOptions: { globals: globals.node },
   },
   {
+    // Build scripts (Node ES modules)
+    files: ['scripts/**/*.mjs'],
+    languageOptions: { globals: globals.node, ecmaVersion: 'latest', sourceType: 'module' },
+    rules: js.configs.recommended.rules,
+  },
+  {
     files: ['**/*.{js,jsx}'],
     languageOptions: {
       ecmaVersion: 2020,
