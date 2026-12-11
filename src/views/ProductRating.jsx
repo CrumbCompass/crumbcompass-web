@@ -1,7 +1,10 @@
 import { useProductRatingViewModel } from '../viewmodels/useProductRatingViewModel';
 import CookieRating from '../components/CookieRatingComponent.jsx';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const ProductRating = () => {
+  useDocumentMeta(staticPageMeta('/product-rating'));
   const {
     selectedBakery,
     productRatings,

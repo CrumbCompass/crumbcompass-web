@@ -7,6 +7,7 @@ import bakeryLogo from '../assets/bageri-logo.jpeg';
 import bakeryHeader from '../assets/storefront.webp';
 import BakeryMenuTab from '../components/BakeryMenuTab';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
 
 const BakeryProfile = () => {
   const { bakeryName } = useParams();
@@ -24,6 +25,7 @@ const BakeryProfile = () => {
   
   const {
     bakery,
+    pageMeta,
     bakeryProducts,
     bakeryReviews,
     bakeryStats,
@@ -34,6 +36,7 @@ const BakeryProfile = () => {
     getTopRatedProducts,
     formatDate
   } = useBakeryProfileViewModel(bakeryName);
+  useDocumentMeta(pageMeta);
 
   const openReviewModal = () => {
     setIsReviewModalOpen(true);

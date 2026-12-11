@@ -7,6 +7,8 @@ import AdminBakeryReviewView from './admin/AdminBakeryReviewView';
 import AdminProductReviewView from './admin/AdminProductReviewView';
 import AdminCategoriesManager from '../components/admin/AdminCategoriesManager';
 import Button from '../components/Button';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 
 const AdminHome = ({ stats, recentActivity, loading, formatDate }) => {
@@ -59,6 +61,7 @@ const AdminHome = ({ stats, recentActivity, loading, formatDate }) => {
 };
 
 const Admin = () => {
+  useDocumentMeta(staticPageMeta('/admin-dashboard'));
   const {
     currentUser,
     logout,

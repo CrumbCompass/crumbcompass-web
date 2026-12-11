@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewModel';
 import ReviewModal from '../components/ReviewModal';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
 
 const ProductProfile = () => {
   const { productId } = useParams();
@@ -21,6 +22,7 @@ const ProductProfile = () => {
 
   const {
     product,
+    pageMeta,
     bakery,
     productReviews,
     similarProducts,
@@ -31,6 +33,7 @@ const ProductProfile = () => {
     calculateRatings,
     formatDate,
   } = useProductProfileViewModel(productId);
+  useDocumentMeta(pageMeta);
 
   const openReviewModal = () => setIsReviewModalOpen(true);
   const closeReviewModal = () => setIsReviewModalOpen(false);

@@ -7,6 +7,8 @@ import artCroissant from '../assets/cat-croissant.webp';
 import artSourdough from '../assets/cat-sourdough.webp';
 import artCookie from '../assets/cat-cookie.webp';
 import artFlatlay from '../assets/flatlay.webp';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 // Map a category/product name to its Morning Light artwork by keyword
 const CATEGORY_ART = [
@@ -22,6 +24,7 @@ const categoryArt = (name = '') =>
   (CATEGORY_ART.find(([re]) => re.test(name)) || [null, artFlatlay])[1];
 
 const ProductCategorySelection = () => {
+  useDocumentMeta(staticPageMeta('/product-categories'));
   const {
     categories,
     activeCategory,
