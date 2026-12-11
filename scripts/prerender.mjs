@@ -161,7 +161,7 @@ const bakeryBody = (bakery, products) => {
     '<main>',
     `<h1>${escapeHtml(bakery.name)}</h1>`,
     `<p>Independent bakery in Copenhagen${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
-    `<p>CrumbCompass rating: ${escapeHtml(ratingText(bakery))}.</p>`,
+    `<p>CRUMB_COMPASS rating: ${escapeHtml(ratingText(bakery))}.</p>`,
     website ? `<p><a href="${escapeHtml(website)}" rel="noopener">Bakery website</a></p>` : '',
     products.length
       ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byRating).map((p) => productListItem(p)).join('')}</ul>`
@@ -177,7 +177,7 @@ const productBody = (product, bakery) =>
     bakery
       ? `<p>From <a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
       : '',
-    `<p>CrumbCompass rating: ${escapeHtml(ratingText(product))}.</p>`,
+    `<p>CRUMB_COMPASS rating: ${escapeHtml(ratingText(product))}.</p>`,
     product.description ? `<p>${escapeHtml(product.description)}</p>` : '',
     '</main>',
   ].join('');
@@ -202,7 +202,7 @@ const llmsTxt = ({ bakeries, products, bakeryById }) => {
     '',
     `> ${DEFAULT_DESCRIPTION}`,
     '',
-    'CrumbCompass is an independent review site for bakeries in Copenhagen, Denmark. Reviewers rate each bakery and each pastry or bread on a scale from 1 to 10. Ratings on this page were current when the site was last built; each linked page has the latest.',
+    'CRUMB_COMPASS is an independent review site for bakeries in Copenhagen, Denmark. Reviewers rate each bakery and each pastry or bread on a scale from 1 to 10. Ratings on this page were current when the site was last built; each linked page has the latest.',
     '',
     '## Pages',
     '',

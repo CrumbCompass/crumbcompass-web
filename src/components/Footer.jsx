@@ -1,6 +1,8 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
 import { Mail, Instagram } from 'lucide-react';
+import BrandName from './BrandName';
+import { BrandWordmark } from './BrandLogo';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -9,7 +11,7 @@ const Footer = () => {
     <footer className="app-footer">
       <div className="cc-ft-grid">
         <div>
-          <div className="cc-ft-brand">CrumbCompass</div>
+          <div className="cc-ft-brand" role="img" aria-label="CRUMB.COMPASS"><BrandWordmark height={11} /></div>
           <p className="cc-ft-tag">
             Copenhagen's independent guide to bakeries and pastries. We rate on a
             scale of 1 to 10, because every crumb deserves a fair verdict.
@@ -43,7 +45,7 @@ const Footer = () => {
       </div>
 
       <p className="cc-ft-bot">
-        &copy; {currentYear} CrumbCompass · Copenhagen's bakery guide · All scores
+        &copy; {currentYear} <BrandName /> · Copenhagen's bakery guide · All scores
         user-generated · Not affiliated with any bakery
       </p>
     </footer>

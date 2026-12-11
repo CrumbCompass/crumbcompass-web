@@ -1,4 +1,4 @@
-# CrumbCompass welcomes search engines and AI assistants (GPTBot, ClaudeBot,
+# CRUMB_COMPASS welcomes search engines and AI assistants (GPTBot, ClaudeBot,
 # PerplexityBot, Google-Extended and others): everything public may be crawled.
 # Account, admin and rating-form pages carry noindex and are kept out here.
 User-agent: *

@@ -1,5 +1,6 @@
 import { useSignUpViewModel } from '../viewmodels/useSignUpViewModel';
 import Button from '../components/Button';
+import BrandName from '../components/BrandName';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
@@ -17,7 +18,7 @@ const SignUp = () => {
     <div className="container">
       <div className="card">
         <h1>Create Account</h1>
-        <p>Join CrumbCompass to start reviewing bakeries and products</p>
+        <p>Join <BrandName /> to start reviewing bakeries and products</p>
         
                         <form onSubmit={handleSubmit} className="signup-form">
                         <div className="form-group">

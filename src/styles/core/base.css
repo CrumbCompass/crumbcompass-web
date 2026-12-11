@@ -155,3 +155,20 @@ a:hover {
     scroll-behavior: auto;
   }
 }
+
+/* Brand name in running text (BrandName.jsx): spaced capitals in the wordmark face,
+   period tight after the B. Inherits size and colour from the surrounding text. */
+.cc-name {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-style: normal;
+  letter-spacing: 0.25em;
+  /* cancel the spacing after the last letter so punctuation that follows sits normally */
+  margin-inline-end: -0.25em;
+  white-space: nowrap;
+}
+
+/* letter-spacing adds space after each letter; none after the B so the period sits close */
+.cc-name-b {
+  letter-spacing: 0;
+}
