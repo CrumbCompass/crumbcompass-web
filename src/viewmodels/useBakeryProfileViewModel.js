@@ -1,9 +1,10 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect, useCallback, useMemo } from 'react';
 import apiClient from '../services/api';
 import { Bakery } from '../models/Bakery';
 import { Product } from '../models/Product';
 import { BakeryReview, ReviewSummary } from '../models/Review';
 import reviewService from '../services/reviewService';
+import { bakeryMeta } from '../seo/meta';
 
 export const useBakeryProfileViewModel = (bakeryName) => {
   const [bakery, setBakery] = useState(null);
@@ -151,8 +152,23 @@ export const useBakeryProfileViewModel = (bakeryName) => {
     });
   }, []);
 
+  // Title, description and JSON-LD for this page (see src/seo). The rating
+  // comes from /stats, which is what the page itself shows.
+  const pageMeta = useMemo(() => {
+    if (!bakery) return null;
+    return bakeryMeta(
+      {
+        ...bakery,
+        averageRating: bakeryStats?.average_rating,
+        reviewCount: bakeryStats?.review_count,
+      },
+      bakeryProducts
+    );
+  }, [bakery, bakeryStats, bakeryProducts]);
+
   return {
     bakery,
+    pageMeta,
     bakeryProducts,
     bakeryReviews,
     bakeryStats,
