@@ -1,0 +1,57 @@
+name: Deploy staging
+
+# Deploys main to the Vercel project crumbcompass-web after CI passes (STATUS I-4).
+# Vercel's Git integration can't link a private org repo on the Hobby plan, so
+# we deploy with the Vercel CLI instead. Build settings come from vercel.json;
+# build env vars (PRERENDER_API_URL) come from the Vercel project.
+#
+# Needs the repo secret VERCEL_TOKEN (Vercel > Account Settings > Tokens,
+# scoped to the CrumbCompass team). The org and project ids are not secret.
+
+on:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: deploy-staging
+  cancel-in-progress: false
+
+env:
+  VERCEL_ORG_ID: team_oDpwoRJA1edAkZSIGb6bPnsU
+  VERCEL_PROJECT_ID: prj_b0LKAdtlhWo59vRfh5piTyKpSnzB
+
+jobs:
+  deploy:
+    name: vercel deploy
+    # Only after a green CI run on a push to main (not on PRs), or by hand.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push')
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          # The commit CI checked, not whatever main is now.
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm install --global vercel@latest
+      - run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - run: vercel build --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+      - run: vercel deploy --prebuilt --prod --token="$VERCEL_TOKEN"
+        env:
+          VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
