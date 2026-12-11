@@ -4,6 +4,7 @@ import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewM
 import ReviewModal from '../components/ReviewModal';
 import ReviewSummary from '../components/ReviewSummary';
 import RatingStar from '../components/RatingStar';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
 
 const ProductProfile = () => {
   const { productId } = useParams();
@@ -22,6 +23,7 @@ const ProductProfile = () => {
 
   const {
     product,
+    pageMeta,
     bakery,
     productReviews,
     reviewSummary,
@@ -33,6 +35,7 @@ const ProductProfile = () => {
     calculateRatings,
     formatDate,
   } = useProductProfileViewModel(productId);
+  useDocumentMeta(pageMeta);
 
   const openReviewModal = () => setIsReviewModalOpen(true);
   const closeReviewModal = () => setIsReviewModalOpen(false);

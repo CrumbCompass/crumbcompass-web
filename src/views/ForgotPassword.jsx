@@ -2,8 +2,11 @@ import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import apiClient from '../services/api';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const ForgotPassword = () => {
+  useDocumentMeta(staticPageMeta('/forgot-password'));
   const [email, setEmail] = useState('');
   const [status, setStatus] = useState('idle'); // idle | sending | sent | error
   const [message, setMessage] = useState('');

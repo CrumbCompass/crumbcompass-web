@@ -1,7 +1,10 @@
 import React from 'react';
 import '../styles/components/other/privacypolicy.css';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const PrivacyPolicy = () => {
+  useDocumentMeta(staticPageMeta('/privacy-policy'));
   return (
     <div className="container">
       <div className="privacy-policy">

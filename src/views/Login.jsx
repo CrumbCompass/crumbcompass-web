@@ -1,8 +1,11 @@
 import { Link } from 'react-router-dom';
 import { useLoginViewModel } from '../viewmodels/useLoginViewModel';
 import Button from '../components/Button';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { staticPageMeta } from '../seo/meta';
 
 const Login = () => {
+  useDocumentMeta(staticPageMeta('/login'));
   const {
     email,
     setEmail,

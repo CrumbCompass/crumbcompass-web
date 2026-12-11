@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useMemo } from 'react';
 import apiClient from '../services/api';
 import productService from '../services/productService';
 import bakeryService from '../services/bakeryService';
@@ -6,6 +6,7 @@ import reviewService from '../services/reviewService';
 import { Product } from '../models/Product';
 import { Bakery } from '../models/Bakery';
 import { ProductReview, ReviewSummary } from '../models/Review';
+import { productMeta } from '../seo/meta';
 
 export const useProductProfileViewModel = (productId) => {
   const [product, setProduct] = useState(null);
@@ -193,8 +194,20 @@ export const useProductProfileViewModel = (productId) => {
     });
   };
 
+  // Title, description and JSON-LD for this page (see src/seo), rated from
+  // the same reviews the page shows.
+  const pageMeta = useMemo(() => {
+    if (!product) return null;
+    const rated = productReviews.filter((r) => r.overallRating > 0);
+    const average = rated.length
+      ? rated.reduce((sum, r) => sum + r.overallRating, 0) / rated.length
+      : null;
+    return productMeta({ ...product, averageRating: average, reviewCount: rated.length }, bakery);
+  }, [product, bakery, productReviews]);
+
   return {
     product,
+    pageMeta,
     bakery,
     productReviews,
     reviewSummary,
