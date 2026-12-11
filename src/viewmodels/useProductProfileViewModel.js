@@ -5,12 +5,13 @@ import bakeryService from '../services/bakeryService';
 import reviewService from '../services/reviewService';
 import { Product } from '../models/Product';
 import { Bakery } from '../models/Bakery';
-import { ProductReview } from '../models/Review';
+import { ProductReview, ReviewSummary } from '../models/Review';
 
 export const useProductProfileViewModel = (productId) => {
   const [product, setProduct] = useState(null);
   const [bakery, setBakery] = useState(null);
   const [productReviews, setProductReviews] = useState([]);
+  const [reviewSummary, setReviewSummary] = useState(null);
   const [similarProducts, setSimilarProducts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
@@ -25,6 +26,11 @@ export const useProductProfileViewModel = (productId) => {
         const productData = await productService.getById(productId);
         const productModel = Product.fromApiResponse(productData);
         setProduct(productModel);
+
+        // Optional: the page works without the AI summary.
+        reviewService.getProductReviewSummary(productId)
+          .then((data) => setReviewSummary(ReviewSummary.fromApiResponse(data)))
+          .catch(() => setReviewSummary(null));
         
         if (productModel.categoryId) {
           try {
@@ -191,6 +197,7 @@ export const useProductProfileViewModel = (productId) => {
     product,
     bakery,
     productReviews,
+    reviewSummary,
     similarProducts,
     loading,
     error,

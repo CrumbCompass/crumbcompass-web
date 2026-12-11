@@ -2,13 +2,15 @@ import { useState, useEffect, useCallback } from 'react';
 import apiClient from '../services/api';
 import { Bakery } from '../models/Bakery';
 import { Product } from '../models/Product';
-import { BakeryReview } from '../models/Review';
+import { BakeryReview, ReviewSummary } from '../models/Review';
+import reviewService from '../services/reviewService';
 
 export const useBakeryProfileViewModel = (bakeryName) => {
   const [bakery, setBakery] = useState(null);
   const [bakeryProducts, setBakeryProducts] = useState([]);
   const [bakeryReviews, setBakeryReviews] = useState([]);
   const [bakeryStats, setBakeryStats] = useState(null);
+  const [reviewSummary, setReviewSummary] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('about');
@@ -55,14 +57,18 @@ export const useBakeryProfileViewModel = (bakeryName) => {
         if (!bakeryId) throw new Error('Bakery not found');
 
         // Fetch bakery data, stats, and reviews
-        const [bakeryData, statsData, productsData, reviewsData] = await Promise.all([
+        const [bakeryData, statsData, productsData, reviewsData, summaryData] = await Promise.all([
           apiClient.get(`/bakeries/${bakeryId}`, true),
           apiClient.get(`/bakeries/${bakeryId}/stats`, true),
           apiClient.get(`/bakeries/${bakeryId}/products`, true),
-          apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true)
+          apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true),
+          // Optional: the page works without the AI summary.
+          reviewService.getBakeryReviewSummary(bakeryId).catch(() => null)
         ]);
 
         if (cancelled) return;
+
+        setReviewSummary(ReviewSummary.fromApiResponse(summaryData));
 
         // Process bakery and reviews data
         setBakery(Bakery.fromApiResponse(bakeryData));
@@ -150,6 +156,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
     bakeryProducts,
     bakeryReviews,
     bakeryStats,
+    reviewSummary,
     loading,
     error,
     activeTab,

@@ -5,10 +5,14 @@ export class Review {
       this.overallRating = data.overallRating;
       this.userId = data.userId;
       this.created_at = data.created_at;
+      // 'approved' (public), 'pending' (held by AI moderation for an admin) or 'rejected'
+      this.status = data.status || 'approved';
+      this.moderationReason = data.moderationReason || null;
       
-      // We see that username is undefined but userId exists
-      // Get the username from the user object or generate one based on userId
-      if (data.user && data.user.username) {
+      // The API sends username; older shapes nest it under user.
+      if (data.username) {
+        this.username = data.username;
+      } else if (data.user && data.user.username) {
         this.username = data.user.username;
       } else if (data.userId) {
         // If we have a userId, use it to generate a display name
@@ -45,3 +49,22 @@ export class Review {
       this.product_name = data.product_name;
     }
   }
+
+/** AI summary of a bakery's or product's approved reviews (null text until one exists). */
+export class ReviewSummary {
+  constructor(data = {}) {
+    this.summary = data.summary || null;
+    this.reviewCount = data.reviewCount || 0;
+    this.generatedAt = data.generatedAt || null;
+  }
+
+  static fromApiResponse(data) {
+    return new ReviewSummary(data || {});
+  }
+}
+
+/** Confirmation text after posting a review: held reviews wait for an admin. */
+export const reviewSubmittedMessage = (response, kind) =>
+  response?.status === 'pending'
+    ? `Thanks! Your ${kind} review will appear once an admin has checked it.`
+    : `Your ${kind} review has been published!`;
