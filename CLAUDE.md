@@ -40,4 +40,5 @@ CI also runs `legacy-scan` on every PR as a report (it does not fail the build).
 - **Modals:** `src/components/Modal.jsx` is built on the native `<dialog>`. Reuse it; don't build new overlay divs.
 - **Images:** always set `width`/`height`. Add `loading="lazy"` below the fold and `fetchpriority="high"` on the first image of a page.
 - **Forms** are real `<form onSubmit>` elements with `autocomplete` attributes. No Enter-key handlers.
+- **SEO / prerender:** `npm run build` ends with `scripts/prerender.mjs`, which writes a static HTML file per public page (title, meta, Open Graph, JSON-LD, plain-HTML summary) plus `sitemap.xml` and `llms.txt`. Bakery and product pages need `PRERENDER_API_URL` (the backend's `/api/v1` root) at build time; without it they're skipped and the build still passes. Page metadata lives in `src/seo/meta.js` and is applied in the browser by `useDocumentMeta`; a new public page needs an entry there. Keep the `seo:start`/`seo:end` block and `data-seo` attributes in `index.html`.
 - `npm run test:cucumber` is a leftover; `cucumber.cjs` is commented out and there are no feature files.
