@@ -303,6 +303,26 @@ class ReviewService extends BaseService {
       throw error;
     }
   }
+
+  // AI review summaries (stored server-side, never generated per page view)
+  async getBakeryReviewSummary(bakeryId) {
+    return apiClient.get(`/reviews/summary/bakery/${bakeryId}`, true);
+  }
+
+  async getProductReviewSummary(productId) {
+    return apiClient.get(`/reviews/summary/product/${productId}`, true);
+  }
+
+  // Admin: AI moderation queue and decisions
+  async getModerationQueue() {
+    return apiClient.get('/reviews/moderation', false);
+  }
+
+  async setReviewStatus(kind, id, decision) {
+    // kind: 'bakery' | 'product'; decision: 'approve' | 'reject'
+    return apiClient.post(`/reviews/${kind}/${id}/${decision}`, {});
+  }
+
 }
 
 export default new ReviewService();

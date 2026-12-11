@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react';
 import { useBakeryProfileViewModel } from '../viewmodels/useBakeryProfileViewModel';
 import CookieRating from '../components/CookieRatingComponent';
 import ReviewModal from '../components/ReviewModal';
+import ReviewSummary from '../components/ReviewSummary';
 import bakeryLogo from '../assets/bageri-logo.jpeg';
 import bakeryHeader from '../assets/storefront.webp';
 import BakeryMenuTab from '../components/BakeryMenuTab';
@@ -27,6 +28,7 @@ const BakeryProfile = () => {
     bakeryProducts,
     bakeryReviews,
     bakeryStats,
+    reviewSummary,
     loading,
     error,
     activeTab,
@@ -231,6 +233,8 @@ const BakeryProfile = () => {
                   <span className="total-reviews">{reviewCount} reviews</span>
                 </div>
               </div>
+
+              <ReviewSummary summary={reviewSummary} formatDate={formatDate} />
               
               <div className="reviews-list">
                 {bakeryReviews.length > 0 ? (
