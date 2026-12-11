@@ -1,6 +1,7 @@
 import { useState, useCallback } from 'react';
 import { useReview } from '../store/ReviewContext';
 import { useNotification } from '../store/NotificationContext';
+import { reviewSubmittedMessage } from '../models/Review';
 
 export const useProductRatingViewModel = () => {
   const { 
@@ -39,8 +40,8 @@ export const useProductRatingViewModel = () => {
         return;
       }
       
-      await submitProductReview();
-      showSuccess("Product review saved successfully!");
+      const created = await submitProductReview();
+      showSuccess(reviewSubmittedMessage(created, 'product'));
       goToNextStep('reviewOptions');
     } catch (err) {
       showError(`Failed to submit review: ${err.message || "Please try again"}`);

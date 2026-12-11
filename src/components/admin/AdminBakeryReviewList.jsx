@@ -2,7 +2,9 @@
 import React, { useState } from "react";
 import Button from "../Button";
 
-const BakeryReviewList = ({ reviews, updateReview, updateCallback }) => {
+const STATUS_LABELS = { approved: 'Published', pending: 'Held by AI', rejected: 'Hidden' };
+
+const BakeryReviewList = ({ reviews, updateReview, updateCallback, onModerate }) => {
   // State to track which reviews are expanded
   const [expandedReviews, setExpandedReviews] = useState({});
   
@@ -39,6 +41,7 @@ const BakeryReviewList = ({ reviews, updateReview, updateCallback }) => {
         <thead>
           <tr>
             <th>Review</th>
+            <th>Status</th>
             <th>Overall Rating</th>
             <th>Service Rating</th>
             <th>Price Rating</th>
@@ -82,6 +85,14 @@ const BakeryReviewList = ({ reviews, updateReview, updateCallback }) => {
                     )}
                   </div>
                 </td>
+                <td>
+                  <span className={`review-status review-status--${review.status || 'approved'}`}>
+                    {STATUS_LABELS[review.status] || STATUS_LABELS.approved}
+                  </span>
+                  {review.moderationReason && (
+                    <span className="review-status-reason">{review.moderationReason}</span>
+                  )}
+                </td>
                 <td>{review.overallRating}</td>
                 <td>{review.serviceRating}</td>
                 <td>{review.priceRating}</td>
@@ -91,6 +102,22 @@ const BakeryReviewList = ({ reviews, updateReview, updateCallback }) => {
                 <td>{review.bakery?.name || review.bakery_name || review.bakeryName || '—'}</td>
                 <td>
                   <div className="table-actions">
+                    {onModerate && review.status !== 'approved' && (
+                      <button
+                        className="action-button approve"
+                        onClick={() => onModerate(review.id, 'approve')}
+                      >
+                        Publish
+                      </button>
+                    )}
+                    {onModerate && review.status === 'pending' && (
+                      <button
+                        className="action-button reject"
+                        onClick={() => onModerate(review.id, 'reject')}
+                      >
+                        Hide
+                      </button>
+                    )}
                     <button 
                       className="action-button edit"
                       onClick={() => updateReview(review)}
