@@ -22,8 +22,8 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
-  color: var(--glow);
+  background: var(--saffron);
+  color: var(--on-saffron);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -98,7 +98,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--honey);
+  background-color: var(--saffron);
 }
 
 /* Profile Content */
@@ -128,7 +128,7 @@
   border-radius: var(--border-radius);
   padding: 1.5rem;
   box-shadow: var(--shadow);
-  border-left: 3px solid var(--honey);
+  border-left: 3px solid var(--saffron);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -153,7 +153,7 @@
 }
 
 .review-type-badge {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--crust);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
@@ -177,7 +177,7 @@
 }
 
 .stars {
-  color: var(--honey-text);
+  color: var(--saffron-text);
 }
 
 .review-date {
@@ -243,7 +243,7 @@
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--honey-text);
+  color: var(--saffron-text);
   margin-bottom: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
@@ -255,7 +255,7 @@
 }
 
 .additional-stats {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   border-radius: var(--border-radius);
   border: 1px solid var(--line);
   padding: 1.5rem;
@@ -341,9 +341,9 @@
 }
 
 .form-group input:focus {
-  outline: 2px solid var(--honey);
+  outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
+  border-color: var(--saffron);
 }
 
 .form-actions {
@@ -373,7 +373,7 @@
 .no-reviews {
   text-align: center;
   padding: 3rem;
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   border-radius: var(--border-radius);
   border: 1px solid var(--line);
 }

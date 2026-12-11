@@ -41,8 +41,8 @@
 .signup-form .form-group input:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.16);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 .signup-form .form-group input:disabled {
@@ -78,7 +78,7 @@
 }
 
 .login-link a:hover {
-  color: var(--honey-text);
+  color: var(--saffron-text);
   text-decoration: underline;
 }
 

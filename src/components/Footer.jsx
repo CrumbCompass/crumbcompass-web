@@ -11,7 +11,7 @@ const Footer = () => {
         <div>
           <div className="cc-ft-brand">CrumbCompass</div>
           <p className="cc-ft-tag">
-            Copenhagen's independent guide to bakeries and pastries. We rate on a cookie
+            Copenhagen's independent guide to bakeries and pastries. We rate on a
             scale of 1 to 10, because every crumb deserves a fair verdict.
           </p>
         </div>

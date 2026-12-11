@@ -29,12 +29,12 @@
 }
 
 .review-type-button:hover {
-  background: var(--honey-tint);
+  background: var(--saffron-tint);
 }
 
 .review-type-button.active {
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--saffron);
+  color: var(--on-saffron);
 }
 
 /* Search Section */
@@ -66,8 +66,8 @@
 .search-input:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 .search-status {
@@ -97,12 +97,12 @@
 }
 
 .search-result-item:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .search-result-item.selected {
-  background-color: var(--honey-tint);
-  border-left: 3px solid var(--honey);
+  background-color: var(--saffron-tint);
+  border-left: 3px solid var(--saffron);
 }
 
 .result-item-name {
@@ -208,12 +208,12 @@
 }
 
 .search-result-item:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .search-result-item.selected {
-  background-color: var(--honey-tint);
-  border-left: 3px solid var(--honey);
+  background-color: var(--saffron-tint);
+  border-left: 3px solid var(--saffron);
 }
 
 /* Make search results area slightly taller to accommodate more details */
@@ -263,12 +263,12 @@
 }
 
 .search-result-item:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .search-result-item.selected {
-  background-color: var(--honey-tint);
-  border-left: 3px solid var(--honey);
+  background-color: var(--saffron-tint);
+  border-left: 3px solid var(--saffron);
 }
 
 /* Make search results area slightly taller to accommodate more details */
@@ -303,12 +303,12 @@
 }
 
 .search-result-item:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .search-result-item.selected {
-  background-color: var(--honey-tint);
-  border-left: 3px solid var(--honey);
+  background-color: var(--saffron-tint);
+  border-left: 3px solid var(--saffron);
 }
 
 /* Styling for the result item details */
@@ -343,11 +343,11 @@
   margin-top: -10px;
   margin-bottom: 15px;
   padding: 8px;
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   border-radius: var(--border-radius);
   font-size: 0.9rem;
   color: var(--text-dark);
-  border-left: 3px solid var(--honey);
+  border-left: 3px solid var(--saffron);
 }
 
 /* Review type buttons */
@@ -372,12 +372,12 @@
 }
 
 .review-type-button:hover {
-  background: var(--honey-tint);
+  background: var(--saffron-tint);
 }
 
 .review-type-button.active {
-  background: var(--honey);
-  color: var(--on-honey);
+  background: var(--saffron);
+  color: var(--on-saffron);
 }
 
 /* Search input styling */
@@ -398,8 +398,8 @@
 .search-input:focus {
   outline: 2px solid var(--crust);
   outline-offset: 1px;
-  border-color: var(--honey);
-  box-shadow: 0 0 0 3px rgba(217, 154, 78, 0.18);
+  border-color: var(--saffron);
+  box-shadow: var(--focus-halo);
 }
 
 /* Search status messages */

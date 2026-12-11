@@ -8,14 +8,14 @@
   }
   
   .privacy-policy h1 {
-    color: var(--primary-color);
+    color: var(--crust);
     font-size: 2rem;
     margin-bottom: 1.5rem;
     text-align: center;
   }
   
   .privacy-policy h2 {
-    color: var(--honey-text);
+    color: var(--saffron-text);
     font-size: 1.5rem;
     margin-top: 2rem;
     margin-bottom: 1rem;
@@ -24,7 +24,7 @@
   .privacy-policy p {
     margin-bottom: 1rem;
     line-height: 1.6;
-    color: var(--text);
+    color: var(--text-theme);
   }
   
   .privacy-policy ul {
@@ -35,11 +35,11 @@
   .privacy-policy li {
     margin-bottom: 0.8rem;
     line-height: 1.5;
-    color: var(--text);
+    color: var(--text-theme);
   }
   
   .privacy-policy a {
-    color: var(--honey-text);
+    color: var(--saffron-text);
     text-decoration: none;
     transition: color 0.3s ease;
   }

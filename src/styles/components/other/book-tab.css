@@ -6,7 +6,7 @@
     background-color: var(--secondary-dark);
     border-top-right-radius: var(--border-radius);
     border-bottom-right-radius: var(--border-radius);
-    box-shadow: 3px 0 18px rgba(51, 41, 28, 0.10);
+    box-shadow: 3px 0 18px var(--ink-shadow);
     width: 60px;
     height: auto;
     z-index: 999;

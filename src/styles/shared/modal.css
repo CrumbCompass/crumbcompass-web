@@ -9,12 +9,12 @@ dialog.modal {
   border-radius: 8px;
   background-color: var(--secondary-light);
   color: var(--text-theme);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  box-shadow: 0 4px 6px var(--ink-shadow);
   overflow: hidden;
 }
 
 dialog.modal::backdrop {
-  background-color: rgba(0, 0, 0, 0.5);
+  background-color: var(--scrim);
 }
 
 /* Lock page scroll while a modal is open */

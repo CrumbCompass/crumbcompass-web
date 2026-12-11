@@ -50,61 +50,20 @@
 
 /* Optional: Show a subtle indicator on hover */
 .left-zone:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
 .right-zone:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
 }
 
-/* The cookie itself */
+/* The star inside each click target (see star styles in cookie-display.css) */
 .cookie {
   position: relative;
+  display: inline-flex;
   font-size: 1.5rem;
   z-index: 1;
-  transition: opacity 0.2s ease, filter 0.2s ease;
-}
-
-/* Empty state */
-.cookie.empty {
-  opacity: 0.3;
-  filter: grayscale(85%);
-}
-
-/* Full state */
-.cookie.full {
-  opacity: 1;
-  filter: grayscale(0%);
-  color: var(--honey-text);
-}
-
-/* Half state */
-.cookie.half {
-  position: relative;
-  color: transparent;
-}
-
-.cookie.half::before {
-  content: '🍪';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 50%;
-  overflow: hidden;
-  color: var(--honey-text);
-}
-
-.cookie.half::after {
-  content: '🍪';
-  position: absolute;
-  left: 0;
-  top: 0;
-  width: 100%;
-  overflow: hidden;
-  color: transparent;
-  text-shadow: 0 0 0 rgba(51, 41, 28, 0.2);
-  opacity: 0;
-  filter: grayscale(0%);
+  pointer-events: none;
 }
 
 /* Rating value text */

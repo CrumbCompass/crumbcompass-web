@@ -55,13 +55,13 @@
 }
 
 .category-button:hover {
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   color: var(--crust);
 }
 
 .category-button.active {
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
 }
 
 /* Products grid */
@@ -122,8 +122,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  background: linear-gradient(142deg, var(--honey) 0%, var(--crust) 100%);
-  color: var(--glow);
+  background: var(--saffron);
+  color: var(--on-saffron);
   font-weight: 600;
 }
 
@@ -158,7 +158,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.28rem;
-  background-color: var(--honey-tint);
+  background-color: var(--saffron-tint);
   border-radius: 20px;
   padding: 0.22rem 0.6rem;
   margin-bottom: 0.8rem;
@@ -202,13 +202,13 @@
   font-size: 0.78rem;
   font-weight: 600;
   padding: 0.3rem 0.8rem;
-  background-color: var(--honey);
-  color: var(--on-honey);
+  background-color: var(--saffron);
+  color: var(--on-saffron);
   border-radius: var(--radius-pill);
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
 .product-card:hover .view-details-button {
-  background-color: var(--crust);
-  color: var(--glow);
+  background-color: var(--saffron-hover);
+  color: var(--on-saffron);
 }

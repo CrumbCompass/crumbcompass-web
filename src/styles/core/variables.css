@@ -1,16 +1,44 @@
-/* Morning Light design system (final-morning-light.html, owner-approved 2026-06-28)
-   Core palette: wheat / honey / crust / olive / char / glow
-   Legacy variable names are remapped below so every existing view inherits the new look. */
+/* CrumbCompass brand: Morning Light palette (brand guidelines, 2026-12-10)
+   Wheat #F4EAD7 page background · Glow #FBF3E2 cards and surfaces
+   Saffron #F2B632 primary accent, buttons and highlights
+   Crust #8A4B22 links and secondary accents · Olive #6B6A4B muted text and tags
+   Char #33291C main text and headings
+
+   Contrast rules (WCAG AA), checked for this palette:
+   - Saffron is too light for text or white-on-saffron (white on saffron is 1.8:1).
+     Put Char on Saffron (7.8:1) via --on-saffron, and use --saffron-text when
+     text itself must read as "saffron" (5.0:1 on Wheat).
+   - Saffron borders on Wheat are decorative only (1.5:1); the focus ring is Crust.
+
+   Every colour in the app should come from a token here. Transparent variants
+   are derived with color-mix() so they follow the theme. */
+
+/* Fixed brand colours. These never change with the theme: use them where a
+   surface is always dark or always light (footer, photo overlays, the logo). */
+:root {
+  --brand-wheat: #F4EAD7;
+  --brand-glow: #FBF3E2;
+  --brand-saffron: #F2B632;
+  --brand-crust: #8A4B22;
+  --brand-olive: #6B6A4B;
+  --brand-char: #33291C;
+}
 
 /* Light Theme (Morning Light) */
 :root[data-theme="light"] {
-  /* Morning Light core tokens */
-  --wheat: #F4EAD7;
-  --honey: #D99A4E;
-  --crust: #8A4B22;
-  --olive: #6B6A4B;
-  --char: #33291C;
-  --glow: #FBF3E2;
+  /* Core tokens */
+  --wheat: var(--brand-wheat);
+  --glow: var(--brand-glow);
+  --saffron: var(--brand-saffron);
+  --crust: var(--brand-crust);
+  --olive: var(--brand-olive);
+  --char: var(--brand-char);
+
+  /* Saffron variants */
+  --saffron-hover: #E0A21C;          /* pressed/hover fill; Char on it is 6.3:1 */
+  --saffron-light: #F7D27E;          /* soft fill; Char on it is 9.8:1 */
+  --saffron-text: #8A5A00;           /* saffron-family text, 5.0:1 on Wheat */
+  --on-saffron: var(--brand-char);   /* text and icons on a Saffron fill */
 
   /* Background */
   --background: var(--wheat);
@@ -22,9 +50,9 @@
   --text-theme: var(--char);
   --text-muted: var(--olive);
 
-  /* Primary Colors (honey / crust) */
-  --primary-light: #E8B878;
-  --primary: var(--honey);
+  /* Primary Colors (saffron / crust) */
+  --primary-light: var(--saffron-light);
+  --primary: var(--saffron);
   --primary-dark: var(--crust);
 
   /* Secondary Colors (card / panel surfaces) */
@@ -37,55 +65,58 @@
   --accent: var(--olive);
   --accent-dark: #4E4D36;
 
-  /* Utility Colors */
-  --error: #b3402a;
-  --success: #5c7a3f;
-  --warning: #f57c00;
-  --info: #0288d1;
+  /* Utility Colors (all at least 4.5:1 on Wheat) */
+  --error: #B3402A;
+  --success: #5C7A3F;
+  --warning: #A3480F;
+  --info: #3E6A80;
 
   /* Medal Colors */
-  --gold: #D99A4E;
+  --gold: var(--saffron);
   --silver: #C0C0C0;
   --bronze: #CD7F32;
 
-  /* Lines & tints */
-  --line: rgba(217, 154, 78, 0.28);
-  --honey-tint: rgba(217, 154, 78, 0.16);
-
-  /* Accessible pairings (WCAG AA): text on honey, honey-coloured text, nav glass */
-  --on-honey: #33291C;
-  --honey-text: #8A5514;
-  --nav-bg: rgba(244, 234, 215, 0.92);
+  /* Lines, glass and surfaces */
+  --line: color-mix(in oklab, var(--saffron) 34%, transparent);
+  --nav-bg: color-mix(in oklab, var(--wheat) 92%, transparent);
   --surface: #FFFFFF;
+  --hero-end: var(--secondary-dark);
 }
 
-/* Dark Theme (warm espresso variant of Morning Light) */
+/* Dark Theme (warm espresso variant of Morning Light).
+   Light logo and text elements on dark surfaces; Saffron stays the accent. */
 :root[data-theme="dark"] {
   --wheat: #1B1512;
-  --honey: #D99A4E;
+  --glow: #241C18;
+  --saffron: var(--brand-saffron);
   --crust: #DD9468;
   --olive: #B6A695;
   --char: #F3ECE2;
-  --glow: #241C18;
+
+  /* Saffron variants */
+  --saffron-hover: #F6C85E;
+  --saffron-light: #F7D27E;
+  --saffron-text: var(--brand-saffron); /* 9.9:1 on the dark background */
+  --on-saffron: var(--brand-char);
 
   /* Background */
-  --background: #1B1512;
-  --background-like: #241C18;
+  --background: var(--wheat);
+  --background-like: var(--glow);
 
   /* Text Colors */
-  --text-light: #F3ECE2;
-  --text-dark: #F3ECE2;
-  --text-theme: #F3ECE2;
-  --text-muted: #B6A695;
+  --text-light: var(--char);
+  --text-dark: var(--char);
+  --text-theme: var(--char);
+  --text-muted: var(--olive);
 
   /* Primary Colors */
-  --primary-light: #E8B878;
-  --primary: #D99A4E;
-  --primary-dark: #DD9468;
+  --primary-light: var(--saffron-light);
+  --primary: var(--saffron);
+  --primary-dark: var(--crust);
 
   /* Secondary Colors (card / panel surfaces) */
   --secondary-light: #2E2520;
-  --secondary: #241C18;
+  --secondary: var(--glow);
   --secondary-dark: #3A2F28;
 
   /* Accent Colors */
@@ -94,52 +125,68 @@
   --accent-dark: #6B5D50;
 
   /* Utility Colors */
-  --error: #e0674d;
-  --success: #8fb56d;
-  --warning: #f5a623;
-  --info: #5bb0e0;
+  --error: #E0674D;
+  --success: #8FB56D;
+  --warning: #F0A35E;
+  --info: #8DB8CC;
 
   /* Medal Colors */
-  --gold: #E0A64E;
+  --gold: var(--saffron);
   --silver: #C0C0C0;
   --bronze: #CD7F32;
 
-  /* Lines & tints */
+  /* Lines, glass and surfaces */
   --line: #3A2F28;
-  --honey-tint: rgba(224, 166, 78, 0.14);
-
-  /* Accessible pairings (WCAG AA): text on honey, honey-coloured text, nav glass */
-  --on-honey: #33291C;
-  --honey-text: #E0A64E;
-  --nav-bg: rgba(27, 21, 18, 0.92);
+  --nav-bg: color-mix(in oklab, var(--wheat) 92%, transparent);
   --surface: #2E2520;
+  --hero-end: var(--wheat);
 }
 
-/* Default theme if no data-theme attribute is set */
+/* Theme-independent tokens. Fallback core tokens (light) cover the moment
+   before the inline theme script in index.html sets data-theme. */
 :root {
-  /* Fallback core tokens (light) */
-  --wheat: #F4EAD7;
-  --honey: #D99A4E;
-  --crust: #8A4B22;
-  --olive: #6B6A4B;
-  --char: #33291C;
-  --glow: #FBF3E2;
-  --line: rgba(217, 154, 78, 0.28);
-  --honey-tint: rgba(217, 154, 78, 0.16);
-  --on-honey: #33291C;
-  --honey-text: #8A5514;
-  --nav-bg: rgba(244, 234, 215, 0.92);
+  --wheat: var(--brand-wheat);
+  --glow: var(--brand-glow);
+  --saffron: var(--brand-saffron);
+  --crust: var(--brand-crust);
+  --olive: var(--brand-olive);
+  --char: var(--brand-char);
+  --saffron-hover: #E0A21C;
+  --saffron-light: #F7D27E;
+  --saffron-text: #8A5A00;
+  --on-saffron: var(--brand-char);
+  --line: color-mix(in oklab, var(--saffron) 34%, transparent);
+  --nav-bg: color-mix(in oklab, var(--wheat) 92%, transparent);
   --surface: #FFFFFF;
 
-  /* Typography */
+  /* Saffron transparencies (one place instead of hand-written rgba values) */
+  --saffron-tint: color-mix(in oklab, var(--saffron) 18%, transparent);
+  --saffron-track: color-mix(in oklab, var(--saffron) 26%, transparent);
+  --saffron-border: color-mix(in oklab, var(--saffron) 55%, transparent);
+  --saffron-glow: color-mix(in oklab, var(--saffron) 30%, transparent);
+  --focus-halo: 0 0 0 3px color-mix(in oklab, var(--saffron) 28%, transparent);
+
+  /* Status tints */
+  --error-tint: color-mix(in oklab, var(--error) 10%, transparent);
+  --error-border: color-mix(in oklab, var(--error) 30%, transparent);
+  --success-tint: color-mix(in oklab, var(--success) 8%, transparent);
+  --error-hover: color-mix(in oklab, var(--error), black 18%);
+  --success-hover: color-mix(in oklab, var(--success), black 18%);
+
+  /* Fixed-ink overlays and shadows (stay dark in both themes) */
+  --ink-shadow: color-mix(in oklab, var(--brand-char) 10%, transparent);
+  --ink-shadow-strong: color-mix(in oklab, var(--brand-char) 17%, transparent);
+  --scrim: color-mix(in oklab, var(--brand-char) 55%, transparent);
+
+  /* Typography: Petrona for headings and editorial, Figtree for UI and body */
   --font-display: 'Petrona', Georgia, serif;
   --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
 
   /* Layout variables */
   --border-radius: 12px;
   --radius-pill: 24px;
-  --shadow: 0 2px 18px rgba(51, 41, 28, 0.10);
-  --shadow-hover: 0 10px 32px rgba(51, 41, 28, 0.17);
+  --shadow: 0 2px 18px var(--ink-shadow);
+  --shadow-hover: 0 10px 32px var(--ink-shadow-strong);
   --transition: all 0.2s ease;
   --container-width: 1180px;
   --card-width: 400px;
