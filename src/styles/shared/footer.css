@@ -18,11 +18,12 @@
 }
 
 .cc-ft-brand {
-  font-family: var(--font-display, 'Petrona', serif);
-  font-size: 1.05rem;
-  font-weight: 700;
-  color: var(--brand-glow);
-  margin-bottom: 0.42rem;
+  margin-bottom: 0.9rem;
+}
+
+/* The footer is always dark, so the wordmark stays light in both themes */
+.cc-ft-brand .cc-mark-line {
+  fill: var(--brand-glow);
 }
 
 .cc-ft-tag {

@@ -7,6 +7,7 @@ import AdminBakeryReviewView from './admin/AdminBakeryReviewView';
 import AdminProductReviewView from './admin/AdminProductReviewView';
 import AdminCategoriesManager from '../components/admin/AdminCategoriesManager';
 import Button from '../components/Button';
+import BrandName from '../components/BrandName';
 
 
 const AdminHome = ({ stats, recentActivity, loading, formatDate }) => {
@@ -79,7 +80,7 @@ const Admin = () => {
     <div className="admin-container">
       <div className="admin-header">
         <div className="logo-container">
-          <div className="brand-name">CrumbCompass Admin</div>
+          <div className="brand-name"><BrandName /> Admin</div>
           <div className="brand-subtitle">Management System</div>
         </div>
         <div className="header-actions">
