@@ -1,6 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { useReview } from '../store/ReviewContext';
 import { useNotification } from '../store/NotificationContext';
+import { reviewSubmittedMessage } from '../models/Review';
 
 export const useBakeryRatingViewModel = () => {
   // Extract only what we need from context
@@ -48,8 +49,8 @@ export const useBakeryRatingViewModel = () => {
     setIsSubmitting(true);
     
     try {
-      await submitBakeryReview();
-      showSuccess("Bakery review saved successfully!");
+      const created = await submitBakeryReview();
+      showSuccess(reviewSubmittedMessage(created, 'bakery'));
       goToNextStep('experienceRating');
     } catch (err) {
       const errorMessage = err.message || "Please try again";

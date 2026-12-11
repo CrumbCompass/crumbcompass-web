@@ -525,3 +525,67 @@
 .action-button.delete:hover {
   background-color: var(--error-tint);
 }
+
+/* AI moderation (A-2): publish / hide a held review */
+.action-button.approve {
+  border-color: var(--success);
+  color: var(--success);
+}
+
+.action-button.approve:hover {
+  background-color: color-mix(in oklab, var(--success) 14%, transparent);
+}
+
+.action-button.reject {
+  border-color: var(--warning);
+  color: var(--warning);
+}
+
+.action-button.reject:hover {
+  background-color: color-mix(in oklab, var(--warning) 14%, transparent);
+}
+
+/* Status label in the admin review tables: text first, colour only supports it */
+.review-status {
+  display: inline-block;
+  padding: 0.15rem 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid currentColor;
+  font-size: 0.8rem;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.review-status--approved { color: var(--success); }
+.review-status--pending { color: var(--warning); }
+.review-status--rejected { color: var(--text-muted); }
+
+.review-status-reason {
+  display: block;
+  margin-block-start: 0.35rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.review-status-filter {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  align-items: center;
+  margin: 0 0 1.25rem;
+  padding: 0;
+  border: 0;
+}
+
+.review-status-filter legend {
+  float: inline-start;
+  margin-inline-end: 0.5rem;
+  font-weight: 600;
+}
+
+.review-status-filter label {
+  display: inline-flex;
+  gap: 0.4rem;
+  align-items: center;
+  cursor: pointer;
+}

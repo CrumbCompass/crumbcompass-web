@@ -2,6 +2,7 @@ import { useParams, Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewModel';
 import ReviewModal from '../components/ReviewModal';
+import ReviewSummary from '../components/ReviewSummary';
 import RatingStar from '../components/RatingStar';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 
@@ -25,6 +26,7 @@ const ProductProfile = () => {
     pageMeta,
     bakery,
     productReviews,
+    reviewSummary,
     similarProducts,
     loading,
     error,
@@ -169,6 +171,7 @@ const ProductProfile = () => {
       <div className="product-content">
         {activeTab === 'reviews' && (
           <div className="reviews-section">
+            <ReviewSummary summary={reviewSummary} formatDate={formatDate} />
             <div className="reviews-list">
               {productReviews.length === 0 ? (
                 <p>No reviews yet. Be the first to review this product!</p>
