@@ -40,4 +40,5 @@ CI also runs `legacy-scan` on every PR as a report (it does not fail the build).
 - **Modals:** `src/components/Modal.jsx` is built on the native `<dialog>`. Reuse it; don't build new overlay divs.
 - **Images:** always set `width`/`height`. Add `loading="lazy"` below the fold and `fetchpriority="high"` on the first image of a page.
 - **Forms** are real `<form onSubmit>` elements with `autocomplete` attributes. No Enter-key handlers.
+- **Hosting:** Vercel builds from `main` using `vercel.json`, which forwards `/api/*` to the staging backend on Render and sends every other path to `index.html`. The `nginx.conf` + Docker setup is for local/compose only. If the backend host changes, update the rewrite.
 - `npm run test:cucumber` is a leftover; `cucumber.cjs` is commented out and there are no feature files.
