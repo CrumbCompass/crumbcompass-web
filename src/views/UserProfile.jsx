@@ -39,6 +39,7 @@ const UserProfile = () => {
     editMode,
     setEditMode,
     userInfo,
+    pendingEmail,
     handleInputChange,
     handleProfileUpdate,
     handleLogout,
@@ -158,6 +159,9 @@ const UserProfile = () => {
           <div className="profile-header-info">
             <h1>{getDisplayName(currentUser?.username)}</h1>
             <p className="profile-email">{currentUser?.email}</p>
+            <p className="profile-pending-email" role="status">
+              {pendingEmail && `Waiting for you to confirm ${pendingEmail}: open the link we emailed there.`}
+            </p>
             <p className="profile-member-since">{getMemberSince(currentUser)}</p>
           </div>
           
@@ -181,8 +185,8 @@ const UserProfile = () => {
         </div>
         
         {editMode ? (
-          <div className="profile-edit-form">
-            <h2>Edit Profile</h2>
+          <form className="profile-edit-form" method="post" onSubmit={handleProfileUpdate} aria-labelledby="edit-profile-heading">
+            <h2 id="edit-profile-heading">Edit Profile</h2>
             
             <div className="form-group">
               <label htmlFor="username">Username</label>
@@ -192,6 +196,12 @@ const UserProfile = () => {
                 name="username"
                 value={userInfo.username}
                 onChange={handleInputChange}
+                required
+                maxLength={24}
+                autoComplete="username"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
               />
             </div>
             
@@ -203,7 +213,16 @@ const UserProfile = () => {
                 name="email"
                 value={userInfo.email}
                 onChange={handleInputChange}
+                required
+                autoComplete="email"
+                autoCorrect="off"
+                autoCapitalize="none"
+                spellCheck={false}
+                aria-describedby="email-help"
               />
+              <p id="email-help" className="form-hint">
+                If you change it, we email a confirmation link to the new address. Your email changes once you open it.
+              </p>
             </div>
             
             <div className="form-actions">
@@ -215,12 +234,12 @@ const UserProfile = () => {
               </Button>
               <Button 
                 variant="primary" 
-                onClick={handleProfileUpdate}
+                type="submit"
               >
                 Save Changes
               </Button>
             </div>
-          </div>
+          </form>
         ) : (
           <>
             <div className="profile-tabs">
