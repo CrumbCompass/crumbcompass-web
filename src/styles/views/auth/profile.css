@@ -352,6 +352,24 @@
   margin-top: 1.5rem;
 }
 
+.form-hint {
+  margin-block: 0.5rem 0;
+  max-width: 400px;
+  font-size: 0.875rem;
+  color: var(--text-muted);
+}
+
+.profile-pending-email:empty {
+  margin: 0;  /* keep the live region in the tree so new text is announced */
+}
+
+.profile-pending-email {
+  margin-block: 0.25rem 0;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--honey-text, var(--char));
+}
+
 .no-reviews {
   text-align: center;
   padding: 3rem;

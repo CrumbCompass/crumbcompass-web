@@ -3,9 +3,12 @@ import { useUser } from '../store/UserContext';
 import { useNavigate } from 'react-router-dom';
 import apiClient from '../services/api';
 import reviewService from '../services/reviewService';
+import { useNotification } from '../store/NotificationContext';
+import { User } from '../models/User';
 
 export const useUserProfileViewModel = () => {
-  const { currentUser, logout } = useUser();
+  const { currentUser, logout, setUser } = useUser();
+  const { showSuccess, showError } = useNotification();
   const navigate = useNavigate();
   const [reviewLimit, setReviewLimit] = useState(10);
   const [userStats, setUserStats] = useState(null);
@@ -18,6 +21,8 @@ export const useUserProfileViewModel = () => {
     username: '',
     email: ''
   });
+  // Set when an email change waits for the user to open Supabase's confirmation link
+  const [pendingEmail, setPendingEmail] = useState(null);
 
   useEffect(() => {
     if (!currentUser) {
@@ -82,26 +87,31 @@ export const useUserProfileViewModel = () => {
     }));
   };
 
-  const handleProfileUpdate = async () => {
+  const handleProfileUpdate = async (e) => {
+    e.preventDefault();
     try {
       setLoading(true);
-      
-      // Call the API to update the user profile
-      await apiClient.patch(`/users/${currentUser.id}`, {
-        username: userInfo.username,
-        email: userInfo.email
+
+      // PATCH /users/{id}. A new email goes to Supabase first: the response keeps
+      // the old email and sets pendingEmail until the confirmation link is opened.
+      const updated = await apiClient.patch(`/users/${currentUser.id}`, {
+        username: userInfo.username.trim(),
+        email: userInfo.email.trim()
       });
-      
-      // Update the current user in context if needed
-      // Note: This would typically be handled by your UserContext
-      
+
+      setUser(User.fromApiResponse(updated));
+      setPendingEmail(updated.pendingEmail || null);
       setEditMode(false);
-      
-      // Refresh user data after update
-      await fetchUserData();
+      showSuccess(
+        updated.pendingEmail
+          ? `Saved. Check ${updated.pendingEmail} for a link to confirm your new email.`
+          : 'Profile updated.',
+        updated.pendingEmail ? 8000 : 3000
+      );
     } catch (error) {
       console.error('Error updating profile:', error);
-      setError('Failed to update profile. Please try again later.');
+      // e.g. 409 "Email already registered" / "Username already taken"
+      showError(`Could not save your profile: ${error.message}`);
     } finally {
       setLoading(false);
     }
@@ -171,6 +181,7 @@ export const useUserProfileViewModel = () => {
     editMode,
     setEditMode,
     userInfo,
+    pendingEmail,
     handleInputChange,
     handleProfileUpdate,
     handleLogout,
