@@ -1,6 +1,6 @@
 # crumbcompass-web
 
-The CrumbCompass website: React 18 + Vite, plain CSS, served by nginx in Docker. Talks to `crumbcompass-backend` over `/api/v1`.
+The CrumbCompass website: React 19 + Vite 8, plain CSS. Staging is hosted on Vercel; nginx in Docker is for local/compose only. Talks to `crumbcompass-backend` over `/api/v1`.
 
 @../crumbcompass-docs/claude/WORKFLOW.md
 
