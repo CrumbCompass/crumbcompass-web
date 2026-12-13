@@ -13,6 +13,8 @@ updates:
       # bumping them one by one fails `npm ci` on peer dependencies.
       vite:
         patterns: ["vite", "@vitejs/*", "vitest", "@vitest/*"]
+      react:
+        patterns: ["react", "react-dom", "@types/react", "@types/react-dom"]
       eslint:
         patterns: ["eslint", "@eslint/*", "eslint-plugin-*", "globals"]
       npm-minor-and-patch:
