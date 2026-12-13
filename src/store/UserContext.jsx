@@ -52,7 +52,7 @@ export const UserProvider = ({ children }) => {
       const msg = err.message || 'Login failed. Please try again.';
       setError(msg);
       console.error('Login error:', err);
-      throw new Error(msg);
+      throw new Error(msg, { cause: err });
     } finally {
       setIsLoading(false);
     }
@@ -84,11 +84,11 @@ export const UserProvider = ({ children }) => {
           const errorMessages = Object.entries(err.data.errors)
             .map(([field, errors]) => `${field}: ${errors.join(', ')}`)
             .join('; ');
-          throw new Error(errorMessages || msg);
+          throw new Error(errorMessages || msg, { cause: err });
         }
       }
       
-      throw new Error(msg);
+      throw new Error(msg, { cause: err });
     } finally {
       setIsLoading(false);
     }

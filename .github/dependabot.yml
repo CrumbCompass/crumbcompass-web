@@ -9,6 +9,12 @@ updates:
       day: monday
     open-pull-requests-limit: 5
     groups:
+      # Packages that must move together get one PR, majors included:
+      # bumping them one by one fails `npm ci` on peer dependencies.
+      vite:
+        patterns: ["vite", "@vitejs/*", "vitest", "@vitest/*"]
+      eslint:
+        patterns: ["eslint", "@eslint/*", "eslint-plugin-*", "globals"]
       npm-minor-and-patch:
         update-types: ["minor", "patch"]
 

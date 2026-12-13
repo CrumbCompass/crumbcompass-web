@@ -99,7 +99,7 @@ const getJson = async (path) => {
       if (!res.ok) throw new Error(`${res.status} ${res.statusText}`);
       return await res.json();
     } catch (err) {
-      if (attempt === 2) throw new Error(`GET ${path} failed: ${err.message}`);
+      if (attempt === 2) throw new Error(`GET ${path} failed: ${err.message}`, { cause: err });
       log(`GET ${path} failed (${err.message}), retrying`);
     }
   }
