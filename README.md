@@ -225,8 +225,8 @@ npm run preview
 # Run linter (must report 0 errors; warnings are tolerated for now)
 npm run lint
 
-# Run Cucumber tests
-npm run test:cucumber
+# Run unit tests
+npm test
 ```
 
 ---
@@ -355,17 +355,11 @@ Dark and light themes configurable via `VITE_THEME`:
 ### Before opening a PR
 ```bash
 npm run lint    # 0 errors required
+npm test        # Vitest unit tests (src/**/*.test.js)
 npm run build
 ```
 
-### Cucumber E2E Tests
-```bash
-npm run test:cucumber
-```
-
-Tests are located in:
-- `/features/` - Gherkin feature files
-- `/features/step_definitions/` - Step implementations
+End-to-end tests live in the `crumbcompass-e2e-tests` repo.
 
 ---
 

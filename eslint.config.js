@@ -7,7 +7,7 @@ export default [
   { ignores: ['dist'] },
   {
     // Build/config files run in Node, not the browser
-    files: ['vite.config.js', '*.config.{js,cjs}', 'cucumber.cjs'],
+    files: ['vite.config.js', '*.config.{js,cjs}'],
     languageOptions: { globals: globals.node },
   },
   {
