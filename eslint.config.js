@@ -33,7 +33,11 @@ export default [
     },
     rules: {
       ...js.configs.recommended.rules,
-      ...reactHooks.configs.recommended.rules,
+      // The two classic hook rules. react-hooks 7's recommended set adds the
+      // React Compiler rules (set-state-in-effect, immutability, purity, ...),
+      // which flag ~40 existing spots: adopt those in their own PR.
+      'react-hooks/rules-of-hooks': 'error',
+      'react-hooks/exhaustive-deps': 'warn',
       'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z_]' }],
       'react-refresh/only-export-components': [
         'warn',

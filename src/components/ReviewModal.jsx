@@ -207,7 +207,7 @@ const handleSubmitReview = async () => {
   
   setIsSubmitting(true);
   
-  let created = null;
+  let created;
   try {
     // Prepare review data based on review type
     let reviewData = {
