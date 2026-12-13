@@ -1,0 +1,7 @@
+# gitleaks config for the secret-scan CI job. Default rules, plus:
+[extend]
+useDefault = true
+
+[[allowlists]]
+description = "Vendored Claude skill guides: example code, no real secrets"
+paths = ['''^\.claude/skills/''']

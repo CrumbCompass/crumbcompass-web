@@ -10,8 +10,11 @@ The CrumbCompass website: React 18 + Vite, plain CSS, served by nginx in Docker.
 - `npm run dev`: http://localhost:5173. Vite forwards `/api` to the backend on `localhost:8000`, so start the backend too (see its `CLAUDE.md`).
 - `npm run lint`: must report 0 errors.
 - `npm run build`: must succeed.
+- `npm test`: Vitest unit tests (`src/**/*.test.js`). Plain functions only (models, `src/seo/meta.js`); there are no component tests.
 
-**Checks before a PR:** `npm run lint && npm run build` (CI runs the same). There is no unit test suite, so check UI changes in the browser and say in the PR what you clicked through.
+**Checks before a PR:** `npm run lint && npm test && npm run build` (CI runs the same). Unit tests don't cover views, so check UI changes in the browser and say in the PR what you clicked through.
+
+CI also runs `.github/workflows/security.yml` on every PR: `npm audit` (high or critical fails), `semgrep` (code), and `gitleaks` (secrets in the whole history). All must pass. A new advisory turns `npm audit` red without any code change: update the package, then lint, test and build.
 
 ## Layout (MVVM)
 
@@ -42,4 +45,3 @@ CI also runs `legacy-scan` on every PR as a report (it does not fail the build).
 - **Forms** are real `<form onSubmit>` elements with `autocomplete` attributes. No Enter-key handlers.
 - **Hosting:** after CI passes on `main`, `.github/workflows/deploy-staging.yml` builds and deploys to Vercel with the Vercel CLI (the Hobby plan can't link a private org repo). The build uses `vercel.json`, which forwards `/api/*` to the staging backend on Render and sends every other path to `index.html`. The `nginx.conf` + Docker setup is for local/compose only. If the backend host changes, update the rewrite.
 - **SEO / prerender:** `npm run build` ends with `scripts/prerender.mjs`, which writes a static HTML file per public page (title, meta, Open Graph, JSON-LD, plain-HTML summary) plus `sitemap.xml` and `llms.txt`. Bakery and product pages need `PRERENDER_API_URL` (the backend's `/api/v1` root) at build time; without it they're skipped and the build still passes. Page metadata lives in `src/seo/meta.js` and is applied in the browser by `useDocumentMeta`; a new public page needs an entry there. Keep the `seo:start`/`seo:end` block and `data-seo` attributes in `index.html`.
-- `npm run test:cucumber` is a leftover; `cucumber.cjs` is commented out and there are no feature files.
