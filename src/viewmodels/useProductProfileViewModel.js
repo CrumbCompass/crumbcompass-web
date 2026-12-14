@@ -141,7 +141,7 @@ export const useProductProfileViewModel = (productId) => {
     
     productReviews.forEach(review => {
       // Log each review's properties for debugging
-      console.log(`Review ${review.id} ratings:`, {
+      console.log('Review %s ratings:', review.id, {
         overall: review.overallRating,
         taste: review.tasteRating,
         price: review.priceRating,

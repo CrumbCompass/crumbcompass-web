@@ -108,7 +108,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
                 review_count: reviewCount
               };
             } catch (error) {
-              console.error(`Error fetching reviews for product ${product.id}:`, error);
+              console.error('Error fetching reviews for product %s:', product.id, error);
               return product; // Return original product if fetch fails
             }
           })
