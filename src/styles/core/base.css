@@ -12,6 +12,8 @@ html {
 body {
   font-family: var(--font-body);
   font-weight: 400;
+  /* While Figtree loads (or if it fails), scale the fallback to its x-height so text doesn't jump */
+  font-size-adjust: from-font;
   background-color: var(--background);
   color: var(--text-theme);
   line-height: 1.6;
