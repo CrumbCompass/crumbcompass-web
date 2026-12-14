@@ -2,7 +2,7 @@
 
 React + Vite frontend for the CrumbCompass bakery review system.
 
-**Status**: Staging is live on Vercel (deployed from `main` by GitHub Actions). Production (`crumbcompass.dk`) is not set up yet. Hosting details: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/DEPLOY.md).
+**Status**: Staging is live on Vercel (deployed from `main` by GitHub Actions). Production (`crumbcompass.dk`) is not set up yet. Hosting details: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md).
 
 ---
 
@@ -283,7 +283,7 @@ This creates an optimized production build in the `dist/` directory.
 
 ### Deployment
 
-After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/CI.md).
+After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/CI.md).
 
 ---
 
