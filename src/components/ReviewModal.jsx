@@ -150,7 +150,7 @@ const ReviewModal = ({
                     bakery: bakeryResponse
                   };
                 } catch (err) {
-                  console.error(`Error fetching bakery for product ${product.id}:`, err);
+                  console.error('Error fetching bakery for product %s:', product.id, err);
                   return product;
                 }
               }

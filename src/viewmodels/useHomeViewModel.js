@@ -32,7 +32,7 @@ export const useHomeViewModel = () => {
             try {
               // Get stats for this bakery
               const statsResponse = await apiClient.get(`/bakeries/${bakery.id}/stats`, true);
-              console.log(`Stats for bakery ${bakery.id}:`, statsResponse);
+              console.log('Stats for bakery %s:', bakery.id, statsResponse);
               
               // Merge bakery data with stats
               return {
@@ -42,7 +42,7 @@ export const useHomeViewModel = () => {
                 review_count: statsResponse?.review_count || 0
               };
             } catch (error) {
-              console.error(`Error fetching stats for bakery ${bakery.id}:`, error);
+              console.error('Error fetching stats for bakery %s:', bakery.id, error);
               // Return bakery with default values if stats fetch fails
               return {
                 ...bakery,

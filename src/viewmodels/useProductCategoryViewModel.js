@@ -31,7 +31,7 @@ export const useProductCategoryViewModel = () => {
                   subcategoryMap[category.id] = subcategoriesResponse.subcategories;
                 }
               } catch (error) {
-                console.error(`Error fetching subcategories for ${category.id}:`, error);
+                console.error('Error fetching subcategories for %s:', category.id, error);
               }
             })
           );

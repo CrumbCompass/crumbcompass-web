@@ -22,7 +22,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.get(`/reviews/bakery/user/${userId}`, true);
       return response;
     } catch (error) {
-      console.error(`Error fetching bakery reviews for user ${userId}:`, error);
+      console.error('Error fetching bakery reviews for user %s:', userId, error);
       throw error;
     }
   }
@@ -32,7 +32,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true);
       return response;
     } catch (error) {
-      console.error(`Error fetching reviews for bakery ${bakeryId}:`, error);
+      console.error('Error fetching reviews for bakery %s:', bakeryId, error);
       throw error;
     }
   }
@@ -52,7 +52,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.patch(`/reviews/bakery/${id}`, reviewData);
       return response;
     } catch (error) {
-      console.error(`Error updating bakery review ${id}:`, error);
+      console.error('Error updating bakery review %s:', id, error);
       throw error;
     }
   }
@@ -62,7 +62,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.delete(`/reviews/bakery/${id}`);
       return response;
     } catch (error) {
-      console.error(`Error deleting bakery review ${id}:`, error);
+      console.error('Error deleting bakery review %s:', id, error);
       throw error;
     }
   }
@@ -83,7 +83,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.get(`/reviews/product/user/${userId}`, true);
       return response;
     } catch (error) {
-      console.error(`Error fetching product reviews for user ${userId}:`, error);
+      console.error('Error fetching product reviews for user %s:', userId, error);
       throw error;
     }
   }
@@ -93,7 +93,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.get(`/reviews/product/product/${productId}`, true);
       return response;
     } catch (error) {
-      console.error(`Error fetching reviews for product ${productId}:`, error);
+      console.error('Error fetching reviews for product %s:', productId, error);
       throw error;
     }
   }
@@ -113,7 +113,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.patch(`/reviews/product/${id}`, reviewData);
       return response;
     } catch (error) {
-      console.error(`Error updating product review ${id}:`, error);
+      console.error('Error updating product review %s:', id, error);
       throw error;
     }
   }
@@ -123,7 +123,7 @@ class ReviewService extends BaseService {
       const response = await apiClient.delete(`/reviews/product/${id}`);
       return response;
     } catch (error) {
-      console.error(`Error deleting product review ${id}:`, error);
+      console.error('Error deleting product review %s:', id, error);
       throw error;
     }
   }
@@ -142,7 +142,7 @@ class ReviewService extends BaseService {
         productReviews: Array.isArray(productReviewsResponse) ? productReviewsResponse : (productReviewsResponse?.productReviews || [])
       };
     } catch (error) {
-      console.error(`Error fetching user reviews for user ${userId}:`, error);
+      console.error('Error fetching user reviews for user %s:', userId, error);
       throw error;
     }
   }
@@ -169,7 +169,7 @@ class ReviewService extends BaseService {
             enrichedReviews[index].itemName = bakeryResponse.name;
           }
         } catch (error) {
-          console.error(`Error fetching bakery ${id} details:`, error);
+          console.error('Error fetching bakery %s details:', id, error);
         }
       })
     );
@@ -192,12 +192,12 @@ class ReviewService extends BaseService {
                   enrichedReviews[index].bakeryName = bakeryResponse.name;
                 }
               } catch (error) {
-                console.error(`Error fetching bakery for product ${id}:`, error);
+                console.error('Error fetching bakery for product %s:', id, error);
               }
             }
           }
         } catch (error) {
-          console.error(`Error fetching product ${id} details:`, error);
+          console.error('Error fetching product %s details:', id, error);
         }
       })
     );
@@ -238,7 +238,7 @@ class ReviewService extends BaseService {
         mostRecentReview
       };
     } catch (error) {
-      console.error(`Error calculating user review stats for user ${userId}:`, error);
+      console.error('Error calculating user review stats for user %s:', userId, error);
       throw error;
     }
   }
@@ -283,7 +283,7 @@ class ReviewService extends BaseService {
       
       return enrichedReviews;
     } catch (error) {
-      console.error(`Error fetching recent reviews for user ${userId}:`, error);
+      console.error('Error fetching recent reviews for user %s:', userId, error);
       throw error;
     }
   }
@@ -299,7 +299,7 @@ class ReviewService extends BaseService {
         throw new Error(`Unknown review type: ${reviewType}`);
       }
     } catch (error) {
-      console.error(`Error deleting ${reviewType} review ${reviewId}:`, error);
+      console.error('Error deleting %s review %s:', reviewType, reviewId, error);
       throw error;
     }
   }

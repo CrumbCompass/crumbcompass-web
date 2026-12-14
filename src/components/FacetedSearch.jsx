@@ -155,7 +155,7 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
               }
             };
           } catch (error) {
-            console.error(`Error prefetching stats for bakery ${bakery.id}:`, error);
+            console.error('Error prefetching stats for bakery %s:', bakery.id, error);
           }
         }
       }));
@@ -309,7 +309,7 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
                 }
               };
             } catch (error) {
-              console.error(`Error fetching stats for bakery ${bakery.id}:`, error);
+              console.error('Error fetching stats for bakery %s:', bakery.id, error);
               // Create a default entry in the cache to avoid retrying
               statsCache[bakery.id] = {
                 average_rating: 0,
