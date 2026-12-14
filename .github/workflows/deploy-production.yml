@@ -13,7 +13,7 @@ name: Deploy production
 #
 # Needs, on the "production" Environment (repo Settings > Environments):
 #   variable VERCEL_PRODUCTION_PROJECT_ID  prj_... of the production Vercel project
-#   variable PRODUCTION_API_URL            https://REDACTED-production-origin (no trailing slash)
+#   variable PRODUCTION_API_URL            https://api.crumbcompass.dk (no trailing slash)
 #   variable PRODUCTION_WEB_URL            https://crumbcompass.dk
 # and the repo secret VERCEL_TOKEN (the staging deploy uses it too).
 # Build env vars (PRERENDER_API_URL) come from the Vercel project.
