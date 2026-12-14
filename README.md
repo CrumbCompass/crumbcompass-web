@@ -2,7 +2,7 @@
 
 React + Vite frontend for the CrumbCompass bakery review system.
 
-**Status**: ✅ **Ready for Integration** - Extracted from monorepo, configured for FastAPI backend
+**Status**: Staging is live on Vercel (deployed from `main` by GitHub Actions). Production (`crumbcompass.dk`) is not set up yet. Hosting details: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/DEPLOY.md).
 
 ---
 
@@ -19,14 +19,14 @@ This is the web frontend for CrumbCompass, a bakery and bakery product review pl
 
 ## 🏗️ Tech Stack
 
-- **Framework**: React 18
-- **Build Tool**: Vite 6.2
-- **Routing**: React Router DOM 6
+- **Framework**: React 19
+- **Build Tool**: Vite 8, then `scripts/prerender.mjs` (static HTML, meta, JSON-LD, `sitemap.xml`, `llms.txt` per public page)
+- **Routing**: React Router DOM 7
 - **Styling**: Custom CSS with component-based architecture
 - **Icons**: Lucide React
 - **State Management**: React Context API
 - **HTTP Client**: Fetch API
-- **Code Quality**: ESLint
+- **Code Quality**: ESLint 10, Vitest unit tests
 
 ---
 
@@ -266,11 +266,8 @@ npm test
 - Backend: `http://localhost:8000`
 - API Proxy: Configured in `vite.config.js`
 
-### Production
-If the API is on a separate host, set `VITE_API_BASE_URL` to its versioned root:
-```env
-VITE_API_BASE_URL=https://api.crumbcompass.com/api/v1
-```
+### Staging / production
+The hosted site keeps calling the relative `/api/v1`: `vercel.json` forwards `/api/*` to the backend on Render, so no CORS setup is needed. Only set `VITE_API_BASE_URL` (the API's versioned root, e.g. `https://<host>/api/v1`) when the web is served without that rewrite.
 
 ---
 
@@ -284,28 +281,9 @@ npm run build
 
 This creates an optimized production build in the `dist/` directory.
 
-### Deployment Options
+### Deployment
 
-#### Option 1: Vercel (Recommended)
-```bash
-npm install -g vercel
-vercel
-```
-
-#### Option 2: Netlify
-```bash
-npm install -g netlify-cli
-netlify deploy --prod
-```
-
-#### Option 3: Static Hosting (AWS S3, CloudFront, etc.)
-Upload the `dist/` folder to your static hosting provider.
-
-### Environment Variables in Production
-Configure these in your hosting platform's dashboard:
-- `VITE_API_BASE_URL` - Your deployed backend URL
-- `VITE_THEME` - light or dark
-- `VITE_PAGE_SIZE` - Default pagination size
+After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/master/CI.md).
 
 ---
 
@@ -340,13 +318,7 @@ The application uses a custom CSS architecture:
 - BEM-like naming convention
 
 ### Theme Support
-Dark and light themes configurable via `VITE_THEME`:
-```css
-/* CSS variables in :root */
---primary-color: #...
---background-color: #...
---text-color: #...
-```
+Dark mode follows the system setting; a saved choice is applied by an inline script in `index.html` before first paint. Tokens live in `src/styles/core/variables.css`, themes via `:root[data-theme]`.
 
 ---
 
