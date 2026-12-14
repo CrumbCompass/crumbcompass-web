@@ -152,7 +152,7 @@ export const useUserProfileViewModel = () => {
       });
       
     } catch (error) {
-      console.error(`Error deleting ${reviewType} review:`, error);
+      console.error('Error deleting %s review:', reviewType, error);
       setError(`Failed to delete review. ${error.message || 'Please try again later.'}`);
     } finally {
       setLoading(false);

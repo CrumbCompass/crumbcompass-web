@@ -109,7 +109,7 @@ const BakeryForm = ({ bakery = {}, onSubmit, onCancel, isSubmitting = false }) =
       if (error) {
         newErrors[fieldName] = error;
         isValid = false;
-        console.warn(`Validation error for ${fieldName}:`, error);
+        console.warn('Validation error for %s:', fieldName, error);
       }
     });
     
