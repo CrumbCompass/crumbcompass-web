@@ -16,7 +16,10 @@ describe('Content-Security-Policy', () => {
   it('allows every inline script in index.html by its hash', () => {
     // Change the theme script in index.html and this fails: put the new hash
     // in vercel.json, or the browser blocks the script and dark mode flashes.
-    const inline = [...indexHtml.matchAll(/<script>([\s\S]*?)<\/script>/g)].map((m) => m[1]);
+    // Classic inline scripts only: JSON-LD is data and module scripts have a src.
+    const inline = [...indexHtml.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script\s*>/gi)]
+      .filter(([, attrs]) => !/\b(src|type)\s*=/i.test(attrs))
+      .map((m) => m[2]);
     expect(inline.length).toBeGreaterThan(0);
     for (const body of inline) {
       const hash = createHash('sha256').update(body).digest('base64');
