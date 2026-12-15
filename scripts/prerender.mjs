@@ -26,6 +26,7 @@ import {
   bakeryPath,
   bakerySlug,
   headTags,
+  httpUrl,
   productMeta,
   productPath,
   ratingOf,
@@ -156,7 +157,7 @@ const staticBody = (path, meta, { bakeries, products, bakeryById }) => {
 
 const bakeryBody = (bakery, products) => {
   const address = bakeryAddress(bakery).text;
-  const website = bakery.websiteUrl || bakery.website_url;
+  const website = httpUrl(bakery.websiteUrl || bakery.website_url);
   return [
     '<main>',
     `<h1>${escapeHtml(bakery.name)}</h1>`,
