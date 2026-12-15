@@ -22,8 +22,8 @@ const inlineScripts = (html) => {
   return bodies;
 };
 
-const siteHeaders = vercel.headers.find((h) => h.source === '/(.*)').headers;
-const header = (key) => siteHeaders.find((h) => h.key === key)?.value;
+const siteHeaders = vercel.routes.find((r) => r.src === '/(.*)' && r.headers).headers;
+const header = (key) => siteHeaders[key];
 
 describe('Content-Security-Policy', () => {
   const csp = header('Content-Security-Policy');

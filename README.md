@@ -267,7 +267,7 @@ npm test
 - API Proxy: Configured in `vite.config.js`
 
 ### Staging / production
-The hosted site keeps calling the relative `/api/v1`: `vercel.json` forwards `/api/*` to the backend on Render, so no CORS setup is needed. Only set `VITE_API_BASE_URL` (the API's versioned root, e.g. `https://<host>/api/v1`) when the web is served without that rewrite.
+The hosted site keeps calling the relative `/api/v1`: `vercel.json` forwards `/api/*` to the backend on Render, so no CORS setup is needed. It also sends the `x-origin-secret` header (Vercel env var `ORIGIN_SECRET`), so the backend can trust the visitor's IP for rate limits. Only set `VITE_API_BASE_URL` (the API's versioned root, e.g. `https://<host>/api/v1`) when the web is served without that rewrite.
 
 ---
 
