@@ -6,7 +6,7 @@ import apiClient from '../services/api';
 import { User } from '../models/User';
 
 export const useSignUpViewModel = () => {
-  const { login, setUser } = useUser();
+  const { setUser } = useUser();
   const { showSuccess, showError } = useNotification();
   const navigate = useNavigate();
   
@@ -78,17 +78,10 @@ export const useSignUpViewModel = () => {
         // Navigate to the homepage
         navigate('/', { replace: true });
       } else {
-        // If we don't get an access token directly from registration,
-        // we need to log in manually using the credentials
-        try {
-          await login(formData.email, formData.password);
-          showSuccess("Account created successfully!");
-          navigate('/', { replace: true });
-        } catch (loginError) {
-          console.error("Auto-login failed after successful registration:", loginError);
-          showSuccess("Account created successfully! Please log in.");
-          navigate('/login');
-        }
+        // No session means Supabase wants the email address confirmed first
+        // ("Confirm email" is on), so logging in now would only fail.
+        showSuccess(`Account created. We've emailed a confirmation link to ${formData.email}: open it, then log in.`);
+        navigate('/login');
       }
     } catch (err) {
       console.error("Registration error details:", err);
