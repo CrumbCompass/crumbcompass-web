@@ -98,11 +98,11 @@ jobs:
           API: ${{ vars.PRODUCTION_API_URL }}
         run: |
           [ -n "$API" ] && [ -n "$VERCEL_PROJECT_ID" ] || { echo "::error::PRODUCTION_API_URL or VERCEL_PRODUCTION_PROJECT_ID is not set on the production Environment"; exit 1; }
-          jq --arg dest "$API/api/:path*" \
-            '(.rewrites[] | select(.source == "/api/:path*") | .destination) = $dest' \
+          jq --arg dest "$API/api/\$1" \
+            '(.routes[] | select(.src == "/api/(.*)") | .dest) = $dest' \
             vercel.json > vercel.prod.json
           mv vercel.prod.json vercel.json
-          jq -e --arg dest "$API/api/:path*" 'any(.rewrites[]; .destination == $dest)' vercel.json
+          jq -e --arg dest "$API/api/\$1" 'any(.routes[]; .dest == $dest)' vercel.json
       - run: npm install --global vercel@latest
       - run: vercel pull --yes --environment=production --token="$VERCEL_TOKEN"
       - run: vercel build --prod --token="$VERCEL_TOKEN"
