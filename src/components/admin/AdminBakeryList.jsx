@@ -1,6 +1,7 @@
 import { memo } from "react";
 import PropTypes from "prop-types";
 import Button from "../Button";
+import { httpUrl } from "../../seo/meta.js";
 
 const BakeryList = ({ bakeries, onEdit, onDelete }) => {
   // Ensure bakeries is always an array to prevent mapping errors
@@ -31,8 +32,8 @@ const BakeryList = ({ bakeries, onEdit, onDelete }) => {
               <td>{bakery.streetName} {bakery.streetNumber}</td>
               <td>{bakery.zipCode}</td>
               <td>
-                {bakery.websiteUrl ? (
-                  <a href={bakery.websiteUrl} target="_blank" rel="noopener noreferrer">
+                {httpUrl(bakery.websiteUrl) ? (
+                  <a href={httpUrl(bakery.websiteUrl)} target="_blank" rel="noopener noreferrer">
                     {bakery.websiteUrl.replace(/^https?:\/\//, '')}
                   </a>
                 ) : (
