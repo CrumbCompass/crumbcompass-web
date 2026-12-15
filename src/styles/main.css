@@ -1,4 +1,5 @@
 /* Core styles */
+@import 'core/fonts.css';
 @import 'core/variables.css';
 @import 'core/base.css';
 @import 'core/layout.css';
