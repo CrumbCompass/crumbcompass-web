@@ -28,6 +28,18 @@ export const absoluteUrl = (pathOrUrl) => {
 const withSiteName = (title) => (title ? `${title} | ${SITE_NAME}` : SITE_NAME);
 
 // API fields come camelCase from the backend; accept snake_case too.
+// A link to somewhere outside the site, or undefined. Only http(s) URLs pass, so a
+// stored "javascript:" or "data:" value can never become a clickable href.
+export const httpUrl = (value) => {
+  if (typeof value !== 'string') return undefined;
+  try {
+    const url = new URL(value.trim());
+    return url.protocol === 'https:' || url.protocol === 'http:' ? url.href : undefined;
+  } catch {
+    return undefined;
+  }
+};
+
 const pick = (obj, ...keys) => {
   for (const key of keys) {
     if (obj?.[key] !== undefined && obj?.[key] !== null) return obj[key];
@@ -155,7 +167,7 @@ export const bakeryMeta = (bakery, products = []) => {
   const rating = ratingOf(bakery);
   const address = bakeryAddress(bakery);
   const image = pick(bakery, 'imageUrl', 'image_url');
-  const website = pick(bakery, 'websiteUrl', 'website_url');
+  const website = httpUrl(pick(bakery, 'websiteUrl', 'website_url'));
 
   const description = [
     `${name} is an independent bakery in Copenhagen${address.text ? ` at ${address.text}` : ''}.`,
