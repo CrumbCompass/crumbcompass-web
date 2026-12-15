@@ -39,6 +39,7 @@ CI also runs `legacy-scan` on every PR as a report (it does not fail the build).
 ## Pitfalls
 
 - **The backend contract is the most common source of bugs.** Before adding or changing a service call, check the route exists in `../crumbcompass-backend/app/api/v1/endpoints/`, with the same method, path and field names. If the backend must change too, link the two PRs.
+- **Content-Security-Policy** (`vercel.json`) allows scripts only from our origin plus the inline theme script in `index.html` by its SHA-256 hash. Edit that script and `npm test` fails until you put the new hash (the test prints it) in `vercel.json`. No new inline scripts, `eval`, `innerHTML` or third-party script hosts; a new API or image host needs a CSP change. External links go through `httpUrl()` (`src/seo/meta.js`).
 - **Dark mode** follows the system setting, and an inline script in `index.html` applies the saved choice before first paint. Don't move theme logic into `useEffect`; that brings back the flash.
 - **Modals:** `src/components/Modal.jsx` is built on the native `<dialog>`. Reuse it; don't build new overlay divs.
 - **Fonts are self-hosted** (`src/assets/fonts/`, `@font-face` in `src/styles/core/fonts.css`, Figtree preloaded in `index.html`). Don't add Google Fonts or other font CDNs back: it's a third-party dependency and sends visitors' IP addresses to Google.
