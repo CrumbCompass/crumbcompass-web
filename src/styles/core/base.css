@@ -158,8 +158,8 @@ a:hover {
   }
 }
 
-/* Brand name in running text (BrandName.jsx): spaced capitals in the wordmark face,
-   period tight after the B. Inherits size and colour from the surrounding text. */
+/* Brand name in running text (BrandName.jsx): CRUMB. COMPASS in letter-spaced capitals
+   in the wordmark face, period tight after the B. Inherits size and colour from the surrounding text. */
 .cc-name {
   font-family: var(--font-body);
   font-weight: 500;
