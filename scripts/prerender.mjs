@@ -162,7 +162,7 @@ const bakeryBody = (bakery, products) => {
     '<main>',
     `<h1>${escapeHtml(bakery.name)}</h1>`,
     `<p>Independent bakery in Copenhagen${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
-    `<p>CRUMB_COMPASS rating: ${escapeHtml(ratingText(bakery))}.</p>`,
+    `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(bakery))}.</p>`,
     website ? `<p><a href="${escapeHtml(website)}" rel="noopener">Bakery website</a></p>` : '',
     products.length
       ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byRating).map((p) => productListItem(p)).join('')}</ul>`
@@ -178,7 +178,7 @@ const productBody = (product, bakery) =>
     bakery
       ? `<p>From <a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
       : '',
-    `<p>CRUMB_COMPASS rating: ${escapeHtml(ratingText(product))}.</p>`,
+    `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(product))}.</p>`,
     product.description ? `<p>${escapeHtml(product.description)}</p>` : '',
     '</main>',
   ].join('');

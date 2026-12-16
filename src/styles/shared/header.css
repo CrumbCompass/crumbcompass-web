@@ -156,6 +156,14 @@
   }
 }
 
+/* Symbol only on small screens: the compact-navigation use in the guidelines.
+   Hidden below 560px, where the full wordmark and the buttons no longer fit side by side. */
+@media (max-width: 560px) {
+  .cc-nav-brand .cc-wordmark {
+    display: none;
+  }
+}
+
 @media (max-width: 480px) {
   .cc-nav-inner {
     padding: 0 0.75rem;
@@ -178,10 +186,6 @@
   /* Sign up keeps its label */
   .cc-btn-si--solid {
     padding: 0.45rem 0.9rem;
-  }
-  /* Symbol only on small screens: the compact-navigation use in the guidelines */
-  .cc-nav-brand .cc-wordmark {
-    display: none;
   }
 }
 
