@@ -19,7 +19,6 @@ import {
   STATIC_PATHS,
   SITE_NAME,
   SITE_URL,
-  DEFAULT_DESCRIPTION,
   absoluteUrl,
   bakeryAddress,
   bakeryMeta,
@@ -33,6 +32,7 @@ import {
   serializeJsonLd,
   staticPageMeta,
 } from '../src/seo/meta.js';
+import { buildLlmsTxt } from '../src/seo/llms.js';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
 const API_URL = (process.env.PRERENDER_API_URL || '').replace(/\/$/, '');
@@ -183,7 +183,7 @@ const productBody = (product, bakery) =>
     '</main>',
   ].join('');
 
-// ---------- sitemap and llms.txt ----------
+// ---------- sitemap (llms.txt is built in src/seo/llms.js) ----------
 
 const sitemap = (entries) =>
   [
@@ -195,39 +195,6 @@ const sitemap = (entries) =>
     '</urlset>',
     '',
   ].join('\n');
-
-// https://llmstxt.org: a short Markdown map of the site for AI assistants.
-const llmsTxt = ({ bakeries, products, bakeryById }) => {
-  const lines = [
-    `# ${SITE_NAME}`,
-    '',
-    `> ${DEFAULT_DESCRIPTION}`,
-    '',
-    'CRUMB. COMPASS is an independent review site for bakeries in Copenhagen, Denmark. Reviewers rate each bakery and each pastry or bread on a scale from 1 to 10. Ratings on this page were current when the site was last built; each linked page has the latest.',
-    '',
-    '## Pages',
-    '',
-    `- [Bakery rankings](${absoluteUrl('/bakery-rankings')}): every bakery, ranked by rating`,
-    `- [Pastry rankings by category](${absoluteUrl('/product-categories')}): croissants, cinnamon swirls, sourdough and more`,
-    `- [Privacy policy](${absoluteUrl('/privacy-policy')})`,
-  ];
-  if (bakeries.length) {
-    lines.push('', '## Bakeries', '');
-    for (const bakery of [...bakeries].sort(byRating)) {
-      const address = bakeryAddress(bakery).text;
-      lines.push(`- [${bakery.name}](${absoluteUrl(bakeryPath(bakery.name))}): ${ratingText(bakery)}${address ? `, ${address}` : ''}`);
-    }
-  }
-  const rated = products.filter((p) => ratingOf(p).count > 0).sort(byRating).slice(0, 50);
-  if (rated.length) {
-    lines.push('', '## Top-rated pastries and bread', '');
-    for (const product of rated) {
-      const bakery = bakeryById.get(product.bakeryId);
-      lines.push(`- [${product.name}${bakery ? ` from ${bakery.name}` : ''}](${absoluteUrl(productPath(product.id))}): ${ratingText(product)}`);
-    }
-  }
-  return `${lines.join('\n')}\n`;
-};
 
 // ---------- main ----------
 
@@ -281,7 +248,7 @@ const main = async () => {
   }
 
   await writeFile(join(DIST, 'sitemap.xml'), sitemap(sitemapEntries));
-  await writeFile(join(DIST, 'llms.txt'), llmsTxt(ctx));
+  await writeFile(join(DIST, 'llms.txt'), buildLlmsTxt(ctx));
   log(
     `Wrote ${STATIC_PATHS.length} static pages, ${bakeryPages} bakery pages, ${data.products.length} product pages, ` +
       `sitemap.xml (${sitemapEntries.length} URLs) and llms.txt for ${SITE_URL}`
