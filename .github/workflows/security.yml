@@ -8,9 +8,9 @@ name: Security
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, production]
   schedule:
-    - cron: "17 5 * * 1" # Mondays 05:17 UTC
+    - cron: "17 5 * * *" # daily 05:17 UTC, so new advisories show up before the next merge
   workflow_dispatch:
 
 permissions:
