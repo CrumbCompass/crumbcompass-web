@@ -40,7 +40,7 @@ const NavBar = () => {
     <header className="app-header">
       <nav className="cc-nav" aria-label="Main navigation">
         <div className="cc-nav-inner">
-          <Link to="/" className="cc-nav-brand" aria-label="CRUMB.COMPASS home">
+          <Link to="/" className="cc-nav-brand" aria-label="CRUMB. COMPASS home">
             <BrandSymbol />
             <BrandWordmark />
           </Link>
