@@ -27,6 +27,9 @@ const PrivacyPolicy = () => {
         <p>
           Regular backups of project data are performed to ensure data integrity and availability.
           For security purposes, we may log and access IP addresses to detect, prevent, and mitigate potential threats.
+          When something goes wrong on the site, a technical error report (what failed, on which page, and the browser
+          version) is sent to our error-tracking service, Sentry, which stores it in the EU for 30 days. These reports
+          contain no name, email or IP address.
         </p>
 
         {/* Entity and Data Responsibility */}

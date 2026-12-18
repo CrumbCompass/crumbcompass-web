@@ -46,6 +46,11 @@ describe('Content-Security-Policy', () => {
     expect(scriptSrc).not.toContain('unsafe-inline');
     expect(scriptSrc).not.toContain('unsafe-eval');
   });
+
+  it('lets the page talk only to our origin and Sentry (EU) error reports', () => {
+    const connectSrc = csp.split(';').find((d) => d.trim().startsWith('connect-src'));
+    expect(connectSrc.trim()).toBe("connect-src 'self' https://*.ingest.de.sentry.io");
+  });
 });
 
 describe('httpUrl', () => {
