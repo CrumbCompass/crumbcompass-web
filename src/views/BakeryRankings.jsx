@@ -45,16 +45,16 @@ const BakeryRankings = () => {
         label: 'Minimum rating',
         options: [
           { value: '', label: 'All Ratings' },
-          { value: '4.5', label: '4.5+' },
-          { value: '4', label: '4+' },
-          { value: '3.5', label: '3.5+' },
-          { value: '3', label: '3+' }
+          { value: '9', label: '9+ out of 10' },
+          { value: '8', label: '8+ out of 10' },
+          { value: '7', label: '7+ out of 10' },
+          { value: '6', label: '6+ out of 10' }
         ]
       }
     ]
   };
 
-  // Convert backend rating (1-10) to display rating (0.5-5)
+  // Ratings are shown out of 10, as everywhere on the site (the filter above uses the same scale)
   const getBakeryRating = (bakery) => {
     // Get the bakery's average rating from different possible sources
     let rating = 0;
@@ -65,7 +65,6 @@ const BakeryRankings = () => {
       rating = bakery.ratings.overall;
     }
     
-    // Always divide by 2 to convert from 10-scale to 5-scale
     return rating.toFixed(1);
   };
 
