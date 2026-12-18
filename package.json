@@ -11,6 +11,7 @@
     "test": "vitest run"
   },
   "dependencies": {
+    "@sentry/react": "^11.28.0",
     "frontend": "file:",
     "lucide-react": "^1.91.0",
     "prop-types": "^15.8.1",
