@@ -1,15 +1,19 @@
 name: Deploy production
 
-# Deploys one commit of main to the production Vercel project, which serves
-# crumbcompass.dk (STATUS I-2). Manual only: Actions > Deploy production > Run workflow.
-# Deploy the backend first (crumbcompass-backend, same workflow name) when a
-# release needs both.
+# Deploys the production branch to the production Vercel project
+# crumbcompass-web-production, which serves crumbcompass.dk (STATUS I-2, I-11).
+# Automatic: merging the release PR main -> production starts it. Release the
+# backend first (crumbcompass-backend, same flow) when the web needs its changes.
 #
-#   1. verify:  the commit is on main and every check on it passed (the
-#               staging deploy included).
-#   2. deploy:  waits for approval (GitHub Environment "production", required
-#               reviewers Morten or Vincent), points the /api rewrite in
-#               vercel.json at the production backend, builds and deploys.
+#   1. verify:  waits until every check on the pushed commit has finished (CI and
+#               Security run again on production) and stops if any failed. So a
+#               commit that went red after it was merged never reaches production.
+#   2. deploy:  points the /api rewrite in vercel.json at the production backend,
+#               builds and deploys, then smoke-tests the site.
+#
+# The human approval is merging the release PR (ruleset "protect production",
+# crumbcompass-docs rulesets/ruleset-production-web.json). The GitHub Environment
+# "production" only holds the settings; it needs no required reviewers.
 #
 # Needs, on the "production" Environment (repo Settings > Environments):
 #   variable VERCEL_PRODUCTION_PROJECT_ID  prj_... of the production Vercel project
@@ -17,15 +21,20 @@ name: Deploy production
 #   variable PRODUCTION_WEB_URL            https://crumbcompass.dk
 # and the repo secret VERCEL_TOKEN (the staging deploy uses it too).
 # Build env vars (PRERENDER_API_URL) come from the Vercel project.
-# Rollback: Vercel > the production project > Deployments > an earlier one > ⋯ > Instant Rollback.
+#
+# Run it by hand (Actions > Deploy production > Run workflow) to redeploy, e.g. so
+# prerendered pages pick up new production data. Rollback: Vercel > the production
+# project > Deployments > an earlier one > ⋯ > Instant Rollback.
 
 on:
+  push:
+    branches: [production]
   workflow_dispatch:
     inputs:
       ref:
-        description: Commit SHA (or branch) to deploy. Must be on main.
+        description: Commit SHA (or branch) to deploy. Must be on production.
         required: true
-        default: main
+        default: production
 
 permissions:
   contents: read
@@ -42,7 +51,7 @@ jobs:
   verify:
     name: verify commit
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 40
     outputs:
       sha: ${{ steps.sha.outputs.sha }}
     steps:
@@ -50,29 +59,41 @@ jobs:
         with:
           fetch-depth: 0
       - id: sha
-        name: resolve and check it is on main
+        name: resolve and check it is on production
         env:
-          REF: ${{ inputs.ref }}
+          REF: ${{ inputs.ref || github.sha }}
         run: |
           sha=$(git rev-parse --verify "origin/$REF^{commit}" 2>/dev/null || git rev-parse --verify "$REF^{commit}")
-          git merge-base --is-ancestor "$sha" origin/main || { echo "::error::$sha is not on main"; exit 1; }
+          git merge-base --is-ancestor "$sha" origin/production || { echo "::error::$sha is not on production"; exit 1; }
           echo "sha=$sha" >> "$GITHUB_OUTPUT"
           echo "Deploying $sha"
-      - name: every check on the commit passed
+      - name: wait for every check on the commit to pass
         env:
           GH_TOKEN: ${{ github.token }}
           SHA: ${{ steps.sha.outputs.sha }}
+          # The ruleset's required checks: they must all be there before we judge.
+          REQUIRED: lint and build,unit tests,npm audit,semgrep,gitleaks
         run: |
-          # Skip this workflow's own jobs and the report-only job.
-          runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
-            --jq '[.check_runs[] | select(.name | IN("verify commit", "deploy to vercel", "modern web report (non-blocking)") | not)]')
-          echo "$runs" | jq -r '.[] | "\(.name): \(.status) \(.conclusion)"'
-          [ "$(echo "$runs" | jq length)" -gt 0 ] || { echo "::error::No checks found on $SHA"; exit 1; }
-          bad=$(echo "$runs" | jq -r '.[] | select(.status != "completed" or (.conclusion | IN("success","skipped","neutral") | not)) | .name')
-          if [ -n "$bad" ]; then
-            echo "::error::These checks have not passed on $SHA: $bad"
-            exit 1
-          fi
+          for _ in $(seq 1 70); do
+            # Skip this workflow's own jobs and the report-only job.
+            runs=$(gh api "repos/$GITHUB_REPOSITORY/commits/$SHA/check-runs?per_page=100" \
+              --jq '[.check_runs[] | select(.name | IN("verify commit", "deploy to vercel", "modern web report (non-blocking)") | not)]')
+            failed=$(echo "$runs" | jq -r '.[] | select(.status == "completed" and (.conclusion | IN("success","skipped","neutral") | not)) | .name')
+            if [ -n "$failed" ]; then
+              echo "$runs" | jq -r '.[] | "\(.name): \(.status) \(.conclusion)"'
+              echo "::error::These checks failed on $SHA, so it is not deployed: $failed"
+              exit 1
+            fi
+            missing=$(echo "$runs" | jq -r --arg req "$REQUIRED" '($req | split(",")) - [.[].name] | .[]')
+            pending=$(echo "$runs" | jq -r '.[] | select(.status != "completed") | .name')
+            if [ -z "$missing" ] && [ -z "$pending" ]; then
+              echo "$runs" | jq -r '.[] | "\(.name): \(.conclusion)"'
+              exit 0
+            fi
+            echo "$(date -u +%H:%M:%S) waiting for: $(echo $missing $pending)"
+            sleep 30
+          done
+          echo "::error::Checks on $SHA did not finish in 35 minutes"; exit 1
 
   deploy:
     name: deploy to vercel

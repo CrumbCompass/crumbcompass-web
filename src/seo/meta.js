@@ -4,13 +4,14 @@
 // (useDocumentMeta) and at build time (scripts/prerender.mjs). Each builder
 // returns { title, description, path, image, imageAlt, type, noindex, jsonLd }.
 
-// Brand rule: CRUMB.COMPASS is the styled name; plain text that can't be styled uses CRUMB_COMPASS.
-export const SITE_NAME = 'CRUMB_COMPASS';
+// Brand rule: the name is written CRUMB. COMPASS (period after the B, then a space).
+// CRUMB_COMPASS is only for places that allow no space or period, such as account names.
+export const SITE_NAME = 'CRUMB. COMPASS';
 // Other ways people write the name, so search engines connect them to the site
-export const SITE_ALTERNATE_NAMES = ['CRUMB.COMPASS', 'Crumb Compass', 'CrumbCompass'];
+export const SITE_ALTERNATE_NAMES = ['CRUMB.COMPASS', 'CRUMB_COMPASS', 'Crumb Compass', 'CrumbCompass'];
 export const SITE_URL = 'https://crumbcompass.dk';
 export const DEFAULT_IMAGE = '/og-image.jpg';
-export const DEFAULT_IMAGE_ALT = "CRUMB.COMPASS logo: Copenhagen's bakery guide";
+export const DEFAULT_IMAGE_ALT = "CRUMB. COMPASS logo: Copenhagen's bakery guide";
 export const DEFAULT_DESCRIPTION =
   "Copenhagen's independent bakery guide. Browse bakeries and pastries rated out of 10, so you always know what to bite into next.";
 
@@ -89,7 +90,7 @@ const STATIC_PAGES = {
   '/bakery-rankings': {
     title: 'Best bakeries in Copenhagen, ranked',
     description:
-      'Every independent bakery in Copenhagen on CRUMB_COMPASS, ranked by reviewers on a 1 to 10 scale for taste, service, price and atmosphere.',
+      'Every independent bakery in Copenhagen on CRUMB. COMPASS, ranked by reviewers on a 1 to 10 scale for taste, service, price and atmosphere.',
   },
   '/product-categories': {
     title: 'Pastry and bread rankings by category',
@@ -99,11 +100,11 @@ const STATIC_PAGES = {
   '/product-rankings': {
     title: 'Best pastries in Copenhagen, ranked',
     description:
-      'The best-rated pastries and breads from Copenhagen bakeries, ranked by CRUMB_COMPASS reviewers on a 1 to 10 scale.',
+      'The best-rated pastries and breads from Copenhagen bakeries, ranked by CRUMB. COMPASS reviewers on a 1 to 10 scale.',
   },
   '/privacy-policy': {
     title: 'Privacy policy',
-    description: 'How CRUMB_COMPASS collects, uses and protects your data.',
+    description: 'How CRUMB. COMPASS collects, uses and protects your data.',
   },
   '/login': { title: 'Log in', noindex: true },
   '/signup': { title: 'Sign up', noindex: true },
@@ -171,7 +172,7 @@ export const bakeryMeta = (bakery, products = []) => {
 
   const description = [
     `${name} is an independent bakery in Copenhagen${address.text ? ` at ${address.text}` : ''}.`,
-    `${ratingSentence(rating)} on CRUMB_COMPASS.`,
+    `${ratingSentence(rating)} on CRUMB. COMPASS.`,
   ].join(' ');
 
   const jsonLd = {
@@ -226,7 +227,7 @@ export const productMeta = (product, bakery) => {
 
   const description = [
     `${name}${bakeryName ? ` from ${bakeryName}` : ''} in Copenhagen.`,
-    `${ratingSentence(rating)} on CRUMB_COMPASS.`,
+    `${ratingSentence(rating)} on CRUMB. COMPASS.`,
     own ? String(own).trim() : '',
   ]
     .filter(Boolean)
