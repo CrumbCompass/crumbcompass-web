@@ -164,11 +164,9 @@ export const useBakeryRankingsViewModel = () => {
       
       // If filtering by rating
       if (rating) {
-        const ratingValue = parseFloat(rating);
+        // Same 1-10 scale as the ratings shown in the list (STATUS W-14)
+        const minRating = parseFloat(rating);
         filteredResults = filteredResults.filter(bakery => {
-          // Convert the minimum rating from 0.5-5 scale to 1-10 scale
-          const minRatingInternalScale = ratingValue * 2;
-          
           // Get the bakery's average rating from different possible sources
           let bakeryRating = 0;
           if (typeof bakery.average_rating === 'number') {
@@ -177,8 +175,7 @@ export const useBakeryRankingsViewModel = () => {
             bakeryRating = bakery.ratings.overall;
           }
           
-          // Compare using the internal 1-10 scale
-          return bakeryRating >= minRatingInternalScale;
+          return bakeryRating >= minRating;
         });
       }
       

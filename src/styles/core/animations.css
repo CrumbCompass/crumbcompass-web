@@ -58,12 +58,21 @@
     animation-fill-mode: both;
   }
   
-  /* Staggered animations for form groups */
-  .form-group:nth-child(1) { animation-delay: 0.1s; }
-  .form-group:nth-child(2) { animation-delay: 0.2s; }
-  .form-group:nth-child(3) { animation-delay: 0.3s; }
-  .form-group:nth-child(4) { animation-delay: 0.4s; }
-  .form-group:nth-child(5) { animation-delay: 0.5s; }
+  /* Staggered animations for form groups: 0.1s per position, capped at the
+     fifth so long forms don't keep fields hidden (W-9) */
+  @supports (animation-delay: calc(sibling-index() * 0.1s)) {
+    .form-group { animation-delay: calc(min(sibling-index(), 5) * 0.1s); }
+  }
+
+  /* Browsers without sibling-index(); gated so these more specific rules
+     don't override it where it works */
+  @supports not (animation-delay: calc(sibling-index() * 0.1s)) {
+    .form-group:nth-child(1) { animation-delay: 0.1s; }
+    .form-group:nth-child(2) { animation-delay: 0.2s; }
+    .form-group:nth-child(3) { animation-delay: 0.3s; }
+    .form-group:nth-child(4) { animation-delay: 0.4s; }
+    .form-group:nth-child(n + 5) { animation-delay: 0.5s; }
+  }
   
   /* Button animation */
   .btn {
@@ -86,5 +95,10 @@
       animation-iteration-count: 1 !important;
       transition-duration: 0.01ms !important;
       scroll-behavior: auto !important;
+    }
+
+    /* The stagger delays would still hide fields for up to half a second */
+    .form-group {
+      animation: none;
     }
   }
