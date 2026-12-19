@@ -109,6 +109,7 @@ const STATIC_PAGES = {
   '/login': { title: 'Log in', noindex: true },
   '/signup': { title: 'Sign up', noindex: true },
   '/forgot-password': { title: 'Reset your password', noindex: true },
+  '/reset-password': { title: 'Choose a new password', noindex: true },
   '/profile': { title: 'Your profile', noindex: true },
   '/bakery-rating': { title: 'Rate a bakery', noindex: true },
   '/product-rating': { title: 'Rate a pastry', noindex: true },
