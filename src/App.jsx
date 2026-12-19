@@ -11,6 +11,7 @@ import ProductProfile from './views/ProductProfile';
 import Admin from './views/AdminDashboard';
 import BookTab from './components/BookTab';
 import CookieBanner from './components/CookieBanner'; 
+import RecoveryLinkRedirect from './components/RecoveryLinkRedirect';
 
 // Lazy load views for code splitting and performance
 const HomePage = lazy(() => import('./views/Homepage'));
@@ -20,6 +21,7 @@ const AdminDashboard = lazy(() => import('./views/AdminDashboard'));
 const Login = lazy(() => import('./views/Login'));
 const SignUp = lazy(() => import('./views/SignUp'));
 const ForgotPassword = lazy(() => import('./views/ForgotPassword'));
+const ResetPassword = lazy(() => import('./views/ResetPassword'));
 const BakeryRankings = lazy(() => import('./views/BakeryRankings'));
 const ProductRankings = lazy(() => import('./views/ProductRankings'));
 const ProductCategorySelection = lazy(() => import('./views/ProductCategorySelection'));
@@ -44,6 +46,7 @@ function App() {
         <ReviewProvider>
           <NotificationProvider>
             <div className="app">
+              <RecoveryLinkRedirect />
               <a className="skip-link" href="#main-content">Skip to main content</a>
               <NavBar />
               <BookTab />
@@ -59,6 +62,7 @@ function App() {
                       <Route path="/login" element={<Login />} />
                       <Route path="/signup" element={<SignUp />} />
                       <Route path="/forgot-password" element={<ForgotPassword />} />
+                      <Route path="/reset-password" element={<ResetPassword />} />
                       <Route path="/profile" element={<UserProfile />} />
                       <Route path="/bakery-rankings" element={<BakeryRankings />} />
                       <Route path="/product-categories" element={<ProductCategorySelection />} />

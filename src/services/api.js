@@ -153,7 +153,7 @@ class ApiClient {
       // Handle response status
       if (!response.ok) {
         // Check if this is an auth endpoint - don't redirect for login/register
-        const isAuthEndpoint = url.includes('/auth/login') || url.includes('/auth/register');
+        const isAuthEndpoint = url.includes('/auth/login') || url.includes('/auth/register') || url.includes('/auth/reset-password');
         
         // Handle authentication errors
         if (response.status === 401) {
