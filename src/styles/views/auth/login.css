@@ -74,3 +74,25 @@
   text-align: center;
   font-size: 0.875rem;
 }
+
+/* Reset password page: hint above the input, "Show password" toggle below it */
+.login-form .field-hint {
+  margin-bottom: 0.45rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.login-form .form-group label.show-password {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin: 0.5rem 0 0;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.login-form .form-group .show-password input {
+  width: auto;
+  padding: 0;
+  accent-color: var(--saffron);
+}
