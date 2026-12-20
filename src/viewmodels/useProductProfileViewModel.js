@@ -65,7 +65,6 @@ export const useProductProfileViewModel = (productId) => {
             .map(p => Product.fromApiResponse(p)));
           
           // Debug the raw reviews data from API
-          console.log("Raw product reviews from API:", reviewsData);
           
           const reviewList = Array.isArray(reviewsData) ? reviewsData : reviewsData?.productReviews;
           if (reviewList) {
@@ -88,7 +87,6 @@ export const useProductProfileViewModel = (productId) => {
               };
             });
             
-            console.log("Processed reviews with direct mapping:", reviews);
             setProductReviews(reviews);
           } else {
             console.warn("No product reviews found in API response");
@@ -117,18 +115,7 @@ export const useProductProfileViewModel = (productId) => {
         presentation: 0
       };
     }
-    
-    console.log("Reviews being used for rating calculation:", productReviews);
-    
-    // First check if these properties exist in our reviews
-    const firstReview = productReviews[0];
-    console.log("First review properties:", {
-      "overallRating": firstReview.overallRating,
-      "tasteRating": firstReview.tasteRating,
-      "priceRating": firstReview.priceRating,
-      "presentationRating": firstReview.presentationRating,
-    });
-    
+
     // Calculate sum of all ratings
     let totalOverall = 0;
     let totalTaste = 0;
@@ -141,12 +128,6 @@ export const useProductProfileViewModel = (productId) => {
     
     productReviews.forEach(review => {
       // Log each review's properties for debugging
-      console.log('Review %s ratings:', review.id, {
-        overall: review.overallRating,
-        taste: review.tasteRating,
-        price: review.priceRating,
-        presentation: review.presentationRating
-      });
       
       // Handle overall rating
       if (review.overallRating && review.overallRating > 0) {
@@ -181,7 +162,6 @@ export const useProductProfileViewModel = (productId) => {
       presentation: countPresentation > 0 ? totalPresentation / countPresentation : 0
     };
     
-    console.log("Final calculated ratings:", result);
     return result;
   };
 

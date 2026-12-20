@@ -101,7 +101,6 @@ const useAdminProductViewModel = () => {
       // Remove description field if it exists since the backend doesn't expect it
       const { description: _description, ...validData } = productData;
       
-      console.log('Final product payload:', JSON.stringify(validData, null, 2));
 
       if (!currentProduct?.id) {
         const { id: _id, ...dataWithoutId } = validData;

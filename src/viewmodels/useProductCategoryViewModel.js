@@ -64,7 +64,6 @@ export const useProductCategoryViewModel = () => {
     const targetSubcategoryId = subcategoryId;
     navigate(`/product-rankings/${categoryId}/${targetSubcategoryId}`);
     
-    console.log(`Navigating to: category=${categoryId}, subcategory=${targetSubcategoryId}`);
   };
 
   const getCategorySubcategories = (categoryId) => {
