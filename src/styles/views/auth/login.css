@@ -96,3 +96,12 @@
   padding: 0;
   accent-color: var(--saffron);
 }
+
+/* Password rules list above a new-password field (sign-up, reset, admin create) */
+.password-rules {
+  margin: 0 0 0.45rem;
+  padding-left: 1.2rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+  text-align: left;
+}

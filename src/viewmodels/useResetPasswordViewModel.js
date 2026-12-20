@@ -3,8 +3,7 @@ import { useLocation, useNavigate } from 'react-router-dom';
 import apiClient from '../services/api';
 import { useUser } from '../store/UserContext';
 import { parseRecoveryHash } from '../models/PasswordResetLink';
-
-export const MIN_PASSWORD_LENGTH = 8; // same rule as the backend (ResetPasswordRequest)
+import { passwordProblem } from '../models/password';
 
 export const useResetPasswordViewModel = () => {
   const location = useLocation();
@@ -14,6 +13,10 @@ export const useResetPasswordViewModel = () => {
   const [password, setPassword] = useState('');
   const [status, setStatus] = useState('idle'); // idle | saving | done | error
   const [message, setMessage] = useState('');
+  // Show the password error only once the user has left the field, not while typing.
+  const [passwordTouched, setPasswordTouched] = useState(false);
+  const passwordError = passwordTouched ? passwordProblem(password) : null;
+  const handlePasswordBlur = () => setPasswordTouched(true);
 
   // Read each reset link that arrives (also a second one opened in this tab),
   // then take the token out of the address bar and browser history.
@@ -28,6 +31,11 @@ export const useResetPasswordViewModel = () => {
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
     if (!link.accessToken) return;
+    // The browser checks the pattern first; this covers any browser that doesn't.
+    if (passwordProblem(password)) {
+      setPasswordTouched(true);
+      return;
+    }
     setStatus('saving');
     try {
       await apiClient.post('/auth/reset-password', { access_token: link.accessToken, new_password: password });
@@ -40,7 +48,7 @@ export const useResetPasswordViewModel = () => {
       } else if (err?.status === 429) {
         setMessage('Too many attempts. Please wait a while and try again.');
       } else if (err?.status === 422) {
-        setMessage(`Choose a password with at least ${MIN_PASSWORD_LENGTH} characters.`);
+        setMessage(err?.message || 'Choose a password that meets the rules above.');
       } else {
         setMessage(err?.message || 'Something went wrong. Please try again in a moment.');
       }
@@ -48,5 +56,5 @@ export const useResetPasswordViewModel = () => {
     }
   }, [link.accessToken, password, logout]);
 
-  return { link, password, setPassword, status, message, handleSubmit };
+  return { link, password, setPassword, passwordError, handlePasswordBlur, status, message, handleSubmit };
 };
