@@ -45,4 +45,11 @@ export default [
       ],
     },
   },
+  {
+    // No console.log in the app: debug logs leaked passwords and tokens to the
+    // browser console (sign-up payload, login credentials). Errors and warnings
+    // may stay; ApiClient._log uses console.debug in development only.
+    files: ['src/**/*.{js,jsx}'],
+    rules: { 'no-console': ['error', { allow: ['warn', 'error', 'debug'] }] },
+  },
 ]
