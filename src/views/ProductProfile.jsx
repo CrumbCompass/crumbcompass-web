@@ -15,9 +15,7 @@ const ProductProfile = () => {
 
   // Lifecycle logging for debugging
   useEffect(() => {
-    console.log(`ProductProfile mounted/updated for product ${productId}`);
     return () => {
-      console.log(`ProductProfile unmounting for product ${productId}`);
     };
   }, [productId]);
 
@@ -178,9 +176,6 @@ const ProductProfile = () => {
               ) : (
                 productReviews.map((review) => {
                   // Debug each review as it's rendered
-                  console.log("Rendering review:", review);
-                  console.log("Username:", review.username);
-                  console.log("UserId:", review.userId);
                   
                   return (
                     <div key={review.id} className="review-card">

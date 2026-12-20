@@ -42,7 +42,6 @@ export const useAdminBakeryReviewViewModel = () => {
         apiClient.get('/users', true)
       ]);
       
-      console.log("Bakery reviews API response:", reviewsResponse);
       
       // Extract reviews and add bakery information
       let bakeryReviews = asList(reviewsResponse, 'bakeryReviews');
@@ -88,7 +87,6 @@ export const useAdminBakeryReviewViewModel = () => {
       setUsers(asList(usersResponse, 'users'));
       setCurrentPage(page);
       
-      console.log("Processed bakery reviews:", bakeryReviews);
     } catch (err) {
       console.error("Failed to fetch review data:", err);
       setError('Failed to fetch data. Please try again.');

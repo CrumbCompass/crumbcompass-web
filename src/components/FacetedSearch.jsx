@@ -221,8 +221,6 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
   const performSearch = async (filters) => {
     setIsSearching(true);
     setValidationErrors({});
-    const startTime = performance.now();
-    console.log("Starting search with filters:", filters);
     
     try {
       // Get bakeries and products data
@@ -280,14 +278,12 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
         }
       }
       
-      console.log(`After initial filtering: ${results.length} bakeries. Time: ${(performance.now() - startTime).toFixed(0)}ms`);
       
       // Now fetch stats for the filtered bakeries (which should be fewer)
       // Use a more efficient approach with batching and caching
       const statsCache = { ...bakeryStatsCache };
       const bakeriesToFetch = results.filter(bakery => !statsCache[bakery.id]);
       
-      console.log(`Need to fetch stats for ${bakeriesToFetch.length} bakeries`);
       
       if (bakeriesToFetch.length > 0) {
         // Fetch stats in batches
@@ -330,7 +326,6 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
         setBakeryStatsCache(statsCache);
       }
       
-      console.log(`Stats fetching complete. Time: ${(performance.now() - startTime).toFixed(0)}ms`);
       
       // Enhance bakery data with the stats from cache
       results = results.map(bakery => {
@@ -378,7 +373,6 @@ const FacetedSearch = ({ onSearch, initialHasSearched = false }) => {
       // Pass results to parent component (all matching results, not just top 3)
       onSearch(results, true);
       
-      console.log(`Search complete with ${results.length} results. Total time: ${(performance.now() - startTime).toFixed(0)}ms`);
     } catch (error) {
       console.error('Error performing search:', error);
       setValidationErrors({ general: 'An error occurred while searching. Please try again.' });

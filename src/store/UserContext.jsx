@@ -12,10 +12,8 @@ export const UserProvider = ({ children }) => {
   useEffect(() => {
     const token = localStorage.getItem('access_token');
     if (token) {
-      console.log('Found token in storage, attempting to fetch user profile');
       apiClient.get('/auth/profile')
         .then(response => {
-          console.log('Profile fetch successful:', response);
           setCurrentUser(User.fromApiResponse(response));
           setIsLoading(false);
         })
@@ -26,7 +24,6 @@ export const UserProvider = ({ children }) => {
           setIsLoading(false);
         });
     } else {
-      console.log('No access token found in storage');
       setIsLoading(false);
     }
   }, []);
@@ -62,7 +59,6 @@ export const UserProvider = ({ children }) => {
     setIsLoading(true);
     setError(null);
     try {
-      console.log('Attempting to register user:', userData.username);
   
       // Use apiClient directly without creating a new User instance
       const response = await apiClient.post('/auth/register', userData);

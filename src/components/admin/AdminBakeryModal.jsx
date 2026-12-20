@@ -101,7 +101,6 @@ const BakeryForm = ({ bakery = {}, onSubmit, onCancel, isSubmitting = false }) =
     let isValid = true;
     
     // Log the current form state
-    console.log("Current form data for validation:", formData);
     
     // Check each field with its validation rule
     Object.keys(validationRules).forEach(fieldName => {
@@ -114,7 +113,6 @@ const BakeryForm = ({ bakery = {}, onSubmit, onCancel, isSubmitting = false }) =
     });
     
     setErrors(newErrors);
-    console.log("Form valid:", isValid);
     return isValid;
   }, [formData, validateField]);
 

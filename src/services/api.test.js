@@ -1,0 +1,34 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import apiClient from './api';
+
+// The client reads tokens from localStorage; Vitest runs in Node, which has none.
+beforeEach(() => {
+  vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {}, removeItem: () => {} });
+  vi.spyOn(console, 'error').mockImplementation(() => {});
+});
+afterEach(() => {
+  vi.unstubAllGlobals();
+  vi.restoreAllMocks();
+});
+
+describe('ApiClient errors', () => {
+  it('turns a timeout (read-only DOMException) into a readable error', async () => {
+    // A timed-out fetch rejects with a DOMException, whose message can't be set.
+    vi.stubGlobal('fetch', () => Promise.reject(new DOMException('The operation was aborted.', 'AbortError')));
+
+    const error = await apiClient.get('/bakeries').catch((e) => e);
+
+    expect(error).toBeInstanceOf(Error);
+    expect(error.message).toBe('Request timeout or manually aborted');
+    expect(error.name).toBe('AbortError');
+    expect(error.cause).toBeInstanceOf(DOMException);
+  });
+
+  it('explains a network failure', async () => {
+    vi.stubGlobal('fetch', () => Promise.reject(new TypeError('Failed to fetch')));
+
+    const error = await apiClient.get('/products').catch((e) => e);
+
+    expect(error.message).toBe('Network or CORS error. Please verify the server is running.');
+  });
+});
