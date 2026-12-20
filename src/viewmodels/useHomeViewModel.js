@@ -19,7 +19,6 @@ export const useHomeViewModel = () => {
     try {
       // Fetch top bakeries
       const response = await apiClient.get('/bakeries/top?limit=4&includeStats=true', true);
-      console.log('API response for top bakeries:', response);
 
       // API may return a bare array or a {bakeries: [...]} wrapper
       const topList = Array.isArray(response) ? response : response?.bakeries;
@@ -32,7 +31,6 @@ export const useHomeViewModel = () => {
             try {
               // Get stats for this bakery
               const statsResponse = await apiClient.get(`/bakeries/${bakery.id}/stats`, true);
-              console.log('Stats for bakery %s:', bakery.id, statsResponse);
               
               // Merge bakery data with stats
               return {
@@ -54,7 +52,6 @@ export const useHomeViewModel = () => {
           })
         );
         
-        console.log('Enriched bakeries with stats:', enrichedBakeries);
         setTopBakeries(enrichedBakeries);
       } else {
         // Fallback handling
@@ -87,12 +84,6 @@ export const useHomeViewModel = () => {
 
   const handleSearchSubmit = (e) => {
     e.preventDefault();
-    console.log("Searching for:", {
-      type: searchType,
-      zipCode: selectedZipCode,
-      productType: selectedProductType,
-      rating: selectedRating
-    });
   };
 
   const getBakeryDescription = (bakery) => {

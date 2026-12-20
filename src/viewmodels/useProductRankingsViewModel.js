@@ -20,7 +20,6 @@ export const useProductRankingsViewModel = () => {
   // Fetch category and subcategories
   useEffect(() => {
     const fetchCategoryData = async () => {
-      console.log(`URL params - categoryId: ${categoryId}, subcategoryId: ${subcategoryId}`);
       try {
         setLoading(true);
         
@@ -39,9 +38,6 @@ export const useProductRankingsViewModel = () => {
             
             // IMPORTANT: If subcategoryId is provided from URL params, always use it
             if (subcategoryId) {
-              console.log(`Setting selected subcategory ID from URL: ${subcategoryId}`);
-              console.log(`Available subcategories:`, subcategoryList.map(sc => `${sc.id} (${typeof sc.id}): ${sc.name}`));
-              console.log(`Setting selectedSubcategoryId to: ${subcategoryId} (${typeof subcategoryId})`);
               setSelectedSubcategoryId(subcategoryId);
               
               // Get the specific subcategory details
@@ -67,7 +63,6 @@ export const useProductRankingsViewModel = () => {
             
             // If subcategoryId is provided, set it as selected
             if (subcategoryId) {
-              console.log(`Setting selected subcategory ID from URL: ${subcategoryId}`);
               setSelectedSubcategoryId(subcategoryId);
               
               // Get the specific subcategory details
@@ -115,7 +110,6 @@ export const useProductRankingsViewModel = () => {
       
       try {
         setLoading(true);
-        console.log(`Fetching products for subcategory: ${selectedSubcategoryId}`);
         
         // Fetch products by subcategory
         const response = await productService.getProductsBySubcategory(selectedSubcategoryId);
@@ -210,7 +204,6 @@ export const useProductRankingsViewModel = () => {
 
   // Handle subcategory selection
   const handleSubcategorySelect = (subcategoryId) => {
-    console.log(`Handling subcategory selection: ${subcategoryId}`);
     setSelectedSubcategoryId(subcategoryId);
     
     // Update URL

@@ -45,7 +45,6 @@ export const useSignUpViewModel = () => {
         profilePicture: 1  // Match the camelCase format expected by the schema
       };
 
-      console.log("Register payload:", userData);
       
       // Call the backend directly using apiClient
       const response = await apiClient.post('/auth/register', userData);

@@ -16,11 +16,9 @@ const BakeryProfile = () => {
   
   // Log component lifecycle for debugging
   useEffect(() => {
-    console.log(`BakeryProfile mounted/updated for ${bakeryName}`);
     
     // Cleanup on unmount
     return () => {
-      console.log(`BakeryProfile unmounting for ${bakeryName}`);
     };
   }, [bakeryName]);
   
@@ -245,7 +243,6 @@ const BakeryProfile = () => {
                     <div key={review.id} className="review-card">
                       <div className="review-header">
                         {/* Debug the username property if it's still not showing */}
-                        {console.log("Review data:", review)}
                         {/* Try to access username using all possible property paths */}
                         <span className="reviewer-name">
                           {review.username || (review.user && review.user.username) || 'Anonymous'}

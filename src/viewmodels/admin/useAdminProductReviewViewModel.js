@@ -42,7 +42,6 @@ export const useAdminProductReviewViewModel = () => {
         apiClient.get('/users', true)
       ]);
       
-      console.log("Product reviews API response:", reviewsResponse);
       
       // Extract reviews and add product information
       let productReviews = asList(reviewsResponse, 'productReviews');
@@ -88,7 +87,6 @@ export const useAdminProductReviewViewModel = () => {
       setUsers(asList(usersResponse, 'users'));
       setCurrentPage(page);
       
-      console.log("Processed product reviews:", productReviews);
     } catch (err) {
       console.error("Failed to fetch review data:", err);
       setError('Failed to fetch data. Please try again.');
