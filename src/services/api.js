@@ -126,7 +126,6 @@ class ApiClient {
     }
     
     this._log(`API Request: ${options.method || 'GET'} ${url}`);
-    console.log('API Request URL:', fullUrl);  // Added debug log for URL
 
     const headers = {
       ...options.headers,
@@ -160,7 +159,6 @@ class ApiClient {
           if (isAuthEndpoint) {
             // For auth endpoints, just throw the error without redirecting
             const errorText = await response.text();
-            console.log('Auth endpoint error:', errorText);
             
             let errorData;
             try {
@@ -194,7 +192,6 @@ class ApiClient {
 
         // Parse and throw error for other status codes
         const errorText = await response.text();
-        console.log('API Error Response Text:', errorText); 
         let errorData;
 
         try {
@@ -233,13 +230,18 @@ class ApiClient {
       }
       
       return parsedResponse;
-    } catch (error) {
-      if (error.name === 'AbortError') {
-        error.message = 'Request timeout or manually aborted';
-      } else if (error.message === 'Failed to fetch' || error.message.includes('CORS')) {
-        error.message = 'Network or CORS error. Please verify the server is running.';
+    } catch (caught) {
+      // A timeout is a DOMException, whose `message` is read-only: assigning
+      // to it threw "Cannot set property message ... which has only a getter"
+      // and hid the real cause. Wrap it in a new Error instead.
+      let error = caught;
+      if (caught.name === 'AbortError') {
+        error = new Error('Request timeout or manually aborted', { cause: caught });
+        error.name = 'AbortError';
+      } else if (caught.message === 'Failed to fetch' || caught.message?.includes('CORS')) {
+        error = new Error('Network or CORS error. Please verify the server is running.', { cause: caught });
       }
-      
+
       this._logError('[API Error]', error);
       throw error;
     } finally {
@@ -328,8 +330,10 @@ class ApiClient {
    * @private
    */
   _log(...args) {
+    // Development only (enableLogging is off in production builds), and the
+    // callers never pass credentials, tokens or request bodies.
     if (this.enableLogging) {
-      console.log('[ApiClient]', ...args);
+      console.debug('[ApiClient]', ...args);
     }
   }
 
@@ -383,12 +387,8 @@ class ApiClient {
    * Authentication methods
    */
   login(credentials) {
-    console.log('Login credentials:', credentials);
-    console.log('Sending to:', '/auth/login');
-    
     return this.post('/auth/login', credentials)
       .then(data => {
-        console.log('Login response:', data);
         if (data.access_token) {
           localStorage.setItem(this.tokenKey, data.access_token);
           if (data.refresh_token) {

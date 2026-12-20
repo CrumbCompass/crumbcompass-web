@@ -107,16 +107,13 @@ export const useAdminCategoryManager = () => {
         categoryId: subcategoryData.categoryId
       };
       
-      console.log("Subcategory data:", subcategoryData);
       
       if (subcategoryData.id) {
         // Update existing subcategory
-        console.log("Updating subcategory:", subcategoryData.id);
         await apiClient.patch(`/categories/subcategories/${subcategoryData.id}`, payload);
         showSuccess('Subcategory updated successfully');
       } else {
         // Create new subcategory
-        console.log("Creating new subcategory");
         await apiClient.post('/categories/subcategories', payload);
         showSuccess('Subcategory created successfully');
       }
@@ -170,7 +167,6 @@ export const useAdminCategoryManager = () => {
     try {
       setLoading(true);
       
-      console.log("Deleting subcategory:", subcategory);
       
       // Delete the subcategory
       await apiClient.delete(`/categories/subcategories/${subcategory.id}`);
