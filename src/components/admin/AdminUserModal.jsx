@@ -1,10 +1,11 @@
 import { useState, useEffect } from "react";
 import PropTypes from "prop-types";
 import Button from "../Button";
+import PasswordRules from "../PasswordRules";
+import { PASSWORD_MIN_LENGTH, PASSWORD_PATTERN, PASSWORD_RULE_MESSAGE, passwordProblem } from "../../models/password";
 
 // Limits match the backend: POST /users (AdminUserCreate) and PATCH /users/{id}.
 const USERNAME_MAX = 24;
-const PASSWORD_MIN = 8;
 
 const emptyForm = (user) => ({
   username: user?.username || "",
@@ -49,8 +50,8 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       newErrors.email = "Enter an email address in the format you@example.com.";
     }
 
-    if (!isEditing && formData.password.length < PASSWORD_MIN) {
-      newErrors.password = `Password must be at least ${PASSWORD_MIN} characters.`;
+    if (!isEditing && passwordProblem(formData.password)) {
+      newErrors.password = passwordProblem(formData.password);
     }
 
     setErrors(newErrors);
@@ -141,8 +142,9 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
         <div className="form-group">
           <label htmlFor="password">Password: *</label>
           <span id="password-hint" className="help-text">
-            At least {PASSWORD_MIN} characters. The user can log in with it right away and change it later.
+            The user can log in with it right away and change it later. It needs:
           </span>
+          <PasswordRules id="password-rules" className="help-text" />
           <input
             type="password"
             id="password"
@@ -152,8 +154,10 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
             onChange={handleChange}
             className={errors.password ? "error" : ""}
             aria-invalid={Boolean(errors.password)}
-            aria-describedby={describedBy("password", "password-hint")}
-            minLength={PASSWORD_MIN}
+            aria-describedby={describedBy("password", "password-hint password-rules")}
+            minLength={PASSWORD_MIN_LENGTH}
+            pattern={PASSWORD_PATTERN}
+            title={PASSWORD_RULE_MESSAGE}
             disabled={isSubmitting}
             required
           />

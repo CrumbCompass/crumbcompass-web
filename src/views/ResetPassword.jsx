@@ -3,11 +3,13 @@ import { Link } from 'react-router-dom';
 import Button from '../components/Button';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
-import { MIN_PASSWORD_LENGTH, useResetPasswordViewModel } from '../viewmodels/useResetPasswordViewModel';
+import PasswordRules from '../components/PasswordRules';
+import { PASSWORD_MIN_LENGTH, PASSWORD_PATTERN, PASSWORD_RULE_MESSAGE } from '../models/password';
+import { useResetPasswordViewModel } from '../viewmodels/useResetPasswordViewModel';
 
 const ResetPassword = () => {
   useDocumentMeta(staticPageMeta('/reset-password'));
-  const { link, password, setPassword, status, message, handleSubmit } = useResetPasswordViewModel();
+  const { link, password, setPassword, passwordError, handlePasswordBlur, status, message, handleSubmit } = useResetPasswordViewModel();
   const [showPassword, setShowPassword] = useState(false);
 
   let body;
@@ -43,19 +45,24 @@ const ResetPassword = () => {
         />
         <div className="form-group">
           <label htmlFor="new-password">New password:</label>
-          <span id="new-password-hint" className="field-hint">At least {MIN_PASSWORD_LENGTH} characters.</span>
+          <PasswordRules id="new-password-hint" />
           <input
             type={showPassword ? 'text' : 'password'}
             id="new-password"
             name="new-password"
             autoComplete="new-password"
-            minLength={MIN_PASSWORD_LENGTH}
+            minLength={PASSWORD_MIN_LENGTH}
+            pattern={PASSWORD_PATTERN}
+            title={PASSWORD_RULE_MESSAGE}
             required
-            aria-describedby="new-password-hint"
+            aria-invalid={Boolean(passwordError)}
+            aria-describedby={passwordError ? 'new-password-hint new-password-error' : 'new-password-hint'}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
+            onBlur={handlePasswordBlur}
             disabled={status === 'saving'}
           />
+          {passwordError && <div id="new-password-error" className="error-text">{passwordError}</div>}
           <label className="show-password">
             <input
               type="checkbox"

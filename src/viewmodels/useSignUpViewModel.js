@@ -4,6 +4,7 @@ import { useUser } from '../store/UserContext';
 import { useNotification } from '../store/NotificationContext';
 import apiClient from '../services/api';
 import { User } from '../models/User';
+import { passwordProblem } from '../models/password';
 
 export const useSignUpViewModel = () => {
   const { setUser } = useUser();
@@ -17,6 +18,10 @@ export const useSignUpViewModel = () => {
     confirmPassword: ''
   });
   const [isSubmitting, setIsSubmitting] = useState(false);
+  // Show the password error only once the user has left the field, not while typing.
+  const [passwordTouched, setPasswordTouched] = useState(false);
+  const passwordError = passwordTouched ? passwordProblem(formData.password) : null;
+  const handlePasswordBlur = () => setPasswordTouched(true);
   
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -28,6 +33,14 @@ export const useSignUpViewModel = () => {
   
   const handleSubmit = async (e) => {
     e.preventDefault();
+
+    // The browser checks the pattern first; this covers any browser that doesn't.
+    const problem = passwordProblem(formData.password);
+    if (problem) {
+      setPasswordTouched(true);
+      showError(problem);
+      return;
+    }
 
     if (formData.password !== formData.confirmPassword) {
       showError("Passwords don't match");
@@ -106,6 +119,8 @@ export const useSignUpViewModel = () => {
     formData,
     isSubmitting,
     handleChange,
+    passwordError,
+    handlePasswordBlur,
     handleSubmit,
     navigate
   };
