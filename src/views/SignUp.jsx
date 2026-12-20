@@ -1,5 +1,7 @@
 import { useSignUpViewModel } from '../viewmodels/useSignUpViewModel';
 import Button from '../components/Button';
+import PasswordRules from '../components/PasswordRules';
+import { PASSWORD_MIN_LENGTH, PASSWORD_PATTERN, PASSWORD_RULE_MESSAGE } from '../models/password';
 import BrandName from '../components/BrandName';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
@@ -10,6 +12,8 @@ const SignUp = () => {
     formData,
     isSubmitting,
     handleChange,
+    passwordError,
+    handlePasswordBlur,
     handleSubmit,
     navigate
   } = useSignUpViewModel();
@@ -65,6 +69,7 @@ const SignUp = () => {
           
           <div className="form-group">
             <label htmlFor="password">Password:</label>
+            <PasswordRules id="password-rules" />
             <input
               type="password"
               id="password"
@@ -72,10 +77,16 @@ const SignUp = () => {
               autoComplete="new-password"
               value={formData.password}
               onChange={handleChange}
+              onBlur={handlePasswordBlur}
               required
-              minLength={8}
+              minLength={PASSWORD_MIN_LENGTH}
+              pattern={PASSWORD_PATTERN}
+              title={PASSWORD_RULE_MESSAGE}
+              aria-invalid={Boolean(passwordError)}
+              aria-describedby={passwordError ? 'password-rules password-error' : 'password-rules'}
               disabled={isSubmitting}
             />
+            {passwordError && <div id="password-error" className="error-text">{passwordError}</div>}
           </div>
           
           <div className="form-group">
@@ -88,7 +99,7 @@ const SignUp = () => {
               value={formData.confirmPassword}
               onChange={handleChange}
               required
-              minLength={8}
+              minLength={PASSWORD_MIN_LENGTH}
               disabled={isSubmitting}
             />
           </div>
