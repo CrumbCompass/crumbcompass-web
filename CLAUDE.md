@@ -30,6 +30,10 @@ CI also runs `.github/workflows/security.yml` on every PR: `npm audit` (high or 
 
 A new page is usually a view, a viewmodel, and maybe a service method.
 
+## UI guidelines (required)
+
+Before building or changing UI, read [`../crumbcompass-docs/UI.md`](../crumbcompass-docs/UI.md): motion rules (enter from 0.97, press scale, shake on error, transform-only animation), the micro-interactions we use and where, which scroll effects are in or out, and trust basics (button labels, alt text, contrast, keyboard). Brand colours and fonts stay as in `src/styles/core/variables.css`; the name follows `../crumbcompass-docs/BRAND.md`.
+
 ## Modern web guidance (required)
 
 Before writing or changing HTML, CSS or client-side JS, use the `modern-web-guidance` skill: search for the pattern, retrieve the guide, follow it. List the guides you used in the PR. Skip it for config, tooling, test-only or copy-only changes.
