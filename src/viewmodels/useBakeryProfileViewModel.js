@@ -5,6 +5,7 @@ import { Product } from '../models/Product';
 import { BakeryReview, ReviewSummary } from '../models/Review';
 import reviewService from '../services/reviewService';
 import { bakeryMeta } from '../seo/meta';
+import { neighbourhoodOf, neighbourhoodPath } from '../seo/neighbourhoods';
 
 export const useBakeryProfileViewModel = (bakeryName) => {
   const [bakery, setBakery] = useState(null);
@@ -166,9 +167,17 @@ export const useBakeryProfileViewModel = (bakeryName) => {
     );
   }, [bakery, bakeryStats, bakeryProducts]);
 
+  // Link to "Best bakeries in <neighbourhood>", or null outside the mapped areas
+  const neighbourhood = useMemo(() => {
+    const area = bakery ? neighbourhoodOf(bakery.zipCode) : null;
+    const path = neighbourhoodPath(area);
+    return path ? { name: area.short, path } : null;
+  }, [bakery]);
+
   return {
     bakery,
     pageMeta,
+    neighbourhood,
     bakeryProducts,
     bakeryReviews,
     bakeryStats,

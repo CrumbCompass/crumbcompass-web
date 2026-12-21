@@ -7,6 +7,7 @@ import NavBar from './components/NavBar';
 import Footer from './components/Footer';
 import AuthGuard from './components/AuthGuard';
 import BakeryProfile from './views/BakeryProfile';
+import NeighbourhoodBakeries from './views/NeighbourhoodBakeries';
 import ProductProfile from './views/ProductProfile';
 import Admin from './views/AdminDashboard';
 import BookTab from './components/BookTab';
@@ -70,6 +71,7 @@ function App() {
                       <Route path="/product-rankings/:categoryId" element={<ProductRankings />} />
                       <Route path="/product-rankings/:categoryId/:subcategoryId" element={<ProductRankings />} />
                       <Route path="/bakery/:bakeryName" element={<BakeryProfile />} />
+                      <Route path="/bakeries-in/:slug" element={<NeighbourhoodBakeries />} />
                       <Route path="/product/:productId" element={<ProductProfile />} />
                       <Route path="/privacy-policy" element={<PrivacyPolicy />} /> {/* Add PrivacyPolicy route */}
                       <Route path="/admin-dashboard/*" element={<AuthGuard><Admin /></AuthGuard>} />
