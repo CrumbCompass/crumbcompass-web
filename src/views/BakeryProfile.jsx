@@ -25,6 +25,7 @@ const BakeryProfile = () => {
   const {
     bakery,
     pageMeta,
+    neighbourhood,
     bakeryProducts,
     bakeryReviews,
     bakeryStats,
@@ -132,6 +133,11 @@ const BakeryProfile = () => {
           <div className="bakery-title-section">
             <h1>{bakery.name}</h1>
             <p className="bakery-address">{bakery.address}</p>
+            {neighbourhood && (
+              <p className="neighbourhood-link">
+                <Link to={neighbourhood.path}>More bakeries in {neighbourhood.name}</Link>
+              </p>
+            )}
             
             <div className="bakery-rating-summary">
               <span className="bakery-rating-value">{(ratings.overall || 0).toFixed(1)}</span>
