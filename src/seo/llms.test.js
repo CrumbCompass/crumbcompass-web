@@ -88,3 +88,14 @@ describe('buildLlmsTxt', () => {
     expect(empty).not.toContain('## Bakeries in');
   });
 });
+
+describe('neighbourhood links in llms.txt', () => {
+  const text = buildLlmsTxt(ctx);
+
+  it('links the neighbourhoods that have a bakery, and only those', () => {
+    expect(text).toContain('## Bakeries by neighbourhood');
+    expect(text).toContain(`[Best bakeries in Nørrebro, Copenhagen](${SITE_URL}/bakeries-in/norrebro)`);
+    expect(text).toContain(`${SITE_URL}/bakeries-in/christianshavn`);
+    expect(text).not.toContain(`${SITE_URL}/bakeries-in/valby`);
+  });
+});

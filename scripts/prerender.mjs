@@ -4,7 +4,8 @@
 // Open Graph tags, JSON-LD and a plain-HTML summary without running JavaScript.
 // React replaces the summary when the app loads; nothing is hydrated.
 //
-// Also writes dist/sitemap.xml and dist/llms.txt.
+// Also writes one page per Copenhagen neighbourhood that has a bakery
+// (/bakeries-in/<slug>, "best bakeries in Nørrebro"), dist/sitemap.xml and dist/llms.txt.
 //
 // Bakery and product pages need the API: set PRERENDER_API_URL to the backend's
 // /api/v1 root (e.g. https://crumbcompass-api-staging.onrender.com/api/v1).
@@ -26,12 +27,15 @@ import {
   bakerySlug,
   headTags,
   httpUrl,
+  neighbourhoodMeta,
   productMeta,
   productPath,
   ratingOf,
   serializeJsonLd,
   staticPageMeta,
+  whatToOrder,
 } from '../src/seo/meta.js';
+import { NEIGHBOURHOODS, OTHER_AREA, neighbourhoodOf, neighbourhoodPath } from '../src/seo/neighbourhoods.js';
 import { buildLlmsTxt } from '../src/seo/llms.js';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -155,14 +159,29 @@ const staticBody = (path, meta, { bakeries, products, bakeryById }) => {
   return '';
 };
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const areaLink = (area) =>
+  area === OTHER_AREA ? 'Copenhagen' : `<a href="${escapeHtml(neighbourhoodPath(area))}">${escapeHtml(area.short)}</a>, Copenhagen`;
+
+const orderText = (products) => {
+  const order = whatToOrder(products);
+  return order.length
+    ? `What to order: ${order.map((p) => `<a href="${escapeHtml(productPath(p.id))}">${escapeHtml(p.name)}</a> (${escapeHtml(ratingText(p))})`).join(', ')}.`
+    : '';
+};
+
 const bakeryBody = (bakery, products) => {
   const address = bakeryAddress(bakery).text;
+  const area = neighbourhoodOf(bakeryAddress(bakery).zip);
   const website = httpUrl(bakery.websiteUrl || bakery.website_url);
+  const order = orderText(products);
   return [
     '<main>',
     `<h1>${escapeHtml(bakery.name)}</h1>`,
-    `<p>Independent bakery in Copenhagen${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
+    `<p>Independent bakery in ${areaLink(area)}${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
     `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(bakery))}.</p>`,
+    order ? `<p>${order}</p>` : '',
     website ? `<p><a href="${escapeHtml(website)}" rel="noopener">Bakery website</a></p>` : '',
     products.length
       ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byRating).map((p) => productListItem(p)).join('')}</ul>`
@@ -170,6 +189,28 @@ const bakeryBody = (bakery, products) => {
     '</main>',
   ].join('');
 };
+
+// The bakeries of one neighbourhood, each with its address, rating and what to order.
+const neighbourhoodBody = (area, meta, bakeries, productsByBakery) =>
+  [
+    '<main>',
+    `<nav aria-label="Breadcrumbs"><ol><li><a href="/">${escapeHtml(SITE_NAME)}</a></li><li><a href="/bakery-rankings">Best bakeries in Copenhagen</a></li><li><a href="${escapeHtml(meta.path)}" aria-current="page">${escapeHtml(area.short)}</a></li></ol></nav>`,
+    `<h1>${escapeHtml(meta.title.replace(` | ${SITE_NAME}`, ''))}</h1>`,
+    `<p>${escapeHtml(meta.description)}</p>`,
+    `<p>Updated ${TODAY}. Ratings come from CRUMB. COMPASS reviewers; each bakery's page has the latest reviews. Check opening hours on the bakery's own website before you go.</p>`,
+    '<ol>',
+    ...[...bakeries].sort(byRating).map((bakery) => {
+      const address = bakeryAddress(bakery).text;
+      const order = orderText(productsByBakery.get(bakery.id) || []);
+      return (
+        `<li><h2><a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a></h2>` +
+        `<p>${address ? `${escapeHtml(address)}. ` : ''}Rating: ${escapeHtml(ratingText(bakery))}.</p>` +
+        `${order ? `<p>${order}</p>` : ''}</li>`
+      );
+    }),
+    '</ol>',
+    '</main>',
+  ].join('');
 
 const productBody = (product, bakery) =>
   [
@@ -240,6 +281,17 @@ const main = async () => {
     bakeryPages += 1;
   }
 
+  // Only neighbourhoods with at least one bakery get a page: an empty list helps nobody.
+  let areaPages = 0;
+  for (const area of NEIGHBOURHOODS) {
+    const bakeries = data.bakeries.filter((b) => neighbourhoodOf(bakeryAddress(b).zip) === area);
+    if (!bakeries.length) continue;
+    const meta = neighbourhoodMeta(area, bakeries, TODAY);
+    await write(meta.path, renderPage(template, meta, neighbourhoodBody(area, meta, bakeries, productsByBakery)));
+    sitemapEntries.push({ path: meta.path, lastmod: TODAY });
+    areaPages += 1;
+  }
+
   for (const product of data.products) {
     const bakery = bakeryById.get(product.bakeryId);
     const meta = productMeta(product, bakery);
@@ -250,7 +302,8 @@ const main = async () => {
   await writeFile(join(DIST, 'sitemap.xml'), sitemap(sitemapEntries));
   await writeFile(join(DIST, 'llms.txt'), buildLlmsTxt(ctx));
   log(
-    `Wrote ${STATIC_PATHS.length} static pages, ${bakeryPages} bakery pages, ${data.products.length} product pages, ` +
+    `Wrote ${STATIC_PATHS.length} static pages, ${bakeryPages} bakery pages, ${areaPages} neighbourhood pages, ` +
+      `${data.products.length} product pages, ` +
       `sitemap.xml (${sitemapEntries.length} URLs) and llms.txt for ${SITE_URL}`
   );
 };
