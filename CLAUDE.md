@@ -4,6 +4,8 @@ The CrumbCompass website: React 19 + Vite 8, plain CSS. Staging is hosted on Ver
 
 @../crumbcompass-docs/claude/WORKFLOW.md
 
+**Public repo: nothing attack-relevant.** Never put secrets, login details (usernames, login mechanics, lockout limits, code windows), internal IDs (Supabase, Render, Vercel, Cloudflare), the alert topic, database roles or hosts, or any config that maps out how to attack production in a file, commit message, PR or issue. Secret *names* are fine, values never. Details go in the private `crumbcompass-docs`; link to them by name. Full rule: `crumbcompass-docs/claude/WORKFLOW.md`.
+
 ## Commands
 
 - `npm ci`: install.
