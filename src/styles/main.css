@@ -38,6 +38,7 @@
 /* View styles - bakery */
 @import 'views/bakery/bakery-profile.css';
 @import 'views/bakery/bakery-rankings.css';
+@import 'views/bakery/neighbourhood.css';
 @import 'views/bakery/bakery-rating.css';
 @import 'views/bakery/bakery-menu-tab.css';
 
