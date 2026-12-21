@@ -6,7 +6,7 @@ name: Deploy staging
 # build env vars (PRERENDER_API_URL) come from the Vercel project.
 #
 # Needs the repo secret VERCEL_TOKEN (Vercel > Account Settings > Tokens,
-# scoped to the CrumbCompass team). The org and project ids are not secret.
+# scoped to the CrumbCompass team). The org and staging project ids are repo variables VERCEL_ORG_ID and VERCEL_STAGING_PROJECT_ID (values: crumbcompass-docs DEPLOY.md).
 
 on:
   workflow_run:
@@ -23,8 +23,8 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERCEL_ORG_ID: team_oDpwoRJA1edAkZSIGb6bPnsU
-  VERCEL_PROJECT_ID: prj_b0LKAdtlhWo59vRfh5piTyKpSnzB
+  VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
+  VERCEL_PROJECT_ID: ${{ vars.VERCEL_STAGING_PROJECT_ID }}
 
 jobs:
   deploy:

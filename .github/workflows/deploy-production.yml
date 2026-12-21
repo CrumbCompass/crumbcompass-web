@@ -16,7 +16,7 @@ name: Deploy production
 # "production" only holds the settings; it needs no required reviewers.
 #
 # Needs, on the "production" Environment (repo Settings > Environments):
-#   variable VERCEL_PRODUCTION_PROJECT_ID  prj_... of the production Vercel project
+#   variable VERCEL_PRODUCTION_PROJECT_ID  id of the production Vercel project
 #   variable PRODUCTION_API_URL            https://api.crumbcompass.dk (no trailing slash)
 #   variable PRODUCTION_WEB_URL            https://crumbcompass.dk
 # and the repo secret VERCEL_TOKEN (the staging deploy uses it too).
@@ -45,7 +45,7 @@ concurrency:
   cancel-in-progress: false
 
 env:
-  VERCEL_ORG_ID: team_oDpwoRJA1edAkZSIGb6bPnsU
+  VERCEL_ORG_ID: ${{ vars.VERCEL_ORG_ID }}
 
 jobs:
   verify:
