@@ -16,7 +16,7 @@ The CrumbCompass website: React 19 + Vite 8, plain CSS. Staging is hosted on Ver
 
 **Checks before a PR:** `npm run lint && npm test && npm run build` (CI runs the same). Unit tests don't cover views, so check UI changes in the browser and say in the PR what you clicked through.
 
-CI also runs `.github/workflows/security.yml` on every PR: `npm audit` (high or critical fails), `semgrep` (code), and `gitleaks` (secrets in the whole history). All must pass. A new advisory turns `npm audit` red without any code change: update the package, then lint, test and build.
+CI also runs `.github/workflows/security.yml` on every PR: `npm audit` (high or critical fails), `semgrep` (code), and `gitleaks` (secrets in the whole history). `.gitleaks.toml` adds our own rules (hard-coded passwords, Supabase/Vercel/Render/Cloudflare ids, alert-topic URLs): a hit fails the PR. Move the value to a secret or repo variable; the rule is a general pattern, so never put an exact value in it. All must pass. A new advisory turns `npm audit` red without any code change: update the package, then lint, test and build.
 
 ## Layout (MVVM)
 
