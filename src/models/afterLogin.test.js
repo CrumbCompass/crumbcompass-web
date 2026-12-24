@@ -22,6 +22,11 @@ describe('afterLogin', () => {
     expect(afterLogin({ isAdmin: true }, intent)).toEqual(back);
   });
 
+  it('keeps the filters of the page', () => {
+    expect(afterLogin({}, { ...intent, from: '/bakery-rankings?area=norrebro' }).path).toBe('/bakery-rankings?area=norrebro');
+    expect(afterLogin({}, { ...intent, from: '/login?x=1' }).path).toBe('/');
+  });
+
   it('opens the review on the homepage when the page is unsafe or a login page', () => {
     expect(afterLogin({}, { ...intent, from: '//evil.example' }).path).toBe('/');
     expect(afterLogin({}, { ...intent, from: '/login' }).path).toBe('/');

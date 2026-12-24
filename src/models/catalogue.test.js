@@ -38,6 +38,20 @@ describe('catalogue', () => {
     expect(cardamom.path).toBe('/product-rankings/1/7');
   });
 
+  it('lists the same products on the homepage and in the ranking it links to', () => {
+    const board = (subcategories, products) =>
+      pastryBoard(buildCatalogue({ products, categories: [{ id: 1, name: 'Pastries', subcategories }] }));
+    const one = board(
+      [{ id: 7, name: 'Cardamom bun' }, { id: 8, name: 'Croissant' }],
+      [{ id: 1, name: 'Cardamom croissant', subcategoryId: 8 }],
+    );
+    expect(one.find((p) => p.key === 'croissant')).toMatchObject({ products: [{ id: 1 }], path: '/product-rankings/1/8' });
+    expect(one.find((p) => p.key === 'cardamom').products).toEqual([]);
+
+    const two = board([{ id: 8, name: 'Butter croissant' }, { id: 9, name: 'Almond croissant' }], []);
+    expect(two.find((p) => p.key === 'croissant').path).toBe('/product-rankings/1');
+  });
+
   it('works with an empty site', () => {
     const board = pastryBoard(buildCatalogue({}));
     expect(board).toHaveLength(6);

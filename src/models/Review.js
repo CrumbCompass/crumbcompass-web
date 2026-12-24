@@ -23,7 +23,7 @@ export class Review {
     }
     
     static fromApiResponse(data) {
-      return new Review(data);
+      return new this(data); // the subclass, so its own scores are kept
     }
   }
   

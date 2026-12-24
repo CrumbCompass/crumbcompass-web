@@ -31,6 +31,7 @@ const BakeryReviews = ({ bakery, status, retry, reviews, more, showMore, subScor
             ))}
           </dl>
         )}
+        {bakery.imageUrl && <img className="bakery-photo" src={bakery.imageUrl} alt={bakery.name} width={480} height={360} loading="lazy" />}
       </div>
       <div>
         {status === 'loading' && (

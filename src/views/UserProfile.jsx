@@ -1,3 +1,4 @@
+import { useEffect, useRef } from 'react';
 import Modal from '../components/Modal';
 import PageHead from '../components/PageHead';
 import RateButton from '../components/RateButton';
@@ -12,6 +13,22 @@ const UserProfile = () => {
   useDocumentMeta(staticPageMeta('/profile'));
   const vm = useUserProfileViewModel();
   const { currentUser, status, reviews, stats, form, toDelete } = vm;
+  const listRef = useRef(null);
+  const firstNew = useRef(null);
+
+  // "Show more" can disappear, so focus moves to the first review it added
+  useEffect(() => {
+    const item = firstNew.current !== null && listRef.current?.children[firstNew.current];
+    if (!item) return;
+    firstNew.current = null;
+    item.tabIndex = -1;
+    item.focus({ preventScroll: true });
+  }, [reviews]);
+
+  const showMore = () => {
+    firstNew.current = reviews.length;
+    vm.showMore();
+  };
 
   if (!currentUser) {
     return (
@@ -39,7 +56,7 @@ const UserProfile = () => {
           <h2 id="own-reviews">Your reviews</h2>
           {status === 'ready' && stats.totalReviews > 0 && (
             <p>
-              {count(stats.bakeryReviews, 'bakery', 'bakeries')} and {count(stats.productReviews, 'pastry', 'pastries')}.
+              {count(stats.bakeryReviews, 'bakery review', 'bakery reviews')} and {count(stats.productReviews, 'pastry review', 'pastry reviews')}.
               {' '}You score {stats.averageRating.toFixed(1)} on average.
             </p>
           )}
@@ -70,7 +87,7 @@ const UserProfile = () => {
 
         {status === 'ready' && reviews.length > 0 && (
           <>
-            <ul className="row-list">
+            <ul className="row-list" ref={listRef}>
               {reviews.map((review) => (
                 <ReviewCard
                   key={`${review.type}-${review.id}`}
@@ -82,7 +99,7 @@ const UserProfile = () => {
             </ul>
             {stats.totalReviews > reviews.length && (
               <div className="form-actions">
-                <button type="button" className="btn btn-secondary" onClick={vm.showMore}>
+                <button type="button" className="btn btn-secondary" onClick={showMore}>
                   Show more ({reviews.length} of {stats.totalReviews})
                 </button>
               </div>

@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { buildCatalogue } from './catalogue.js';
-import { areasOf, filterProducts, findKind, kindBoard, rankingPath, summariseReviews, withPositions } from './ProductRanking.js';
+import { areasOf, filterProducts, findKind, kindBoard, rankingPath, averageSubScores, withPositions } from './ProductRanking.js';
 
 const catalogue = buildCatalogue({
   bakeries: [
@@ -53,13 +53,13 @@ describe('rankings', () => {
   });
 });
 
-describe('summariseReviews', () => {
+describe('averageSubScores', () => {
   it('leaves out sub-scores nobody gave', () => {
     const reviews = [{ overallRating: 10, tasteRating: 9, priceRating: null }, { overallRating: 9, tasteRating: 0 }];
-    expect(summariseReviews(reviews)).toEqual({ value: 9.5, count: 2, details: [['Taste', 9]] });
+    expect(averageSubScores(reviews)).toEqual([['Taste', 9]]);
   });
 
-  it('has no score without reviews', () => {
-    expect(summariseReviews([])).toEqual({ value: null, count: 0, details: [] });
+  it('is empty without reviews', () => {
+    expect(averageSubScores([])).toEqual([]);
   });
 });

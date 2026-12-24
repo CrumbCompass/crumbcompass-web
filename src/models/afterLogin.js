@@ -15,7 +15,7 @@ export const afterLogin = (user, state) => {
   if (state?.reviewIntent) {
     const path = safePath(state.from) ?? '/';
     return {
-      path: AUTH_PAGES.includes(path) ? '/' : path,
+      path: AUTH_PAGES.includes(path.split('?')[0]) ? '/' : path,
       state: { reviewIntent: true, reviewType: state.reviewType, itemId: state.itemId },
     };
   }

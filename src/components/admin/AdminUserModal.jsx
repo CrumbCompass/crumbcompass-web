@@ -55,7 +55,7 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return Object.keys(newErrors)[0];
   };
 
   const handleChange = (e) => {
@@ -68,7 +68,11 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    const firstWrong = validateForm();
+    if (firstWrong) {
+      e.currentTarget.elements[firstWrong].focus();
+      return;
+    }
 
     const userData = {
       username: formData.username.trim(),

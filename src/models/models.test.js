@@ -22,6 +22,10 @@ describe('Review', () => {
     expect(reviewSubmittedMessage(undefined, 'product')).toMatch(/has been published/);
   });
 
+  it('keeps the sub-scores of a bakery review from the API', () => {
+    expect(BakeryReview.fromApiResponse({ id: 1, serviceRating: 8 })).toMatchObject({ serviceRating: 8 });
+  });
+
   it('builds an empty summary from a null response', () => {
     expect(ReviewSummary.fromApiResponse(null)).toEqual({ summary: null, reviewCount: 0, generatedAt: null });
   });

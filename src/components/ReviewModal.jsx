@@ -13,16 +13,18 @@ let resumedAt = null; // several of these dialogs are on a page; only one may re
 // back with `reviewIntent` in the router state, the dialog opens again.
 const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSelectedItem = null }) => {
   const { currentUser, isLoading } = useUser();
-  const { key, pathname, state } = useLocation();
+  const { key, pathname, search, state } = useLocation();
   const navigate = useNavigate();
-  const [resumed, setResumed] = useState(null);
+  const [resumedReview, setResumed] = useState(null);
+  // The header's dialog stays mounted, so a resumed review counts only on its own page
+  const resumed = resumedReview?.pathname === pathname ? resumedReview.review : null;
 
   useEffect(() => {
     if (!currentUser || !state?.reviewIntent || resumedAt === key || RATING_PAGES.includes(pathname)) return;
     resumedAt = key;
-    setResumed({ kind: state.reviewType === 'bakery' ? 'bakery' : 'product', itemId: state.itemId });
-    navigate(pathname, { replace: true, state: null }); // a reload must not open it again
-  }, [currentUser, key, pathname, state, navigate]);
+    setResumed({ pathname, review: { kind: state.reviewType === 'bakery' ? 'bakery' : 'product', itemId: state.itemId } });
+    navigate(pathname + search, { replace: true, state: null }); // a reload must not open it again
+  }, [currentUser, key, pathname, search, state, navigate]);
 
   const close = useCallback(() => {
     setResumed(null);

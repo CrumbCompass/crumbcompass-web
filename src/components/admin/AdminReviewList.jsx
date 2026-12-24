@@ -44,7 +44,8 @@ const AdminReviewList = ({ kind, noun, reviews, items, onEdit, onDelete, onModer
           {SUB_SCORES[kind].map(([field]) => <td key={field}>{review[field] ?? '-'}</td>)}
           <td>{review.username || review.userId || 'Anonymous'}</td>
           <td>
-            <RowActions name={`review ${review.id} of ${name}`} edit="Update" onEdit={() => onEdit(review)} onDelete={() => onDelete(review)}>
+            {/* The API refuses to change a review without an author */}
+            <RowActions name={`review ${review.id} of ${name}`} edit="Update" onEdit={review.userId ? () => onEdit(review) : null} onDelete={() => onDelete(review)}>
               {status !== 'approved' && <button type="button" onClick={() => onModerate(review, 'approve')}>Publish</button>}
               {status === 'pending' && <button type="button" onClick={() => onModerate(review, 'reject')}>Hide</button>}
             </RowActions>

@@ -46,13 +46,14 @@ const AdminProductModal = ({ product = null, bakeries, categories, onSave, onCan
       <div className="form-group">
         <label htmlFor="imageUrl">Image URL:</label>
         <input
-          type="url"
+          type="text"
+          inputMode="url"
           id="imageUrl"
           name="imageUrl"
           value={form.imageUrl}
           onChange={change}
-          pattern="https?://.+"
-          title="Starts with http:// or https://"
+          pattern="(https?:/)?/.+"
+          title="Starts with https:// or, for a picture on this site, with /"
           maxLength={255}
           autoComplete="off"
         />

@@ -45,7 +45,8 @@ export const buildCatalogue = ({ bakeries = [], products = [], categories = [] }
       ...p,
       bakery: bakeryById.get(p.bakeryId) ?? null,
       subcategory: subById.get(p.subcategoryId) ?? null,
-      art: pastryKeyOf(p.name, subById.get(p.subcategoryId)?.name),
+      // The kind decides: a "Cardamom croissant" sold as a croissant is one
+      art: pastryKeyOf(subById.get(p.subcategoryId)?.name) ?? pastryKeyOf(p.name),
     }))
     .sort(byScore);
   return { bakeries: bakeries.toSorted(byScore), products: joined, categories };
@@ -54,13 +55,15 @@ export const buildCatalogue = ({ bakeries = [], products = [], categories = [] }
 // One entry per pictured pastry: who has it, best first, and where the full ranking lives.
 export const pastryBoard = ({ products, categories }) =>
   PASTRIES.map((pastry) => {
-    const sub = categories
+    const subs = categories
       .flatMap((c) => (c.subcategories ?? []).map((s) => ({ ...s, categoryId: s.categoryId ?? c.id })))
-      .find((s) => pastryKeyOf(s.name) === pastry.key);
+      .filter((s) => pastryKeyOf(s.name) === pastry.key);
+    const [sub] = subs;
     return {
       ...pastry,
       products: products.filter((p) => p.art === pastry.key),
-      path: sub ? `/product-rankings/${sub.categoryId}/${sub.id}` : '/product-categories',
+      // Several kinds of croissant: only the category's ranking has them all
+      path: sub ? ['/product-rankings', sub.categoryId, subs.length === 1 && sub.id].filter(Boolean).join('/') : '/product-categories',
     };
   });
 

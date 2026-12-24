@@ -14,7 +14,7 @@ const NameForm = ({ item = null, parent = null, onSave, onCancel }) => {
       {parent && <p className="admin-about">Parent Category: <strong>{parent}</strong></p>}
       <div className="form-group">
         <label htmlFor="name">Name:</label>
-        <input type="text" id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={50} autoComplete="off" required />
+        <input type="text" id="name" name="name" value={name} onChange={(e) => setName(e.target.value)} maxLength={50} autoComplete="off" autoFocus required />
       </div>
     </AdminForm>
   );
@@ -32,7 +32,7 @@ const DeleteForm = ({ item, noun, warning = null, onDelete, onCancel }) => (
     <p>Are you sure you want to delete &quot;{item.name}&quot;?</p>
     {warning && <p className="admin-warning">{warning}</p>}
     <label className="admin-check">
-      <input type="checkbox" required /> Yes, I want to delete this {noun}
+      <input type="checkbox" autoFocus required /> Yes, I want to delete this {noun}
     </label>
   </AdminForm>
 );
@@ -79,7 +79,7 @@ const AdminCategoriesManager = () => {
       title: `Subcategories of ${category?.name ?? ''}`,
       body: (
         <>
-          <button type="button" className="btn btn-sm admin-add" onClick={() => open('subcategory', { categoryId: category.id })}>
+          <button type="button" className="btn btn-sm admin-add" autoFocus onClick={() => open('subcategory', { categoryId: category.id })}>
             <Plus size={18} aria-hidden="true" />Add Subcategory
           </button>
           <AdminTable label="Subcategories" columns={['ID', 'Name', 'Actions']} empty="No subcategories found.">

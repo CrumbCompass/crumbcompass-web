@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from 'react';
 import apiClient from '../services/api';
 import { buildCatalogue } from '../models/catalogue';
+import { useLatest } from './useLatest';
 import { keepReady, useScoresVersion } from './scoresVersion';
 
 const PAGE = 100; // the API's max limit
@@ -23,19 +24,21 @@ export const useCatalogue = (enabled = true) => {
   const [state, setState] = useState({ status: 'loading', catalogue: EMPTY });
 
   const version = useScoresVersion();
+  const start = useLatest();
 
   const load = useCallback(async () => {
+    const isLatest = start();
     try {
       const [bakeries, products, categories] = await Promise.all([
         readAll('/bakeries/'),
         readAll('/products/'),
         apiClient.get('/categories/', true),
       ]);
-      setState({ status: 'ready', catalogue: buildCatalogue({ bakeries, products, categories }) });
+      if (isLatest()) setState({ status: 'ready', catalogue: buildCatalogue({ bakeries, products, categories }) });
     } catch {
-      setState(keepReady({ status: 'error', catalogue: EMPTY }));
+      if (isLatest()) setState(keepReady({ status: 'error', catalogue: EMPTY }));
     }
-  }, []);
+  }, [start]);
 
   useEffect(() => {
     if (enabled) load();

@@ -3,7 +3,7 @@ import bakeryService from '../services/bakeryService';
 import productService from '../services/productService';
 import reviewService from '../services/reviewService';
 import { pastryKeyOf } from '../models/catalogue';
-import { filterProducts, findKind, summariseReviews } from '../models/ProductRanking';
+import { filterProducts, findKind, averageSubScores } from '../models/ProductRanking';
 import { ProductReview, ReviewSummary } from '../models/Review';
 import { productMeta, ratingOf } from '../seo/meta';
 import { useCatalogue } from './useCatalogue';
@@ -55,17 +55,15 @@ export const useProductProfileViewModel = (productId) => {
 
   const { status, product, reviews, summary } = loaded.request === request ? loaded : { status: 'loading' };
 
-  const scores = useMemo(() => summariseReviews(reviews ?? []), [reviews]);
-  const pageMeta = useMemo(
-    () => product && productMeta({ ...product, averageRating: scores.value, reviewCount: scores.count }, product.bakery),
-    [product, scores]
-  );
+  // The API's average, so this page and the rankings round the same way
+  const { value, count } = ratingOf(product);
+  const details = useMemo(() => averageSubScores(reviews ?? []), [reviews]);
+  const pageMeta = useMemo(() => product && productMeta(product, product.bakery), [product]);
 
   // Extras from the shared catalogue; the page is complete without them
   const { category, kind } = findKind(catalogue.categories, product?.categoryId, product?.subcategoryId);
   const others = product ? catalogue.products.filter((p) => p.id !== product.id) : [];
   const art = pastryKeyOf(product?.name, kind?.name);
-  const { value } = ratingOf({ averageRating: scores.value });
 
   return {
     status,
@@ -73,7 +71,7 @@ export const useProductProfileViewModel = (productId) => {
     product,
     reviews,
     summary,
-    scores,
+    scores: { value, count, details },
     pageMeta,
     formatDate,
     category,

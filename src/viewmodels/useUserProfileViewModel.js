@@ -5,6 +5,7 @@ import reviewService from '../services/reviewService';
 import { useNotification } from '../store/NotificationContext';
 import { useUser } from '../store/UserContext';
 import { User } from '../models/User';
+import { useLatest } from './useLatest';
 import { scoresChanged, useScoresVersion } from './scoresVersion';
 
 const PAGE = 10;
@@ -39,20 +40,23 @@ export const useUserProfileViewModel = () => {
   }, [isLoading, currentUser, navigate]);
 
   const version = useScoresVersion();
+  const start = useLatest();
 
   const load = useCallback(async () => {
+    const isLatest = start();
     try {
       const [recent, totals] = await Promise.all([
         reviewService.getUserRecentReviews(userId, limit),
         reviewService.getUserReviewStats(userId),
       ]);
+      if (!isLatest()) return;
       setReviews(recent);
       setStats(totals);
       setStatus('ready');
     } catch {
-      setStatus('error');
+      if (isLatest()) setStatus('error');
     }
-  }, [userId, limit]);
+  }, [userId, limit, start]);
 
   useEffect(() => {
     if (userId) load();
@@ -75,6 +79,7 @@ export const useUserProfileViewModel = () => {
         username: form.username.trim(),
         email: form.email.trim(),
       });
+      if (isLeaving.current) return; // logged out while saving
       setUser(User.fromApiResponse(updated));
       setPendingEmail(updated.pendingEmail || null);
       setForm(null);

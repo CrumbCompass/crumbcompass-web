@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import apiClient from '../../services/api';
 import { useNotification } from '../../store/NotificationContext';
+import { useLatest } from '../useLatest';
 
 const PAGE = 100; // the API's max limit
 
@@ -26,17 +27,21 @@ export const useAdminCrud = ({ load, path, noun, searchIn = (row) => row.name })
   const [status, setStatus] = useState('loading'); // loading | ready | error
   const [data, setData] = useState({ rows: [] });
   const [searchTerm, setSearchTerm] = useState('');
-  // undefined: dialog closed, null: creating, a row: editing it
-  const [editing, setEditing] = useState(undefined);
+  // null: closed. Otherwise { row }, and row is null while creating
+  const [dialog, setDialog] = useState(null);
+  const start = useLatest();
 
   const reload = useCallback(async () => {
+    const isLatest = start();
     try {
-      setData(await load());
+      const next = await load();
+      if (!isLatest()) return;
+      setData(next);
       setStatus('ready');
     } catch {
-      setStatus('error');
+      if (isLatest()) setStatus('error');
     }
-  }, [load]);
+  }, [load, start]);
 
   useEffect(() => {
     reload();
@@ -52,11 +57,13 @@ export const useAdminCrud = ({ load, path, noun, searchIn = (row) => row.name })
 
   // The dialog's form shows what this throws
   const save = async (payload) => {
+    const editing = dialog?.row;
     await write(
       () => (editing ? apiClient.patch(`${path}/${editing.id}`, payload) : apiClient.post(path, payload)),
       `${noun} ${editing ? 'updated' : 'created'} successfully!`,
     );
-    setEditing(undefined);
+    // By now another dialog may be open: leave that one alone
+    setDialog((open) => (open === dialog ? null : open));
   };
 
   const remove = async (row) => {
@@ -76,11 +83,11 @@ export const useAdminCrud = ({ load, path, noun, searchIn = (row) => row.name })
   return {
     status, data, rows, searchTerm, setSearchTerm,
     retry: () => { setStatus('loading'); reload(); },
-    editing,
-    isModalOpen: editing !== undefined,
-    openCreate: () => setEditing(null),
-    openEdit: setEditing,
-    closeModal: () => setEditing(undefined),
+    editing: dialog?.row ?? null,
+    isModalOpen: dialog !== null,
+    openCreate: () => setDialog({ row: null }),
+    openEdit: (row) => setDialog({ row }),
+    closeModal: () => setDialog(null),
     save, remove, write, showError,
   };
 };

@@ -23,15 +23,16 @@ export const useAdminCategoryManager = () => {
   }, [reload]);
 
   // Subcategory dialogs go back to their category's list
-  const closeDialog = () =>
-    setDialog((old) => (/subcategory/i.test(old?.type) ? { type: 'manage', categoryId: old.categoryId } : null));
+  const after = (old) => (/subcategory/i.test(old?.type) ? { type: 'manage', categoryId: old.categoryId } : null);
+  const closeDialog = () => setDialog(after);
 
   // The dialog's form shows what this throws
   const run = async (action, message) => {
     await action();
     apiClient.clearCache();
     showSuccess(message);
-    closeDialog();
+    // By now another dialog may be open: leave that one alone
+    setDialog((open) => (open === dialog ? after(open) : open));
     await reload();
   };
 

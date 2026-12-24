@@ -77,13 +77,10 @@ const average = (values) => {
   return given.length ? given.reduce((sum, value) => sum + value, 0) / given.length : null;
 };
 
-// Overall score plus the optional sub-scores; a sub-score nobody gave is left out.
-export const summariseReviews = (reviews) => ({
-  value: average(reviews.map((r) => r.overallRating)),
-  count: reviews.length,
-  details: [
+// [['Taste', 8.5], ...]; a sub-score nobody gave is left out.
+export const averageSubScores = (reviews) =>
+  [
     ['Taste', average(reviews.map((r) => r.tasteRating))],
     ['Price', average(reviews.map((r) => r.priceRating))],
     ['Presentation', average(reviews.map((r) => r.presentationRating))],
-  ].filter(([, value]) => value !== null),
-});
+  ].filter(([, value]) => value !== null);

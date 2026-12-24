@@ -23,10 +23,10 @@ AdminTable.propTypes = {
 };
 
 // Edit and Delete at the end of a row. `name` tells screen readers which row.
-export const RowActions = ({ name, edit = 'Edit', onEdit, onDelete, children = null }) => (
+export const RowActions = ({ name, edit = 'Edit', onEdit = null, onDelete, children = null }) => (
   <div className="admin-actions">
     {children}
-    <button type="button" onClick={onEdit} aria-label={`${edit} ${name}`}>{edit}</button>
+    {onEdit && <button type="button" onClick={onEdit} aria-label={`${edit} ${name}`}>{edit}</button>}
     <button type="button" className="admin-delete" onClick={onDelete} aria-label={`Delete ${name}`}>Delete</button>
   </div>
 );
@@ -34,7 +34,7 @@ export const RowActions = ({ name, edit = 'Edit', onEdit, onDelete, children = n
 RowActions.propTypes = {
   name: PropTypes.string.isRequired,
   edit: PropTypes.string,
-  onEdit: PropTypes.func.isRequired,
+  onEdit: PropTypes.func,
   onDelete: PropTypes.func.isRequired,
   children: PropTypes.node,
 };

@@ -8,7 +8,7 @@ const FIELDS = [
   ['streetName', 'Street Name: *', { required: true, maxLength: 80 }],
   ['streetNumber', 'Street Number: *', { required: true, maxLength: 10 }],
   ['zipCode', 'Zip Code: *', { required: true, pattern: '\\d{4}', title: 'Four digits, for example 2200', inputMode: 'numeric', maxLength: 4 }],
-  ['imageUrl', 'Image URL:', { type: 'url', pattern: 'https?://.+', title: 'Starts with http:// or https://', maxLength: 255 }],
+  ['imageUrl', 'Image URL:', { inputMode: 'url', pattern: '(https?:/)?/.+', title: 'Starts with https:// or, for a picture on this site, with /', maxLength: 255 }],
   ['websiteUrl', 'Website URL:', { type: 'url', pattern: 'https?://.+', title: 'Starts with http:// or https://', maxLength: 255 }],
 ];
 

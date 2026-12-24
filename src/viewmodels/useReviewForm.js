@@ -9,13 +9,14 @@ import { useCatalogue } from './useCatalogue';
 import { scoresChanged } from './scoresVersion';
 
 const LIST = { bakery: 'bakeries', product: 'products' };
-const SHOWN = 5;
+const SHOWN = 5; // before anything is typed
 
 // Reviewing needs an account. While `wanted`, a visitor who isn't logged in goes to
 // the login page, which sends them back with the same state (models/afterLogin.js).
 export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave }) => {
   const { currentUser, isLoading } = useUser();
-  const { pathname } = useLocation();
+  const { pathname, search } = useLocation();
+  const from = pathname + search;
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -23,9 +24,9 @@ export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave 
     onLeave?.();
     navigate('/login', {
       replace,
-      state: { from: pathname, reviewIntent: true, reviewType: kind, itemId },
+      state: { from, reviewIntent: true, reviewType: kind, itemId },
     });
-  }, [wanted, isLoading, currentUser, kind, itemId, pathname, replace, onLeave, navigate]);
+  }, [wanted, isLoading, currentUser, kind, itemId, from, replace, onLeave, navigate]);
 
   return Boolean(wanted && currentUser);
 };
@@ -50,11 +51,16 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [posted, setPosted] = useState(null);
   const hasPosted = useRef(false);
+  const isOpen = useRef(true);
 
   // The page behind gets the new scores once the form closes. Sooner could remove the
   // "no reviews yet" block that this dialog belongs to, and the dialog with it.
-  useEffect(() => () => {
-    if (hasPosted.current) scoresChanged();
+  useEffect(() => {
+    isOpen.current = true;
+    return () => {
+      isOpen.current = false;
+      if (hasPosted.current) scoresChanged();
+    };
   }, []);
 
   const { status, catalogue, retry } = useCatalogue();
@@ -63,7 +69,7 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
   const wantedId = initialItem?.id ?? initialItemId;
   const initial = (wantedId ? all.find((i) => i.id === wantedId) : null) ?? initialItem;
   const item = picked === undefined ? initial : picked;
-  const found = query.trim() ? searchCatalogue(query, catalogue, SHOWN)[LIST[kind]] : all.slice(0, SHOWN);
+  const found = query.trim() ? searchCatalogue(query, catalogue, Infinity)[LIST[kind]] : all.slice(0, SHOWN);
 
   const clearError = (field) => setErrors((old) => ({ ...old, [field]: undefined, form: undefined }));
 
@@ -92,6 +98,10 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
       const created = await (kind === 'bakery'
         ? reviewService.createBakeryReview(review)
         : reviewService.createProductReview(review));
+      if (!isOpen.current) {
+        scoresChanged(); // closed while posting
+        return null;
+      }
       hasPosted.current = true;
       setPosted({ item, score, message: reviewSubmittedMessage(created, kind) });
       return null;
