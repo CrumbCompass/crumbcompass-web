@@ -1,192 +1,157 @@
-import { Link, useNavigate, useLocation } from 'react-router-dom';
-import { useProductRankingsViewModel } from '../viewmodels/useProductRankingsViewModel';
-import RatingStar from '../components/RatingStar';
+import { useEffect, useId, useRef } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import PageHead from '../components/PageHead';
+import PastryArt from '../components/PastryArt';
+import RateButton from '../components/RateButton';
+import Score from '../components/Score';
+import { areaOf } from '../models/catalogue';
+import { reviewText } from '../models/ProductRanking';
+import { productPath, ratingOf, staticPageMeta } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
-import { staticPageMeta } from '../seo/meta';
+import { useProductRankingsViewModel } from '../viewmodels/useProductRankingsViewModel';
+
+const BACK = { to: '/product-categories', label: 'All kinds of pastry' };
+
+// Who leads, in words: the plate only shows the kind and the score.
+const Lead = ({ leaders, ranked, isKind }) => {
+  if (!leaders.length) return <p>Nobody has scored one here yet.</p>;
+  const [first] = leaders;
+  const { value, count } = ratingOf(first);
+  const score = `${value.toFixed(1)} out of 10`;
+  if (leaders.length > 1) return <p>{leaders.length} share first place with {score}.</p>;
+  const bakery = first.bakery?.name;
+  const name = isKind && bakery ? bakery : [first.name, bakery].filter(Boolean).join(' from ');
+  const link = <Link to={productPath(first.id)}>{name}</Link>;
+  return ranked.length === 1
+    ? <p>{link} has the only score so far: {score}.</p>
+    : <p>{link} comes first with {score}, from {reviewText(count)}.</p>;
+};
+
+// On the page of one kind the bakery is what differs, so it goes first.
+const RankRow = ({ product, isKind, as: Heading = 'h2' }) => {
+  const { value, count } = ratingOf(product);
+  const bakery = product.bakery?.name;
+  const [title, other] = isKind && bakery ? [bakery, product.name] : [product.name, bakery];
+  return (
+    <li>
+      <Link className={`rank-row ${isKind ? '' : 'rank-row--art'}`} to={productPath(product.id)}>
+        {product.position && (
+          <>
+            <span className="rank-position"><span className="visually-hidden">Number </span>{product.position}</span>
+            <Score value={value} />
+          </>
+        )}
+        <Heading>{title}</Heading>
+        <p className="rank-where">{[other, areaOf(product.bakery)].filter(Boolean).join(', ')}</p>
+        {count > 0 && <p className="rank-count">{reviewText(count)}</p>}
+        {!isKind && <PastryArt art={product.art} size={72} />}
+      </Link>
+    </li>
+  );
+};
 
 const ProductRankings = () => {
   const { pathname } = useLocation();
   useDocumentMeta(staticPageMeta('/product-rankings', pathname));
-  const navigate = useNavigate();
-  const {
-    category,
-    subcategory,
-    subcategories,
-    selectedSubcategoryId,
-    productRankings,
-    loading,
-    error,
-    handleSubcategorySelect,
-    categoryId
-  } = useProductRankingsViewModel();
+  const { status, retry, name, place, kind, area, areas, setArea, chips, ranked, unrated, leaders, plate } = useProductRankingsViewModel();
+  const areaId = useId();
+  const chipsRef = useRef(null);
+  const isKind = Boolean(kind);
 
-  const renderCookieRating = (rating) => {
-    // Icon row is 5 cookies; rating value is on the 1-10 cookie scale
-    const displayRating = parseFloat(rating) / 2;
-    const fullCookies = Math.floor(displayRating);
-    const hasHalfCookie = displayRating % 1 >= 0.5;
-    const emptyCookies = 5 - fullCookies - (hasHalfCookie ? 1 : 0);
-    
+  // On a phone the chips scroll sideways: keep the chosen one in view
+  useEffect(() => {
+    const list = chipsRef.current;
+    const chosen = list?.querySelector('[aria-current]');
+    if (chosen) list.scrollLeft = chosen.offsetLeft - (list.clientWidth - chosen.offsetWidth) / 2;
+  }, [pathname, status]);
+
+  if (status === 'missing') {
     return (
-      <div className="cookie-display cookie-small" role="img" aria-label={`Rated ${Math.round(rating * 10) / 10} out of 10`}>
-        {Array(fullCookies).fill().map((_, i) => (
-          <RatingStar key={`full-${i}`} fill="full" />
-        ))}
-        {hasHalfCookie && (
-          <RatingStar fill="half" />
-        )}
-        {Array(emptyCookies).fill().map((_, i) => (
-          <RatingStar key={`empty-${i}`} fill="empty" />
-        ))}
-      </div>
+      <PageHead title="We don't have that ranking" back={BACK} plate={{}}>
+        <p>The link may be old, or the kind was renamed.</p>
+      </PageHead>
     );
-  };
-
-  // Get category name for display
-  const getCategoryName = () => {
-    if (category) {
-      return category.name;
-    }
-    
-    if (categoryId) {
-      // Simple mapping for known category IDs if the category object isn't loaded yet
-      const categoryNames = {
-        'danish': 'Danish Products',
-        'bread': 'Breads',
-        'viennoiserie': 'Viennoiserie',
-        'cakes': 'Cakes & Tarts',
-        'specialty': 'Specialty Items'
-      };
-      
-      return categoryNames[categoryId] || categoryId;
-    }
-    
-    return 'All Categories';
-  };
-
-  // Format bakery name for URL
-  const formatNameForUrl = (name) => {
-    if (!name) return '';
-    return name.toLowerCase().replace(/\s+/g, '-');
-  };
-
-  // Show error message
-  if (error) {
+  }
+  if (status === 'error') {
     return (
-      <div className="product-container">
-        <div className="product-error-container">
-          <p className="product-error-message">{error}</p>
-          <Link to="/product-categories" className="product-btn product-btn-primary">View Categories</Link>
+      <PageHead title="Pastry scores" back={BACK} plate={{}}>
+        <p role="alert">We couldn&apos;t reach the scores just now.</p>
+        <button type="button" className="btn rank-action" onClick={retry}>Try again</button>
+      </PageHead>
+    );
+  }
+  if (status === 'loading') {
+    return (
+      <>
+        <PageHead title="Pastry scores" back={BACK} plate={{}}><p role="status">Getting the scores</p></PageHead>
+        <div className="wrap section--tight rank-loading" aria-hidden="true">
+          {[1, 2, 3, 4].map((i) => <div key={i} className="skeleton" />)}
         </div>
-      </div>
+      </>
     );
   }
 
+  const total = ranked.length + unrated.length;
   return (
-    <div className="product-container">
-      <div className="product-rankings-header">
-        <p className="product-rankings-eyebrow">Pastry rankings</p>
-        <h1>Product Rankings: {getCategoryName()}</h1>
-        <p>Compare the best places to get popular Danish products</p>
-        
-        {categoryId && (
-          <div className="product-category-nav">
-            <Link to="/product-categories" className="product-back-link">
-              ← Back to Categories
-            </Link>
-          </div>
-        )}
-      </div>
-      
-      {/* Subcategory Navigation */}
-      <div className="product-navigation">
-        {loading && subcategories.length === 0 ? (
-          <div className="product-loading-indicator">Loading products...</div>
-        ) : subcategories.length === 0 ? (
-          <div className="product-no-products-message">
-            <p>No products found in this category.</p>
-          </div>
-        ) : (
-          subcategories.map(item => (
-            <button
-              key={item.id}
-              className={`product-nav-item ${
-                selectedSubcategoryId === item.id || 
-                selectedSubcategoryId === String(item.id) || 
-                (selectedSubcategoryId && String(selectedSubcategoryId) === String(item.id)) 
-                  ? 'product-active' 
-                  : ''
-              }`}
-              onClick={() => handleSubcategorySelect(item.id)}
-            >
-              {item.name}
-            </button>
-          ))
-        )}
-      </div>
+    <>
+      <PageHead title={ranked.length ? `The best ${name.toLowerCase()} in ${place}` : `${name} in ${place}`} back={BACK} plate={plate}>
+        <Lead leaders={leaders} ranked={ranked} isKind={isKind} />
+      </PageHead>
 
-      {/* Product Rankings List */}
-      {selectedSubcategoryId && (
-        <div className="product-ranking-section">
-          <div className="product-ranking-title">
-            <h2>{subcategory ? subcategory.name : 'Loading...'}</h2>
-          </div>
-          
-          {loading ? (
-            <div className="product-loading-indicator">Loading rankings...</div>
-          ) : productRankings.length > 0 ? (
-            <div className="product-rankings-grid">
-              {productRankings.map((item) => (
-                <Link 
-                  to={`/product/${item.productId}`} 
-                  className="product-ranking-card" 
-                  key={item.productId}
-                >
-                  <div className="product-ranking-content">
-                    <div className="product-rank-badge">{item.rank}</div>
-                    <div className="product-info">
-                      <h3 className="product-name">{item.productName}</h3>
-                      <div className="product-bakery-info">
-                        {/* Fix: Change Link to span with onClick handler */}
-                        <span 
-                          className="product-bakery-name"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            e.preventDefault();
-                            navigate(`/bakery/${encodeURIComponent(formatNameForUrl(item.bakeryName))}`);
-                          }}
-                        >
-                          {item.bakeryName}
-                        </span>
-                        <span className="product-postal">{item.address}</span>
-                      </div>
-                    </div>
-                    
-                    <div className="product-review-section">
-                      <div className="product-review-heading">Top Review</div>
-                      <p className="product-review-text">{item.topReview}</p>
-                    </div>
-                    
-                    <div className="product-rating-container">
-                      <div className="product-rating-value">{item.rating}</div>
-                      {renderCookieRating(item.rating)}
-                      <div className="product-review-count">
-                        ({item.reviewCount} {item.reviewCount === 1 ? 'review' : 'reviews'})
-                      </div>
-                    </div>
-                  </div>
-                </Link>
+      <div className="wrap section--tight">
+        <div className="rank-filters">
+          <nav aria-label="Kind of pastry">
+            <ul className="chips" ref={chipsRef}>
+              {chips.map((chip) => (
+                <li key={chip.path}><Link className="chip" to={chip.path} aria-current={chip.current ? 'page' : undefined}>{chip.name}</Link></li>
               ))}
-            </div>
-          ) : (
-            <div className="product-no-rankings-message">
-              <p>No rankings available for this product yet. Be the first to review it!</p>
-              <button className="product-btn product-btn-primary">Write a Review</button>
+            </ul>
+          </nav>
+          {(area || areas.length > 1) && (
+            <div className="rank-area">
+              <label htmlFor={areaId}>Neighbourhood</label>
+              <select id={areaId} value={area?.slug ?? ''} onChange={(e) => setArea(e.target.value)}>
+                <option value="">All of Copenhagen</option>
+                {areas.map((a) => <option key={a.slug} value={a.slug}>{a.name}</option>)}
+              </select>
             </div>
           )}
         </div>
-      )}
-    </div>
+        <p className="visually-hidden" role="status">{`${total} listed in ${place}`}</p>
+
+        {ranked.length > 0 && (
+          <ol className="row-list">
+            {ranked.map((product) => <RankRow key={product.id} product={product} isKind={isKind} />)}
+          </ol>
+        )}
+
+        {unrated.length > 0 && (
+          <section className="rank-unrated" aria-labelledby="rank-unrated">
+            <h2 id="rank-unrated">Not rated yet</h2>
+            <ul className="row-list">
+              {unrated.map((product) => <RankRow key={product.id} product={product} isKind={isKind} as="h3" />)}
+            </ul>
+          </section>
+        )}
+
+        {total === 0 && (
+          <div className="empty">
+            <h2>{area ? `None listed in ${area.short}` : 'None listed yet'}</h2>
+            <p>{area ? 'Another neighbourhood may have one.' : 'We don\'t know a bakery that sells this yet. You can already rate the bakeries themselves.'}</p>
+            {area
+              ? <button type="button" className="btn" onClick={() => setArea('')}>Show all of Copenhagen</button>
+              : <RateButton type="bakery">Rate a bakery</RateButton>}
+          </div>
+        )}
+
+        {total > 0 && (
+          <div className="rank-rate">
+            <p>Had one of these lately? Your score counts here.</p>
+            <RateButton />
+          </div>
+        )}
+      </div>
+    </>
   );
 };
 

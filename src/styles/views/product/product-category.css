@@ -1,304 +1,35 @@
-/* Product Category Styles */
-.category-selection-header {
-  text-align: center;
-  margin: -1rem auto;
-  max-width: 1200px;
-  width: 100%;
-}
+/* Pastries: a table seen from above. Three plates across, two on a phone; a
+   category takes as many columns as it has kinds, so small ones share a row. */
+.kind-rate { margin-top: 1.5rem; }
+.kind-table { background: var(--brand-cobalt); color: #fff; padding-bottom: clamp(4rem, 8vw, 7rem); overflow: clip; }
+.kind-categories, .kind-table .wrap > .kind-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3.5rem); }
+.kind-categories > section { grid-column: span var(--kinds); }
+.kind-heading { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 1.5rem; margin-bottom: 1.75rem; padding-top: 0.9rem; border-top: 2px solid var(--brand-line); }
+.kind-table h2 { color: #fff; }
+.kind-heading a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; }
 
-.category-selection-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 0.4rem;
-}
+.kind-plates { list-style: none; display: grid; grid-template-columns: repeat(var(--kinds, 3), minmax(0, 1fr)); gap: clamp(2rem, 4vw, 3.25rem) clamp(1rem, 4vw, 3.5rem); }
+.kind-plates .skeleton { aspect-ratio: 1; border-radius: 50%; opacity: 0.25; }
+.kind-plates a { display: block; color: #fff; text-align: center; text-decoration: none; border-radius: var(--border-radius); }
+.kind-plates h3 { margin-top: 1.1rem; color: #fff; font-size: 1.5rem; }
+.kind-plates p { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: center; gap: 0.1rem 0.6rem; margin-inline: auto; color: #DCE5FF; }
+.kind-plates .plate svg { transition: rotate 0.4s var(--ease-out); }
+.kind-plates a:active .plate { scale: 0.98; }
+.kind-plates .plate { transition: scale 0.15s ease-out; }
+.kind-note { max-width: 34rem; font-size: 1.2rem; }
+.kind-note p { margin-bottom: 1.25rem; }
 
-.category-selection-header h1 {
-  font-family: var(--font-display);
-  color: var(--ink);
-  font-size: 2.2rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.5rem;
+@media (hover: hover) and (pointer: fine) {
+  .kind-plates a:hover .plate svg { rotate: 20deg; }
+  .kind-plates a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
 }
-
-.category-selection-header p {
-  color: var(--muted);
-  font-size: 1.05rem;
-  margin-bottom: 2rem;
-}
-
-/* Category Grid */
-.category-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 2rem;
-  margin: 0 auto;
-  max-width: 1200px; 
-  padding: 0 2rem; 
-  width: 100%; 
-}
-
-/* Category Card */
-.category-card {
-  position: relative;
-  background-color: var(--secondary-light);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: all 0.3s ease;
-  height: 300px;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-}
-
-.category-card:hover {
-  box-shadow: var(--shadow-hover);
-}
-
-.category-content {
-  padding: 1.5rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  flex-grow: 1;
-  text-align: center;
-  position: relative;
-  transition: transform 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-  z-index: 2;
-  background-image: url('../../../assets/flatlay.webp');
-  background-size: cover;
-  background-position: center;
-}
-
-.category-card:hover .category-content {
-  transform: translateY(-100%);
-}
-
-.category-content::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(160deg, color-mix(in oklab, var(--brand-ink) 35%, transparent) 0%, color-mix(in oklab, var(--brand-ink) 62%, transparent) 100%);
-  z-index: 1;
-}
-
-.category-card h2 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--panel);
-  margin: 0;
-  transition: opacity 0.5s ease;
-  position: relative;
-  z-index: 2;
-  text-shadow: 1px 1px 3px color-mix(in oklab, var(--brand-ink) 70%, transparent);
-}
-
-.category-card p {
-  color: var(--panel);
-  margin-top: 0.5rem;
-  position: relative;
-  z-index: 2;
-  text-shadow: 1px 1px 2px color-mix(in oklab, var(--brand-ink) 70%, transparent);
-}
-
-/* Product Overlay */
-.subcategory-overlay,
-.product-overlay {
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-color: var(--cobalt);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: 1rem;
-  z-index: 1;
-  overflow-y: auto;
-  opacity: 0;
-  transition: opacity 0.5s cubic-bezier(0.25, 1, 0.5, 1);
-}
-
-/* Fade in the subcategory overlay when hovering */
-.category-card:hover .subcategory-overlay {
-  opacity: 1;
-}
-
-/* Fade in the product overlay when showing */
-.category-card:hover .product-overlay {
-  opacity: 1;
-}
-
-.subcategory-overlay h3,
-.product-overlay h3 {
-  font-family: var(--font-display);
-  margin-top: 0;
-  margin-bottom: 1rem;
-  font-size: 1.2rem;
-  font-weight: 700;
-  color: var(--panel);
-}
-
-.subcategory-list,
-.product-list {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-  width: 100%;
-  overflow-y: auto;
-  max-height: 200px;
-}
-
-.subcategory-list li,
-.product-list li {
-  margin-bottom: 0.5rem;
-  border-bottom: 1px solid var(--accent-light);
-  padding: 0.5rem 0;
-}
-
-.subcategory-list li:last-child,
-.product-list li:last-child {
-  border-bottom: none;
-}
-
-.subcategory-link,
-.product-list a {
-  color: var(--panel);
-  text-decoration: none;
-  transition: color 0.3s ease;
-  font-weight: 500;
-  display: block;
-  padding: 0.5rem 0;
-  font-size: 1.05rem;
-}
-
-.subcategory-link:hover,
-.product-list a:hover {
-  color: var(--custard-text);
-  text-decoration: underline;
-}
-
-/* Fixed z-index to prevent visual glitches */
-.product-overlay {
-  z-index: 6;
-}
-
-/* Loading Spinner */
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  height: 300px;
-}
-
-.loading-spinner {
-  width: 40px;
-  height: 40px;
-  border: 3px solid var(--line);
-  border-top: 3px solid var(--custard);
-  border-radius: 50%;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* Responsive Styles */
-@media (max-width: 1400px) {
-  .category-grid {
-    max-width: 1000px;
-    width: 90%;
-  }
-}
-
-@media (max-width: 992px) {
-  .category-grid {
-    max-width: 900px;
-    gap: 1.5rem;
-  }
-  
-  .category-card {
-    height: 250px;
-  }
-}
-
-@media (max-width: 768px) {
-  .category-grid {
-    grid-template-columns: 1fr;
-    width: 90%;
-    max-width: 600px;
-  }
-  
-  .category-selection-header {
-    width: 90%;
-    max-width: 600px;
-  }
-  
-  .category-card {
-    height: auto;
-    min-height: 200px;
-  }
-  
-  /* Adjust mobile behavior to show content on tap rather than hover */
-  .category-content {
-    position: relative;
-    min-height: 100px;
-    transition: transform 0.6s cubic-bezier(0.19, 1, 0.22, 1); /* Smoother mobile transition */
-  }
-  
-  /* Don't hide content on mobile */
-  .category-card:hover .category-content {
-    transform: translateY(0);
-  }
-  
-  /* For mobile, make overlays position normally in the flow */
-  .subcategory-overlay,
-  .product-overlay {
-    position: static;
-    margin-top: 10px;
-    background-color: var(--background);
-    border-top: 1px solid var(--accent-light);
-    height: 0;
-    padding: 0;
-    opacity: 0;
-    overflow: hidden;
-    transition: all 0.5s cubic-bezier(0.19, 1, 0.22, 1); /* Smoother animation */
-  }
-  
-  /* Show the subcategory overlay when category is activated */
-  .category-card.active .subcategory-overlay {
-    height: auto;
-    padding: 1rem;
-    opacity: 1;
-    max-height: 300px; /* Limit height but allow scrolling */
-  }
-  
-  /* Show the product overlay when subcategory is activated */
-  .category-card.active .product-overlay.active {
-    height: auto;
-    padding: 1rem;
-    opacity: 1;
-    max-height: 300px; /* Limit height but allow scrolling */
-  }
-  
-  .subcategory-list,
-  .product-list {
-    max-height: none; /* No max height constraint */
-    width: 100%;
-  }
+/* Set by hand, not in a grid: the middle plate sits a little lower */
+@media (min-width: 761px) { .kind-plates > li:nth-child(3n + 2) { margin-top: 3rem; } }
+@media (max-width: 760px) {
+  .kind-categories, .kind-table .wrap > .kind-plates { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kind-categories > section { grid-column: span var(--kinds-phone); }
+  .kind-plates { grid-template-columns: repeat(var(--kinds-phone, 2), minmax(0, 1fr)); }
+  .kind-plates > li:nth-child(even) { margin-top: 2rem; }
+  .kind-plates h3 { margin-top: 0.75rem; font-size: 1.2rem; }
+  .kind-plates .score { font-size: 1.6rem; }
 }

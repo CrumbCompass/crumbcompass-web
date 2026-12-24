@@ -1,273 +1,183 @@
-import { useParams, Link, useNavigate } from 'react-router-dom';
-import { useEffect, useState } from 'react';
-import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewModel';
-import ReviewModal from '../components/ReviewModal';
+import { useRef, useState } from 'react';
+import { flushSync } from 'react-dom';
+import { Link, useParams } from 'react-router-dom';
+import PageHead from '../components/PageHead';
+import PastryArt from '../components/PastryArt';
+import RateButton from '../components/RateButton';
+import ReviewItem from '../components/ReviewItem';
 import ReviewSummary from '../components/ReviewSummary';
-import RatingStar from '../components/RatingStar';
+import Score from '../components/Score';
+import { areaOf } from '../models/catalogue';
+import { rankingPath, reviewText } from '../models/ProductRanking';
+import { bakeryPath, productPath, ratingOf } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { useProductProfileViewModel } from '../viewmodels/useProductProfileViewModel';
+
+const PAGE = 5;
+const BACK = { to: '/product-categories', label: 'All kinds of pastry' };
+
+const ReviewList = ({ reviews, formatDate }) => {
+  const [shown, setShown] = useState(PAGE);
+  const listRef = useRef(null);
+
+  // The button can disappear, so focus moves to the first review it added
+  const showMore = () => {
+    flushSync(() => setShown(shown + PAGE));
+    const next = listRef.current.children[shown];
+    next.tabIndex = -1;
+    next.focus({ preventScroll: true });
+  };
+
+  return (
+    <>
+      <ul className="row-list" ref={listRef}>
+        {reviews.slice(0, shown).map((r) => (
+          <ReviewItem
+            key={r.id}
+            rating={r.overallRating}
+            text={r.review}
+            details={[['Taste', r.tasteRating], ['Price', r.priceRating], ['Presentation', r.presentationRating]]}
+            meta={[r.username, formatDate(r.created_at)].filter(Boolean).join(', ')}
+          />
+        ))}
+      </ul>
+      {reviews.length > shown && (
+        <button type="button" className="btn btn-secondary pastry-more" onClick={showMore}>Show more reviews</button>
+      )}
+    </>
+  );
+};
+
+const Related = ({ id, title, products, more, byBakery = false }) => (
+  <section aria-labelledby={id}>
+    <h2 id={id}>{title}</h2>
+    <ul className="row-list">
+      {products.map((p) => {
+        const { value, count } = ratingOf(p);
+        const facts = [byBakery && areaOf(p.bakery), count > 0 && reviewText(count)].filter(Boolean);
+        return (
+          <li key={p.id}>
+            <Link className="row" to={productPath(p.id)}>
+              <Score value={value} />
+              <div>
+                <h3>{byBakery ? p.bakery?.name : p.name}</h3>
+                {facts.length > 0 && <p>{facts.join(', ')}</p>}
+              </div>
+              {!byBakery && <PastryArt art={p.art} />}
+            </Link>
+          </li>
+        );
+      })}
+    </ul>
+    <Link className="btn btn-secondary" to={more.to}>{more.label}</Link>
+  </section>
+);
 
 const ProductProfile = () => {
   const { productId } = useParams();
-  const navigate = useNavigate();
-
-  // Review modal state
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-
-  // Lifecycle logging for debugging
-  useEffect(() => {
-    return () => {
-    };
-  }, [productId]);
-
-  const {
-    product,
-    pageMeta,
-    bakery,
-    productReviews,
-    reviewSummary,
-    similarProducts,
-    loading,
-    error,
-    activeTab,
-    setActiveTab,
-    calculateRatings,
-    formatDate,
-  } = useProductProfileViewModel(productId);
+  const { status, retry, product, reviews, summary, scores, pageMeta, formatDate, category, kind, plate, sameBakery, sameKind } =
+    useProductProfileViewModel(productId);
   useDocumentMeta(pageMeta);
 
-  const openReviewModal = () => setIsReviewModalOpen(true);
-  const closeReviewModal = () => setIsReviewModalOpen(false);
-
-  // Helper to render cookie stars
-  const renderCookieStars = (rating, size = 'medium') => {
-    // Icon row is 5 cookies; backend rating is 1-10, so halve for the icon count only
-    const displayRating = rating / 2;
-    const full = Math.floor(displayRating);
-    const half = displayRating % 1 >= 0.5;
-    const empty = 5 - full - (half ? 1 : 0);
-    const sizeClass = size === 'large' ? 'cookie-large' :
-                      size === 'small' ? 'cookie-small' : '';
-
+  if (status === 'missing') {
     return (
-      <div className={`cookie-display ${sizeClass}`} role="img" aria-label={`Rated ${Math.round(rating * 10) / 10} out of 10`}>
-        {Array(full).fill().map((_, i) => (
-          <RatingStar key={`full-${i}`} fill="full" />
-        ))}
-        {half && (
-          <RatingStar fill="half" />
-        )}
-        {Array(empty).fill().map((_, i) => (
-          <RatingStar key={`empty-${i}`} fill="empty" />
-        ))}
-      </div>
+      <PageHead title="We don't have that pastry" back={BACK} plate={{}}>
+        <p>It may have left the menu, or the link is wrong.</p>
+      </PageHead>
     );
-  };
-
-  if (loading) {
+  }
+  if (status === 'error') {
     return (
-      <div className="loading-container">
-        <div className="loading-spinner"></div>
-        <p>Loading product information...</p>
-      </div>
+      <PageHead title="This pastry didn't load" back={BACK} plate={{}}>
+        <p role="alert">We couldn&apos;t reach the scores just now.</p>
+        <div className="pastry-actions"><button type="button" className="btn" onClick={retry}>Try again</button></div>
+      </PageHead>
+    );
+  }
+  if (status === 'loading') {
+    return (
+      <>
+        <PageHead title="One moment" back={BACK} plate={{}}><p role="status">Getting this pastry</p></PageHead>
+        <div className="wrap section--tight pastry-loading" aria-hidden="true">
+          {[1, 2, 3].map((i) => <div key={i} className="skeleton" />)}
+        </div>
+      </>
     );
   }
 
-  if (error) {
-    return (
-      <div className="error-container">
-        <p className="error-message">{error}</p>
-        <button className="btn btn-primary" onClick={() => navigate(-1)}>
-          Go Back
-        </button>
-      </div>
-    );
-  }
-
-  if (!product) {
-    return (
-      <div className="error-container">
-        <p className="error-message">Product not found</p>
-        <button className="btn btn-primary" onClick={() => navigate(-1)}>
-          Go Back
-        </button>
-      </div>
-    );
-  }
-
-  const ratings = calculateRatings();
-  const reviewCount = productReviews.length;
-
-  const formatBakeryUrl = (name) =>
-    name ? name.toLowerCase().replace(/\s+/g, '-') : '';
+  const { bakery } = product;
+  const kindPath = kind && rankingPath(category.id, kind.id);
+  const hasFacts = scores.details.length > 0 || product.imageUrl || product.description;
 
   return (
-    <div className="product-profile-container">
-      <div className="product-header">
-        <div className="product-header-content">
-          {bakery && (
-            <div className="product-bakery">
-              <Link to={`/bakery/${encodeURIComponent(formatBakeryUrl(bakery.name))}`}>
-                {bakery.name}
-              </Link>
-            </div>
-          )}
-          <h1>{product.name}</h1>
-          <div className="product-rating-summary">
-          <span className="rating-label">Overall: </span>
-          <span className="product-rating-value">{ratings.overall.toFixed(1)}</span>
-          {renderCookieStars(ratings.overall)}
-          <span className="product-review-count">({reviewCount} reviews)</span>
-        </div>
+    <>
+      <PageHead
+        title={<span className="pastry-name">{product.name}</span>}
+        back={kind ? { to: kindPath, label: `${kind.name} ranking` } : BACK}
+        plate={plate}
+      >
+        {bakery && (
+          <p><Link to={bakeryPath(bakery.name)}>{bakery.name}</Link>{areaOf(bakery) && `, ${areaOf(bakery)}`}</p>
+        )}
+        <p className="pastry-score">
+          <Score value={scores.value} large />
+          {scores.count > 0 && <span>out of 10, from {reviewText(scores.count)}</span>}
+        </p>
+        <div className="pastry-actions"><RateButton item={product}>Rate this pastry</RateButton></div>
+      </PageHead>
 
-          <div className="rating-details">
-        {['taste', 'price', 'presentation'].map((key) => (
-          <div key={key} className="rating-item">
-            <span className="rating-label">{key.charAt(0).toUpperCase() + key.slice(1)}:</span>
-            <span className="rating-numeric-value">
-              {ratings[key].toFixed(1)}
-            </span>
-            {renderCookieStars(ratings[key])}
-          </div>
-        ))}
-      </div>
-
-          <div className="product-actions">
-            <button type="button" className="btn btn-primary" onClick={openReviewModal}>Write a Review</button>
-          </div>
-        </div>
-        <div className="product-image-container">
-          {product.imageUrl ? (
-            <img
-              src={product.imageUrl}
-              alt={product.name}
-              className="product-image"
-              width={200}
-              height={200}
-              fetchpriority="high"
-            />
-          ) : (
-            <div className="product-image-placeholder"></div>
-          )}
-        </div>
-      </div>
-
-      <div className="product-tabs">
-        <button
-          className={`tab-button ${activeTab === 'reviews' ? 'active' : ''}`}
-          onClick={() => setActiveTab('reviews')}
-        >
-          Reviews
-        </button>
-        <button
-          className={`tab-button ${activeTab === 'details' ? 'active' : ''}`}
-          onClick={() => setActiveTab('details')}
-        >
-          Details
-        </button>
-      </div>
-
-      <div className="product-content">
-        {activeTab === 'reviews' && (
-          <div className="reviews-section">
-            <ReviewSummary summary={reviewSummary} formatDate={formatDate} />
-            <div className="reviews-list">
-              {productReviews.length === 0 ? (
-                <p>No reviews yet. Be the first to review this product!</p>
-              ) : (
-                productReviews.map((review) => {
-                  // Debug each review as it's rendered
-                  
-                  return (
-                    <div key={review.id} className="review-card">
-                      <div className="review-header">
-                        <span className="reviewer-name">
-                          {review.username || (review.user && review.user.username) || 
-                          (review.userId ? `User ${review.userId}` : 'Anonymous')}
-                      </span>
-                        <span className="review-date">{formatDate(review.created_at)}</span>
-                      </div>
-                      <div className="review-rating">
-                        {renderCookieStars(review.overallRating)}
-                      </div>
-                      <p className="review-text">{review.review}</p>
-                    </div>
-                  );
-                })
-              )}
-            </div>
+      <div className={`wrap section pastry-body ${hasFacts ? '' : 'pastry-body--single'}`}>
+        {hasFacts && (
+          <div className="pastry-facts">
+            {scores.details.length > 0 && (
+              <>
+                <h2>Score by score</h2>
+                <dl>
+                  {scores.details.map(([label, value]) => (
+                    <div key={label}><dt>{label}</dt><dd><Score value={value} /></dd></div>
+                  ))}
+                </dl>
+              </>
+            )}
+            {product.imageUrl && (
+              <img src={product.imageUrl} alt={[product.name, bakery?.name].filter(Boolean).join(' from ')} width={480} height={360} />
+            )}
+            {product.description && <p>{product.description}</p>}
           </div>
         )}
-
-        {activeTab === 'details' && (
-          <div className="details-section">
-            <h2>About this {product.name}</h2>
-            <p className="product-description">
-              {product.description ||
-                `${product.name} is a delicious product offered by ${bakery?.name || 'this bakery'}.`}
-            </p>
-            <div className="product-details">
-              <div className="availability-section">
-                <h3>Availability</h3>
-                <p>{product.availability || 'Available daily'}</p>
-                {bakery && (
-                  <p>
-                    Available at{' '}
-                    <Link to={`/bakery/${encodeURIComponent(formatBakeryUrl(bakery.name))}`}>
-                      {bakery.name}
-                    </Link>
-                    , {bakery.address}
-                  </p>
-                )}
-              </div>
-              <div className="serving-section">
-                <h3>Category</h3>
-                <p>{product.category?.name || 'Uncategorized'}</p>
-                {product.subcategory && <p className="subcategory">{product.subcategory.name}</p>}
-              </div>
-              <div className="similar-products-section">
-                <h3>Similar Products</h3>
-                {similarProducts.length === 0 ? (
-                  <p>No similar products found.</p>
-                ) : (
-                  <div className="similar-products">
-                    {similarProducts.map((item) => (
-                      <div key={item.id} className="similar-product-card">
-                        {item.imageUrl ? (
-                          <img
-                            src={item.imageUrl}
-                            alt={item.name}
-                            className="similar-product-image"
-                            width={240}
-                            height={120}
-                            loading="lazy"
-                            decoding="async"
-                          />
-                        ) : (
-                          <div className="similar-product-img-placeholder"></div>
-                        )}
-                        <div className="similar-product-info">
-                          <h4>{item.name}</h4>
-                          <Link to={`/product/${item.id}`} className="btn btn-small">
-                            View
-                          </Link>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
+        <section aria-labelledby="pastry-reviews">
+          <h2 id="pastry-reviews">Reviews</h2>
+          <ReviewSummary summary={summary} formatDate={formatDate} />
+          {reviews.length > 0
+            ? <ReviewList key={product.id} reviews={reviews} formatDate={formatDate} />
+            : <p className="pastry-none">No reviews yet. Had one? Yours would be the first.</p>}
+        </section>
       </div>
 
-      <ReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={closeReviewModal}
-        initialReviewType="product"
-        initialSelectedItem={product}
-      />
-    </div>
+      {(sameKind.length > 0 || sameBakery.length > 0) && (
+        <div className="pastry-related">
+          <div className="wrap section">
+            {sameKind.length > 0 && (
+              <Related
+                id="pastry-kind"
+                title={`${kind.name} at other bakeries`}
+                products={sameKind}
+                more={{ to: kindPath, label: 'See the full ranking' }}
+                byBakery
+              />
+            )}
+            {sameBakery.length > 0 && (
+              <Related
+                id="pastry-bakery"
+                title={`More from ${bakery.name}`}
+                products={sameBakery}
+                more={{ to: bakeryPath(bakery.name), label: 'Go to the bakery' }}
+              />
+            )}
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 
