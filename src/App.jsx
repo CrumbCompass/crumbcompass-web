@@ -12,6 +12,7 @@ import ProductProfile from './views/ProductProfile';
 import Admin from './views/AdminDashboard';
 import CookieBanner from './components/CookieBanner';
 import RecoveryLinkRedirect from './components/RecoveryLinkRedirect';
+import ScrollToTop from './components/ScrollToTop';
 
 // Lazy load views for code splitting and performance
 const HomePage = lazy(() => import('./views/Homepage'));
@@ -28,6 +29,7 @@ const ProductCategorySelection = lazy(() => import('./views/ProductCategorySelec
 const UserProfile = lazy(() => import('./views/UserProfile'));
 const PrivacyPolicy = lazy(() => import('./views/PrivacyPolicy'));
 const PhotoCredits = lazy(() => import('./views/PhotoCredits'));
+const NotFound = lazy(() => import('./views/NotFound'));
 
 // Import CSS
 import './styles/main.css';
@@ -48,6 +50,7 @@ function App() {
           <NotificationProvider>
             <div className="app">
               <RecoveryLinkRedirect />
+              <ScrollToTop />
               <a className="skip-link" href="#main-content">Skip to main content</a>
               <NavBar />
 
@@ -74,6 +77,7 @@ function App() {
                       <Route path="/privacy-policy" element={<PrivacyPolicy />} />
                       <Route path="/photo-credits" element={<PhotoCredits />} />
                       <Route path="/admin-dashboard/*" element={<AuthGuard><Admin /></AuthGuard>} />
+                      <Route path="*" element={<NotFound />} />
                     </Routes>
                   </Suspense>
                 </main>
