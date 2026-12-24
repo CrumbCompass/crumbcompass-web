@@ -1,6 +1,7 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
 import { BAKERY_SORTS, areasWithBakeries, listBakeries } from '../models/BakeryList';
+import { ratingOf } from '../seo/meta';
 import { neighbourhoodBySlug } from '../seo/neighbourhoods';
 import { useCatalogue } from './useCatalogue';
 
@@ -30,6 +31,7 @@ export const useBakeryRankingsViewModel = () => {
     status,
     retry,
     bakeries,
+    unrated: status === 'ready' && !catalogue.bakeries.some((b) => ratingOf(b).value),
     total: catalogue.bakeries.length,
     top: useMemo(() => listBakeries(catalogue)[0]?.best ?? null, [catalogue]),
     areas,

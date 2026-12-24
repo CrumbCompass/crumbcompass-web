@@ -61,7 +61,7 @@ const BakeryProfile = () => {
       <PageHead title={bakery.name} back={BACK} plate={plate}>
         <p>
           {[addressOf(bakery), bakery.zipCode].filter(Boolean).join(', ')}
-          {area && <> <Link to={area.path}>{area.name}</Link></>}
+          {area && <> <Link className="bakery-head-area" to={area.path}>{area.name}</Link></>}
         </p>
         <div className="bakery-head-score">
           <Score value={value} large />
