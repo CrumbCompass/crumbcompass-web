@@ -51,9 +51,9 @@
 }
 
 .login-form .form-group input:focus {
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
-  border-color: var(--saffron);
+  border-color: var(--custard);
   box-shadow: var(--focus-halo);
 }
 
@@ -94,7 +94,7 @@
 .login-form .form-group .show-password input {
   width: auto;
   padding: 0;
-  accent-color: var(--saffron);
+  accent-color: var(--custard);
 }
 
 /* Password rules list above a new-password field (sign-up, reset, admin create) */

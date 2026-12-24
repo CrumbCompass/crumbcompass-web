@@ -30,13 +30,13 @@
   font-weight: 600;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--olive);
+  color: var(--muted);
   text-decoration: none;
   transition: color 0.2s ease;
 }
 
 .product-bakery a:hover {
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .product-header h1 {
@@ -45,7 +45,7 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   margin: 0 0 12px 0;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-rating-summary {
@@ -60,17 +60,17 @@
   font-weight: 700;
   font-size: 1.6rem;
   line-height: 1;
-  color: var(--saffron-text);
+  color: var(--custard-text);
   font-variant-numeric: tabular-nums;
 }
 
 .product-rating-stars {
-  color: var(--saffron-text);
+  color: var(--custard-text);
   font-size: 1.2rem;
 }
 
 .product-review-count {
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -107,18 +107,18 @@
   border: none;
   font-size: 1rem;
   font-weight: 500;
-  color: var(--olive);
+  color: var(--muted);
   cursor: pointer;
   position: relative;
   transition: color 0.2s ease;
 }
 
 .tab-button:hover {
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .tab-button.active {
-  color: var(--char);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -129,7 +129,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--saffron);
+  background-color: var(--custard);
 }
 
 .product-content {
@@ -159,12 +159,12 @@
   font-size: 2.8rem;
   font-weight: 700;
   line-height: 1;
-  color: var(--saffron-text);
+  color: var(--custard-text);
   font-variant-numeric: tabular-nums;
 }
 
 .total-reviews {
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.85rem;
   margin-top: 0.3rem;
 }
@@ -184,12 +184,12 @@
   width: 100px;
   font-weight: 600;
   font-size: 0.85rem;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .rating-numeric-value {
   font-weight: 700;
-  color: var(--crust);
+  color: var(--cobalt);
   font-variant-numeric: tabular-nums;
   margin-right: 0.4rem;
 }
@@ -205,7 +205,7 @@
   padding: 0.95rem 1.05rem;
   border-radius: var(--border-radius);
   box-shadow: var(--shadow);
-  border-left: 3px solid var(--saffron);
+  border-left: 3px solid var(--custard);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
@@ -222,13 +222,13 @@
 }
 
 .reviewer-name {
-  color: var(--char);
+  color: var(--ink);
   font-weight: 600;
   font-size: 0.88rem;
 }
 
 .review-date {
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.85rem;
 }
 
@@ -237,17 +237,17 @@
 }
 
 .star {
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .star.filled {
-  color: var(--saffron-text);
+  color: var(--custard-text);
 }
 
 .review-text {
   line-height: 1.58;
   font-size: 0.855rem;
-  color: var(--char);
+  color: var(--ink);
   opacity: 0.82;
 }
 
@@ -263,13 +263,13 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 15px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-description {
   line-height: 1.6;
   margin-bottom: 30px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-details {
@@ -277,7 +277,7 @@
   grid-template-columns: 1fr 1fr;
   gap: 30px;
   margin-bottom: 30px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .availability-section h3,
@@ -286,7 +286,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 10px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .similar-products-section h3 {
@@ -294,7 +294,7 @@
   font-size: 1.1rem;
   font-weight: 700;
   margin-bottom: 20px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .similar-products {
@@ -319,7 +319,7 @@
 
 .similar-product-img-placeholder {
   height: 120px;
-  background: linear-gradient(142deg, var(--saffron) 0%, var(--crust) 100%);
+  background: linear-gradient(142deg, var(--custard) 0%, var(--cobalt) 100%);
   background-image: url('../../../assets/flatlay.webp');
   background-size: cover;
   background-position: center;
@@ -327,7 +327,7 @@
 
 .similar-product-info {
   padding: 15px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .similar-product-info h4 {
@@ -335,17 +335,17 @@
   font-family: var(--font-display);
   font-weight: 600;
   font-size: 1.05rem;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .similar-product-bakery {
   font-size: 0.85rem;
   margin-bottom: 10px;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .similar-product-bakery a {
-  color: var(--crust);
+  color: var(--cobalt);
   text-decoration: none;
 }
 
@@ -371,7 +371,7 @@
   width: 40px;
   height: 40px;
   border: 3px solid var(--line);
-  border-top: 3px solid var(--saffron);
+  border-top: 3px solid var(--custard);
   border-radius: 50%;
   animation: spin 1s linear infinite;
   margin-bottom: 1rem;

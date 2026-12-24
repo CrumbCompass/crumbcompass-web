@@ -12,7 +12,7 @@
     display: flex;
     width: 100%;
     height: 20px;
-    background-color: var(--saffron-track);
+    background-color: var(--custard-track);
     border-radius: var(--radius-pill);
     overflow: hidden;
     cursor: pointer;
@@ -21,7 +21,7 @@
   .rating-segment {
     flex: 1;
     height: 100%;
-    border-right: 1px solid color-mix(in oklab, var(--glow) 35%, transparent);
+    border-right: 1px solid color-mix(in oklab, var(--panel) 35%, transparent);
     transition: background-color 0.2s ease;
   }
 
@@ -30,7 +30,7 @@
   }
 
   .rating-segment.filled {
-    background: linear-gradient(90deg, var(--saffron), var(--crust));
+    background: linear-gradient(90deg, var(--custard), var(--cobalt));
   }
 
   .rating-segment.empty {
@@ -42,7 +42,7 @@
     font-weight: 700;
     font-size: 0.9rem;
     font-variant-numeric: tabular-nums;
-    color: var(--crust);
+    color: var(--cobalt);
     text-align: right;
     width: 100%;
   }

@@ -30,7 +30,7 @@
   font-family: var(--font-display);
   font-size: 1.5rem;
   font-weight: 700;
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .brand-subtitle {
@@ -96,14 +96,14 @@
 }
 
 .admin-sidebar nav a:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   color: var(--text-theme);
 }
 
 .admin-sidebar nav a.active {
-  background-color: var(--saffron);
-  color: var(--on-saffron);
-  border-left: 3px solid var(--crust);
+  background-color: var(--custard);
+  color: var(--on-custard);
+  border-left: 3px solid var(--cobalt);
   font-weight: 500;
 }
 
@@ -150,7 +150,7 @@
   font-family: var(--font-display);
   font-size: 2rem;
   margin-bottom: 0.5rem;
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .stat-card p {
@@ -233,7 +233,7 @@
 }
 
 .table tr:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
 }
 
 .table .actions {
@@ -268,9 +268,9 @@
 .form-group input:focus,
 .form-group select:focus,
 .form-group textarea:focus {
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
-  border-color: var(--saffron);
+  border-color: var(--custard);
   box-shadow: var(--focus-halo);
 }
 
@@ -348,7 +348,7 @@
 }
 
 .section-icon {
-  color: var(--saffron-text);
+  color: var(--custard-text);
 }
 
 .section-description {
@@ -390,9 +390,9 @@
 }
 
 .admin-search-input:focus {
-  border-color: var(--saffron);
+  border-color: var(--custard);
   box-shadow: var(--focus-halo);
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
 }
 
@@ -407,7 +407,7 @@
 }
 
 .admin-search-input:focus + .admin-search-icon {
-  color: var(--saffron-text);
+  color: var(--custard-text);
 }
 
 .admin-clear-button {
@@ -428,7 +428,7 @@
 }
 
 .admin-clear-button:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   color: var(--text-dark);
 }
 
@@ -485,7 +485,7 @@
 }
 
 .admin-table tr:hover td {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
 }
 
 /* Table actions */
@@ -509,11 +509,11 @@
 
 .action-button.edit {
   border-color: var(--line);
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .action-button.edit:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   color: var(--text-dark);
 }
 

@@ -47,7 +47,7 @@
     background: none;
     border: none;
     cursor: pointer;
-    color: var(--char);
+    color: var(--ink);
     transition: var(--transition);
     width: 100%;
     border-radius: 6px;

@@ -1,181 +1,128 @@
+/* Direction: Kaffebordet.
+   THESIS          Ask for a pastry, get the bakery. Scores belong to the pastry.
+   OWN-WORLD       Blue-and-white Danish porcelain; the plate's rim is a compass rose.
+   STORY           Pick a pastry, see who bakes it best, go there, rate it.
+   FIRST VIEWPORT  The question, the answer, and one large plate.
+   FORM            Cobalt field, ruled white lists, custard only where you act. */
 import { Link } from 'react-router-dom';
-import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
-import { useFacetedSearchViewModel } from '../viewmodels/useFacetedSearchViewModel';
-import FacetedSearch from '../components/FacetedSearch';
-import RatingStar from '../components/RatingStar';
+import Plate from '../components/Plate';
+import RateButton from '../components/RateButton';
+import Score from '../components/Score';
+import SearchPanel from '../components/SearchPanel';
+import windowPhoto from '../assets/photos/window.webp';
+import { PASTRY_ART } from '../components/pastryPhotos';
+import { addressOf, areaOf } from '../models/catalogue';
+import { bakeryPath, productPath, ratingOf, staticPageMeta } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
-import { staticPageMeta } from '../seo/meta';
+import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
+
+const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;
 
 const HomePage = () => {
   useDocumentMeta(staticPageMeta('/'));
-  const {
-    topBakeries,
-    loading: topBakeriesLoading,
-    getBakeryDescription,
-  } = useHomeViewModel();
-
-  const {
-    searchResults,
-    isLoading: searchResultsLoading,
-    handleSearch,
-    formatBakeryNameForUrl,
-    resetFilters,
-    hasSearched
-  } = useFacetedSearchViewModel();
-
-  const isLoading = searchResultsLoading || topBakeriesLoading;
-
-  // Helper function to get proper bakery rating
-  const getDisplayRating = (bakery) => {
-    // Try to get rating from different possible sources
-    let rating = 0;
-
-    if (typeof bakery.average_rating === 'number') {
-      rating = bakery.average_rating;
-    } else if (bakery.ratings && typeof bakery.ratings.overall === 'number') {
-      rating = bakery.ratings.overall;
-    }
-
-    // Always divide by 2 to convert from 10-scale to 5-scale
-    return rating.toFixed(1);
-  };
-
-  // Render a single Morning Light bakery card (preserves all data bindings + navigation)
-  // The first card image is usually the page's largest paint: load it first.
-  // Cards below the first row load lazily. (React 18 needs lowercase fetchpriority.)
-  const renderBakeryCard = (bakery, index) => (
-    <Link
-      to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`}
-      key={bakery.id}
-      className="cc-card"
-    >
-      <div className="cc-card-tile">
-        {bakery.imageUrl ? (
-          <img
-            src={bakery.imageUrl}
-            alt={bakery.name}
-            className="cc-card-img"
-            width={400}
-            height={152}
-            decoding="async"
-            loading={index < 3 ? 'eager' : 'lazy'}
-            fetchpriority={index === 0 ? 'high' : undefined}
-          />
-        ) : (
-          <div className="cc-card-ph" aria-hidden="true"></div>
-        )}
-      </div>
-      <div className="cc-card-body">
-        <h3 className="cc-card-name">{bakery.name}</h3>
-        <p className="cc-card-desc">{getBakeryDescription(bakery)}</p>
-        <div className="cc-card-ft">
-          <span className="cc-sc"><RatingStar fill="full" /> {getDisplayRating(bakery)}</span>
-          <span className="cc-card-rev">{bakery.review_count || 0} reviews</span>
-        </div>
-      </div>
-    </Link>
-  );
+  const { status, retry, board, pastry, choosePastry, leaders, bakeries, bakeryCount } = useHomeViewModel();
+  const name = pastry.name.toLowerCase();
+  const [winner] = leaders;
+  const rim = winner
+    ? `${winner.bakery?.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  ${areaOf(winner.bakery) || 'Copenhagen'}`
+    : `${pastry.name}  ✦  Copenhagen`;
 
   return (
-    <div className="container">
-      {/* Hero section with golden light-wash and search */}
-      <section className="cc-hero" aria-labelledby="cc-hero-h">
-        <div className="cc-hero-in">
-          <p className="cc-eyebrow">Copenhagen's bakery guide</p>
-          <h1 id="cc-hero-h">Find the <em>perfect</em> bakery morning</h1>
-          <p className="cc-hero-sub">
-            Browse Copenhagen's bakeries and pastries, rated out of 10,
-            so you always know what to bite into next.
-          </p>
+    <>
+      <section className="home-hero on-cobalt" aria-labelledby="home-title">
+        <div className="home-stage wrap">
+          <div className="home-ask">
+            <h1 id="home-title">Who bakes the best <span>{name}?</span></h1>
+            <div className="home-answer" aria-live="polite">
+              {status === 'loading' && (
+                <div aria-label="Loading scores"><div className="skeleton" /><div className="skeleton" /></div>
+              )}
+              {status === 'error' && (
+                <>
+                  <p>We couldn&apos;t reach the scores just now.</p>
+                  <button type="button" className="btn" onClick={retry}>Try again</button>
+                </>
+              )}
+              {status === 'ready' && leaders.length > 0 && (
+                <>
+                  <ol>
+                    {leaders.map((product) => (
+                      <li key={product.id}>
+                        <Link to={productPath(product.id)}>
+                          <Score value={ratingOf(product).value} />
+                          <strong>{product.bakery?.name}</strong>
+                          <span>{areaOf(product.bakery)}<br />{reviewText(ratingOf(product).count)}</span>
+                        </Link>
+                      </li>
+                    ))}
+                  </ol>
+                  <Link className="btn" to={pastry.path}>All {name} scores</Link>
+                </>
+              )}
+              {status === 'ready' && leaders.length === 0 && (
+                <>
+                  <p>Nobody has scored one yet. Had a good one lately? Your score is the first.</p>
+                  <RateButton>Rate a {name}</RateButton>
+                </>
+              )}
+            </div>
+          </div>
+          <Plate art={pastry.key} rim={rim} className="home-plate" />
         </div>
-
-        {/* Enhanced Faceted Search Component */}
-        <FacetedSearch onSearch={handleSearch} />
+        <div className="home-pick" role="group" aria-label="Choose a pastry">
+          {board.map((p) => (
+            <button key={p.key} type="button" aria-pressed={p.key === pastry.key} onClick={() => choosePastry(p.key)}>
+              <img src={PASTRY_ART[p.key]} alt="" width={54} height={54} />
+              {p.name}
+            </button>
+          ))}
+        </div>
       </section>
 
-      {/* Promotional card section - only show when not in search mode */}
-      {!hasSearched && (
-        <section className="cc-promo">
-          <div className="cc-promo-in">
-            <p className="cc-sec-lbl">Pastry rankings</p>
-            <h2>Discover your perfect pastry</h2>
-            <p className="cc-promo-txt">
-              Explore top-rated bakery creations tailored to your taste preferences
-              with our curated rankings.
-            </p>
-            <Link to="/product-categories" className="cc-btn">View rankings</Link>
-          </div>
-        </section>
-      )}
-
-      {/* Results section */}
-      <section className={`cc-results ${hasSearched ? 'search-active' : ''}`}>
-        {hasSearched ? (
+      <section className="section wrap" aria-labelledby="home-bakeries">
+        <div className="home-find">
+          <h2 id="home-bakeries">Or start with a bakery</h2>
+          <SearchPanel />
+        </div>
+        {status === 'loading' && <div className="home-rows">{[1, 2, 3, 4].map((i) => <div key={i} className="skeleton" />)}</div>}
+        {status === 'error' && <p>The bakery list didn&apos;t load. <button type="button" className="btn-link" onClick={retry}>Try again</button></p>}
+        {bakeries.length > 0 && (
           <>
-            <div className="cc-sec-hd">
-              <div>
-                <p className="cc-sec-lbl">Search results</p>
-                <h2>Bakeries matching your search</h2>
-                <p className="cc-results-count">
-                  Found {searchResults.length} bakeries matching your criteria
-                </p>
-              </div>
-
-              <button
-                className="cc-reset"
-                onClick={() => resetFilters()}
-              >
-                Reset filters
-              </button>
-            </div>
-
-            {isLoading ? (
-              <div className="loading-container">
-                <div className="loading-spinner"></div>
-                <p>Loading bakeries...</p>
-              </div>
-            ) : searchResults.length > 0 ? (
-              <div className="cc-grid">
-                {searchResults.map((bakery, i) => renderBakeryCard(bakery, i))}
-              </div>
-            ) : (
-              <div className="no-bakeries-message">
-              </div>
-            )}
-          </>
-        ) : (
-          /* Featured Bakeries Display (non-search) */
-          <>
-            <div className="cc-sec-hd">
-              <div>
-                <p className="cc-sec-lbl">Featured this week</p>
-                <h2>Copenhagen's coziest bakeries</h2>
-              </div>
-            </div>
-
-            {isLoading ? (
-              <div className="loading-container">
-                <div className="loading-spinner"></div>
-                <p>Loading bakeries...</p>
-              </div>
-            ) : topBakeries.length > 0 ? (
-              <>
-                <div className="cc-grid">
-                  {topBakeries.map((bakery, i) => renderBakeryCard(bakery, i))}
-                </div>
-
-                {/* View All Bakeries button */}
-                <div className="cc-view-all">
-                  <Link to="/bakery-rankings" className="cc-btn-outline">
-                    View all bakeries
-                  </Link>
-                </div>
-              </>
-            ) : null}
+            <ol className="row-list row-list--two home-rows">
+              {bakeries.map((bakery) => {
+                const { value, count } = ratingOf(bakery);
+                return (
+                  <li key={bakery.id}>
+                    <Link className="row" to={bakeryPath(bakery.name)}>
+                      <Score value={value} />
+                      <div>
+                        <h3>{bakery.name}</h3>
+                        <p>{[addressOf(bakery), areaOf(bakery)].filter(Boolean).join(', ')}</p>
+                        {(bakery.best || count > 0) && (
+                          <p>{[bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean).join('. ')}</p>
+                        )}
+                      </div>
+                    </Link>
+                  </li>
+                );
+              })}
+            </ol>
+            <Link className="btn btn-secondary" to="/bakery-rankings">
+              {bakeryCount > bakeries.length ? `See all ${bakeryCount} bakeries` : 'Browse by neighbourhood'}
+            </Link>
           </>
         )}
       </section>
-    </div>
+
+      <section className="home-rate" aria-labelledby="home-rate">
+        <img src={windowPhoto} alt="A cinnamon swirl, a cream bun and black coffee on a white windowsill" width={1100} height={1467} loading="lazy" />
+        <div>
+          <h2 id="home-rate">Had a good one this morning?</h2>
+          <p>Give it a score from 1 to 10. That is how the next person finds it.</p>
+          <RateButton />
+        </div>
+      </section>
+    </>
   );
 };
 

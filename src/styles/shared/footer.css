@@ -1,99 +1,10 @@
-/* Footer Styles (Morning Light) */
-/* Dark warm-brown footer, pinned to the fixed --brand-* tokens so it stays dark in
-   both light and dark themes (the --char token flips to a light color in dark). */
-.app-footer {
-  margin-top: auto;
-  width: 100%;
-  background: var(--brand-char);
-  color: color-mix(in oklab, var(--brand-glow) 75%, transparent);
-  padding: 3rem clamp(1rem, 4vw, 3rem) 2rem;
-}
-
-.cc-ft-grid {
-  display: grid;
-  grid-template-columns: 2fr 1fr 1fr;
-  gap: 2rem;
-  margin: 0 auto 2rem;
-  max-width: var(--container-width, 1180px);
-}
-
-.cc-ft-brand {
-  margin-bottom: 0.9rem;
-}
-
-/* The footer is always dark, so the wordmark stays light in both themes */
-.cc-ft-brand .cc-mark-line {
-  fill: var(--brand-glow);
-}
-
-.cc-ft-tag {
-  font-family: var(--font-body, 'Figtree', sans-serif);
-  font-size: 0.83rem;
-  opacity: 0.68;
-  line-height: 1.58;
-  max-width: 320px;
-  margin: 0;
-}
-
-.cc-ft-h {
-  font-family: var(--font-body, 'Figtree', sans-serif);
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--brand-saffron);
-  margin-bottom: 0.62rem;
-}
-
-.cc-ft-ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.36rem;
-  margin: 0;
-  padding: 0;
-}
-
-.cc-ft-ul a {
-  font-family: var(--font-body, 'Figtree', sans-serif);
-  font-size: 0.85rem;
-  color: color-mix(in oklab, var(--brand-glow) 75%, transparent);
-  text-decoration: none;
-  opacity: 1;
-  display: inline-flex;
-  align-items: center;
-  transition: opacity 0.18s ease;
-}
-
-.cc-ft-ul a:hover {
-  opacity: 1;
-}
-
-.cc-ft-icon {
-  width: 16px;
-  height: 16px;
-  margin-right: 8px;
-  vertical-align: middle;
-  object-fit: contain;
-}
-
-.cc-ft-bot {
-  border-top: 1px solid color-mix(in oklab, var(--brand-glow) 10%, transparent);
-  padding-top: 1.1rem;
-  font-size: 0.78rem;
-  opacity: 0.85;
-  max-width: var(--container-width, 1180px);
-  margin: 0 auto;
-}
-
-@media (max-width: 768px) {
-  .cc-ft-grid {
-    grid-template-columns: 1fr;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cc-ft-ul a {
-    transition: none;
-  }
-}
+.app-footer { background: var(--brand-ink); color: #D3DEFF; padding-block: 3.5rem 2rem; }
+.cc-ft-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1fr; gap: 2.5rem; }
+.cc-ft-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
+.cc-ft-grid p { max-width: 32ch; }
+.cc-ft-grid ul { list-style: none; }
+.app-footer a, .cc-ft-theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.app-footer a:hover, .cc-ft-theme:hover { text-decoration: underline; }
+.app-footer .cc-ft-bot { margin-top: 2.5rem; max-width: calc(var(--container-width) + 2 * var(--gutter)); font-size: 0.95rem; }
+@media (max-width: 900px) { .cc-ft-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; } .cc-ft-grid > div { grid-column: 1 / -1; } }
+@media (max-width: 480px) { .cc-ft-grid { grid-template-columns: 1fr; gap: 0.25rem; } .cc-ft-grid > div { margin-bottom: 1rem; } }

@@ -13,7 +13,7 @@
 .profile-header {
   display: flex;
   padding: 2rem;
-  background-color: var(--glow);
+  background-color: var(--panel);
   border-bottom: 1px solid var(--line);
   position: relative;
 }
@@ -22,8 +22,8 @@
   width: 100px;
   height: 100px;
   border-radius: 50%;
-  background: var(--saffron);
-  color: var(--on-saffron);
+  background: var(--custard);
+  color: var(--on-custard);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -44,18 +44,18 @@
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .profile-email {
   margin: 0 0 0.4rem 0;
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.9rem;
 }
 
 .profile-member-since {
   margin: 0;
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.82rem;
 }
 
@@ -76,18 +76,18 @@
   background: none;
   border: none;
   font-size: 1rem;
-  color: var(--olive);
+  color: var(--muted);
   cursor: pointer;
   position: relative;
   transition: color 0.3s ease;
 }
 
 .tab-button:hover {
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .tab-button.active {
-  color: var(--char);
+  color: var(--ink);
   font-weight: 600;
 }
 
@@ -98,7 +98,7 @@
   left: 0;
   right: 0;
   height: 3px;
-  background-color: var(--saffron);
+  background-color: var(--custard);
 }
 
 /* Profile Content */
@@ -112,7 +112,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--char);
+  color: var(--ink);
   margin-bottom: 1.5rem;
 }
 
@@ -128,7 +128,7 @@
   border-radius: var(--border-radius);
   padding: 1.5rem;
   box-shadow: var(--shadow);
-  border-left: 3px solid var(--saffron);
+  border-left: 3px solid var(--custard);
   transition: transform 0.3s ease, box-shadow 0.3s ease;
 }
 
@@ -149,12 +149,12 @@
   font-family: var(--font-display);
   font-size: 1.2rem;
   font-weight: 700;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .review-type-badge {
-  background-color: var(--saffron-tint);
-  color: var(--crust);
+  background-color: var(--custard-tint);
+  color: var(--cobalt);
   padding: 0.25rem 0.75rem;
   border-radius: var(--radius-pill);
   font-size: 0.78rem;
@@ -172,23 +172,23 @@
   font-family: var(--font-display);
   font-weight: 700;
   font-size: 1.1rem;
-  color: var(--crust);
+  color: var(--cobalt);
   font-variant-numeric: tabular-nums;
 }
 
 .stars {
-  color: var(--saffron-text);
+  color: var(--custard-text);
 }
 
 .review-date {
   margin-left: auto;
   font-size: 0.82rem;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .review-comment {
   margin: 0 0 1rem 0;
-  color: var(--char);
+  color: var(--ink);
   opacity: 0.85;
   line-height: 1.5;
 }
@@ -202,7 +202,7 @@
 .review-action-btn {
   background: none;
   border: none;
-  color: var(--crust);
+  color: var(--cobalt);
   font-size: 0.9rem;
   cursor: pointer;
   padding: 0.25rem;
@@ -243,19 +243,19 @@
   font-family: var(--font-display);
   font-size: 2rem;
   font-weight: 700;
-  color: var(--saffron-text);
+  color: var(--custard-text);
   margin-bottom: 0.5rem;
   font-variant-numeric: tabular-nums;
 }
 
 .stat-label {
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.85rem;
   font-weight: 500;
 }
 
 .additional-stats {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   border-radius: var(--border-radius);
   border: 1px solid var(--line);
   padding: 1.5rem;
@@ -265,7 +265,7 @@
 .additional-stats h3 {
   font-family: var(--font-display);
   font-weight: 700;
-  color: var(--char);
+  color: var(--ink);
   margin-bottom: 0.75rem;
 }
 
@@ -281,11 +281,11 @@
 .stat-row .stat-label {
   width: 140px;
   font-weight: 500;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .stat-detail {
-  color: var(--char);
+  color: var(--ink);
 }
 
 /* Placeholder image for any profile elements */
@@ -314,7 +314,7 @@
   font-size: 1.5rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .form-group {
@@ -325,7 +325,7 @@
   display: block;
   margin-bottom: 0.5rem;
   font-weight: 500;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .form-group input {
@@ -336,14 +336,14 @@
   border-radius: var(--border-radius);
   font-family: var(--font-body);
   font-size: 1rem;
-  color: var(--char);
+  color: var(--ink);
   background-color: var(--secondary-light);
 }
 
 .form-group input:focus {
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
-  border-color: var(--saffron);
+  border-color: var(--custard);
 }
 
 .form-actions {
@@ -367,18 +367,18 @@
   margin-block: 0.25rem 0;
   font-size: 0.875rem;
   font-weight: 500;
-  color: var(--honey-text, var(--char));
+  color: var(--custard-text, var(--ink));
 }
 
 .no-reviews {
   text-align: center;
   padding: 3rem;
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   border-radius: var(--border-radius);
   border: 1px solid var(--line);
 }
 
 .no-reviews p {
   margin-bottom: 1.5rem;
-  color: var(--olive);
+  color: var(--muted);
 }

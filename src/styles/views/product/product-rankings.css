@@ -16,7 +16,7 @@
   font-weight: 600;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  color: var(--olive);
+  color: var(--muted);
   margin-bottom: 0.4rem;
 }
 
@@ -26,12 +26,12 @@
   font-weight: 700;
   letter-spacing: -0.02em;
   margin-bottom: 10px;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-rankings-header p {
   font-size: 1.05rem;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .product-category-nav {
@@ -39,7 +39,7 @@
 }
 
 .product-back-link {
-  color: var(--crust);
+  color: var(--cobalt);
   text-decoration: none;
   font-weight: 600;
   font-size: 0.85rem;
@@ -62,25 +62,25 @@
 
 .product-nav-item {
   padding: 0.5rem 1.1rem;
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
   border: 1px solid var(--line);
   border-radius: var(--radius-pill);
   cursor: pointer;
   font-weight: 600;
   font-size: 0.85rem;
   transition: all 0.2s ease;
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 .product-nav-item:hover {
   background-color: var(--primary-light);
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-nav-item.product-active {
-  background-color: var(--saffron);
-  color: var(--on-saffron);
-  border-color: var(--saffron);
+  background-color: var(--custard);
+  color: var(--on-custard);
+  border-color: var(--custard);
 }
 
 /* Ranking Section */
@@ -98,7 +98,7 @@
   font-size: 1.8rem;
   font-weight: 700;
   letter-spacing: -0.02em;
-  color: var(--char);
+  color: var(--ink);
   position: relative;
   display: inline-block;
   padding-bottom: 10px;
@@ -113,7 +113,7 @@
   width: 80px;
   height: 3px;
   border-radius: 3px;
-  background-color: var(--saffron);
+  background-color: var(--custard);
 }
 
 /* Product Rankings Grid */
@@ -161,8 +161,8 @@
   width: 30px;
   height: 30px;
   border-radius: 50%;
-  background-color: var(--saffron);
-  color: var(--on-saffron);
+  background-color: var(--custard);
+  color: var(--on-custard);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -174,17 +174,17 @@
 /* Medal styling for top three */
 .product-ranking-card:nth-child(1) .product-rank-badge {
   background-color: var(--gold);
-  color: var(--on-saffron);
+  color: var(--on-custard);
 }
 
 .product-ranking-card:nth-child(2) .product-rank-badge {
   background-color: var(--silver);
-  color: var(--on-saffron);
+  color: var(--on-custard);
 }
 
 .product-ranking-card:nth-child(3) .product-rank-badge {
   background-color: var(--bronze);
-  color: var(--on-saffron);
+  color: var(--on-custard);
 }
 
 .product-ranking-card:nth-child(1) {
@@ -210,7 +210,7 @@
   font-size: 1.2rem;
   font-weight: 700;
   margin: 0 0 5px 0;
-  color: var(--char);
+  color: var(--ink);
 }
 
 .product-bakery-info {
@@ -218,11 +218,11 @@
   gap: 8px;
   align-items: center;
   font-size: 0.85rem;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .product-bakery-name {
-  color: var(--crust);
+  color: var(--cobalt);
   text-decoration: none;
   font-weight: 600;
   cursor: pointer;
@@ -233,7 +233,7 @@
 }
 
 .product-postal {
-  color: var(--olive);
+  color: var(--muted);
   font-size: 0.82rem;
 }
 
@@ -250,12 +250,12 @@
   letter-spacing: 0.08em;
   text-transform: uppercase;
   margin-bottom: 5px;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .product-review-text {
   font-size: 0.9rem;
-  color: var(--char);
+  color: var(--ink);
   opacity: 0.82;
   margin: 0;
   line-height: 1.5;
@@ -283,13 +283,13 @@
   font-family: var(--font-display);
   font-size: 1.8rem;
   font-weight: 700;
-  color: var(--saffron-text);
+  color: var(--custard-text);
   font-variant-numeric: tabular-nums;
 }
 
 .product-review-count {
   font-size: 0.78rem;
-  color: var(--olive);
+  color: var(--muted);
   margin-top: 5px;
 }
 
@@ -297,7 +297,7 @@
 .product-loading-indicator {
   text-align: center;
   padding: 30px;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .product-error-container {
@@ -335,12 +335,12 @@
 }
 
 .product-btn-primary {
-  background-color: var(--saffron);
-  color: var(--on-saffron);
+  background-color: var(--custard);
+  color: var(--on-custard);
 }
 
 .product-btn-primary:hover {
-  background-color: var(--saffron-hover);
-  color: var(--on-saffron);
+  background-color: var(--custard-hover);
+  color: var(--on-custard);
   transform: translateY(-1px);
 }

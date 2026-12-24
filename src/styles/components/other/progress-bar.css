@@ -20,11 +20,11 @@
 .progress-bar-wrapper {
   position: relative;
   height: 10px;
-  background-color: var(--saffron-track);
+  background-color: var(--custard-track);
   border-radius: var(--radius-pill);
   overflow: visible; /* Allow step indicators to be visible outside the bar */
   margin: 30px 0 50px;
-  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--brand-char) 8%, transparent);
+  box-shadow: inset 0 1px 2px color-mix(in oklab, var(--brand-ink) 8%, transparent);
 }
 
 .progress-bar-fill {
@@ -32,7 +32,7 @@
   top: 0;
   left: 0;
   height: 100%;
-  background: linear-gradient(90deg, var(--saffron), var(--crust));
+  background: linear-gradient(90deg, var(--custard), var(--cobalt));
   border-radius: var(--radius-pill);
   transition: width 0.5s ease-in-out;
 }
@@ -60,7 +60,7 @@
 .step-dot {
   width: 16px;
   height: 16px;
-  background-color: var(--saffron-glow);
+  background-color: var(--custard-glow);
   border-radius: 50%;
   transition: all 0.3s ease;
   position: relative;
@@ -69,12 +69,12 @@
 
 /* Active step styling */
 .step-indicator.active .step-dot {
-  background-color: var(--saffron);
+  background-color: var(--custard);
 }
 
 /* Current step styling */
 .step-indicator.current .step-dot {
-  box-shadow: 0 0 0 4px var(--saffron-glow);
+  box-shadow: 0 0 0 4px var(--custard-glow);
   transform: scale(1.1);
 }
 
@@ -92,18 +92,6 @@
 }
 
 .step-indicator.active .step-label {
-  color: var(--char);
+  color: var(--ink);
   font-weight: 600;
-}
-
-/* Fix spacing for app content */
-.app-content {
-  padding-top: 20px;
-  position: relative;
-  z-index: 1;
-}
-
-/* Make sure the card has proper spacing */
-.card {
-  margin-top: 20px;
 }

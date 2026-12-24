@@ -10,8 +10,7 @@ import BakeryProfile from './views/BakeryProfile';
 import NeighbourhoodBakeries from './views/NeighbourhoodBakeries';
 import ProductProfile from './views/ProductProfile';
 import Admin from './views/AdminDashboard';
-import BookTab from './components/BookTab';
-import CookieBanner from './components/CookieBanner'; 
+import CookieBanner from './components/CookieBanner';
 import RecoveryLinkRedirect from './components/RecoveryLinkRedirect';
 
 // Lazy load views for code splitting and performance
@@ -27,7 +26,8 @@ const BakeryRankings = lazy(() => import('./views/BakeryRankings'));
 const ProductRankings = lazy(() => import('./views/ProductRankings'));
 const ProductCategorySelection = lazy(() => import('./views/ProductCategorySelection'));
 const UserProfile = lazy(() => import('./views/UserProfile'));
-const PrivacyPolicy = lazy(() => import('./views/PrivacyPolicy')); // Import PrivacyPolicy
+const PrivacyPolicy = lazy(() => import('./views/PrivacyPolicy'));
+const PhotoCredits = lazy(() => import('./views/PhotoCredits'));
 
 // Import CSS
 import './styles/main.css';
@@ -50,8 +50,7 @@ function App() {
               <RecoveryLinkRedirect />
               <a className="skip-link" href="#main-content">Skip to main content</a>
               <NavBar />
-              <BookTab />
-              <CookieBanner /> {/* Add CookieBanner component */}
+              <CookieBanner />
 
               <div className="content-section">
                 <main className="app-content" id="main-content" tabIndex={-1}>
@@ -73,7 +72,8 @@ function App() {
                       <Route path="/bakery/:bakeryName" element={<BakeryProfile />} />
                       <Route path="/bakeries-in/:slug" element={<NeighbourhoodBakeries />} />
                       <Route path="/product/:productId" element={<ProductProfile />} />
-                      <Route path="/privacy-policy" element={<PrivacyPolicy />} /> {/* Add PrivacyPolicy route */}
+                      <Route path="/privacy-policy" element={<PrivacyPolicy />} />
+                      <Route path="/photo-credits" element={<PhotoCredits />} />
                       <Route path="/admin-dashboard/*" element={<AuthGuard><Admin /></AuthGuard>} />
                     </Routes>
                   </Suspense>

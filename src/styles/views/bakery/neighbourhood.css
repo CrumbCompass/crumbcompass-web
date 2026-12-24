@@ -21,7 +21,7 @@
 .breadcrumb > ol > li + li::before {
   content: "/" / "";
   margin-inline-end: 0.4rem;
-  color: var(--olive);
+  color: var(--muted);
 }
 
 .breadcrumb a {
@@ -61,7 +61,7 @@
 }
 
 .neighbourhood-list .bakery-card:nth-child(1) .bakery-rank {
-  background-color: var(--saffron);
+  background-color: var(--custard);
 }
 
 .neighbourhood-list > li:nth-child(1) > .bakery-card {

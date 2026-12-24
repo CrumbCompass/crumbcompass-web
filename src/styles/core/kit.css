@@ -1,0 +1,95 @@
+/* Shared building blocks. Views use these before writing their own CSS.
+
+   PageHead    cobalt band with title and a cropped plate   components/PageHead.jsx
+   Plate       the porcelain plate that is also a compass   components/Plate.jsx
+   Score       a score out of 10, or "Not rated yet"        components/Score.jsx
+   .row-list   ruled ranking list                           .chips  filter buttons
+   .tabs       tab bar                                      .panel  bordered block
+   .empty      nothing here yet                             .skeleton  loading rows */
+
+/* Plate */
+.plate { position: relative; aspect-ratio: 1; width: 100%; }
+.plate svg { width: 100%; height: 100%; }
+.plate text { font-family: var(--font-display); font-variant-numeric: lining-nums; }
+.plate img { position: absolute; inset: 0; margin: auto; width: 56%; height: 56%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(20 35 82 / 0.34)); }
+.plate svg { animation: plate-turn 0.7s var(--ease-out); }
+.plate img { animation: plate-drop 0.45s var(--ease-out); }
+
+/* Page head */
+.page-head { background: var(--brand-cobalt); color: #fff; overflow: clip; }
+.page-head .wrap { position: relative; padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.5rem, 5vw, 4.5rem); }
+.page-head h1 { color: #fff; max-width: 16ch; }
+.page-head p { margin-top: 1rem; max-width: 46ch; font-size: 1.15rem; color: #E4EBFF; }
+.page-head a { color: #fff; }
+.page-head a.btn { color: var(--on-custard); }
+.page-head-body { position: relative; z-index: 1; }
+.page-head--plate .page-head-body { padding-right: clamp(0rem, 34vw, 30rem); }
+.page-head .plate { position: absolute; width: clamp(300px, 40vw, 540px); right: calc(var(--gutter) * -0.5); top: 50%; translate: 0 -50%; }
+.page-head-back { display: inline-block; margin-bottom: 1.1rem; font-weight: 600; }
+@media (max-width: 760px) {
+  .page-head--plate .page-head-body { padding-right: 32vw; }
+  .page-head .plate { width: 74vw; right: -40vw; }
+}
+
+/* Score */
+.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2rem; line-height: 1; color: var(--cobalt); white-space: nowrap; }
+.score--lg { font-size: clamp(3.25rem, 6vw, 5rem); }
+.score--none { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: normal; }
+.on-cobalt .score { color: var(--brand-custard); }
+.on-cobalt .score--none { color: #D3DEFF; }
+
+/* Ruled list: score or rank, then name and facts, then an optional picture */
+.row-list { list-style: none; }
+.row-list > li { border-top: 2px solid var(--line-strong); }
+.row-list > li:last-child { border-bottom: 2px solid var(--line-strong); }
+.row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 0.25rem 1.25rem; align-items: center; padding: 1.25rem 0; color: inherit; text-decoration: none; }
+.row h2, .row h3 { font-family: var(--font-body); font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.row p { color: var(--muted); }
+a.row:hover h2, a.row:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+.row img { width: 84px; height: 84px; object-fit: contain; transition: rotate 0.25s var(--ease-out); }
+a.row:hover img { rotate: 10deg; }
+.row-list--two { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
+.row-list--two > li:last-child { border-bottom: 0; }
+@media (max-width: 760px) {
+  .row { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.25rem 0.9rem; }
+  .row h2, .row h3 { font-size: 1.2rem; }
+  .row img { width: 60px; height: 60px; }
+  .row-list--two { grid-template-columns: 1fr; }
+}
+
+/* Chips: single-choice filters. Use aria-pressed. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1.05rem; border: 1.5px solid var(--custard-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
+.chip:hover { border-color: var(--cobalt); background: var(--custard-tint); }
+.chip:active { scale: 0.97; }
+.chip[aria-pressed="true"], .chip[aria-current] { background: var(--brand-cobalt); border-color: var(--brand-cobalt); color: #fff; }
+
+/* Tabs. Use role="tab" and aria-selected. */
+.tabs { display: flex; gap: 1.75rem; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; min-height: 48px; padding: 0.5rem 0; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--cobalt); }
+
+.panel { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--border-radius); padding: clamp(1.25rem, 2.5vw, 2rem); }
+
+.empty { padding: clamp(2rem, 5vw, 3.5rem) 0; max-width: 34rem; }
+.empty h2, .empty h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: -0.015em; }
+.empty p { margin: 0.6rem 0 1.4rem; color: var(--muted); }
+
+.skeleton { border-radius: 8px; background: linear-gradient(90deg, var(--tint) 30%, color-mix(in oklab, var(--tint), var(--panel) 60%) 50%, var(--tint) 70%) 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+.loading-container { display: grid; place-items: center; gap: 1rem; min-height: 60dvh; color: var(--muted); }
+.loading-spinner { width: 44px; aspect-ratio: 1; border-radius: 50%; border: 4px dashed var(--cobalt); animation: spin 2.4s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+
+.credit { padding: 1.1rem 0; }
+.credit h2 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Reviews: <ul class="row-list"> of components/ReviewItem.jsx */
+.review-item { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem; padding: 1.4rem 0; }
+.review-item h3 { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+.review-item-text { max-width: 65ch; overflow-wrap: anywhere; }
+.review-item-meta { margin-top: 0.4rem; color: var(--muted); font-size: 0.97rem; }
+.review-item dl { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.97rem; }
+.review-item dl div { display: flex; gap: 0.4rem; }
+.review-item dd { color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) { .review-item { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.25rem 0.9rem; } }

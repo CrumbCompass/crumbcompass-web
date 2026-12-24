@@ -50,11 +50,11 @@
 
 /* Optional: Show a subtle indicator on hover */
 .left-zone:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
 }
 
 .right-zone:hover {
-  background-color: var(--saffron-tint);
+  background-color: var(--custard-tint);
 }
 
 /* The star inside each click target (see star styles in cookie-display.css) */
@@ -72,7 +72,7 @@
   font-weight: 700;
   font-size: 0.9rem;
   font-variant-numeric: tabular-nums;
-  color: var(--crust);
+  color: var(--cobalt);
 }
 
 /* Disabled state */

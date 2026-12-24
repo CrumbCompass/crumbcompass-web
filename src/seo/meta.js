@@ -108,6 +108,7 @@ const STATIC_PAGES = {
     title: 'Privacy policy',
     description: 'How CRUMB. COMPASS collects, uses and protects your data.',
   },
+  '/photo-credits': { title: 'Photo credits', noindex: true },
   '/login': { title: 'Log in', noindex: true },
   '/signup': { title: 'Sign up', noindex: true },
   '/forgot-password': { title: 'Reset your password', noindex: true },

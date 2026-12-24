@@ -39,9 +39,9 @@
 }
 
 .signup-form .form-group input:focus {
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
-  border-color: var(--saffron);
+  border-color: var(--custard);
   box-shadow: var(--focus-halo);
 }
 
@@ -71,14 +71,14 @@
 }
 
 .login-link a {
-  color: var(--crust);
+  color: var(--cobalt);
   font-weight: 600;
   text-decoration: none;
   transition: color 0.18s ease;
 }
 
 .login-link a:hover {
-  color: var(--saffron-text);
+  color: var(--custard-text);
   text-decoration: underline;
 }
 

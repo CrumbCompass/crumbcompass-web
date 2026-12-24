@@ -13,16 +13,16 @@
   justify-content: center;
   align-items: stretch;
   background: var(--surface);
-  border: 1.5px solid var(--saffron-border);
+  border: 1.5px solid var(--custard-border);
   padding: 0.9rem;
   border-radius: 20px;
-  box-shadow: 0 4px 28px var(--saffron-track), 0 1px 4px color-mix(in oklab, var(--brand-char) 7%, transparent);
+  box-shadow: 0 4px 28px var(--custard-track), 0 1px 4px color-mix(in oklab, var(--brand-ink) 7%, transparent);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .search-dropdown-form:focus-within {
-  border-color: var(--saffron);
-  box-shadow: var(--focus-halo), 0 6px 30px var(--saffron-glow);
+  border-color: var(--custard);
+  box-shadow: var(--focus-halo), 0 6px 30px var(--custard-glow);
 }
 
 .search-type-selector,
@@ -42,10 +42,10 @@
   padding: 0.75rem 2.2rem 0.75rem 0.95rem;
   border-radius: 12px;
   border: 1.5px solid var(--line);
-  background-color: var(--glow);
+  background-color: var(--panel);
   font-family: var(--font-body);
   font-size: 0.9rem;
-  color: var(--char);
+  color: var(--ink);
   -webkit-appearance: none;
   -moz-appearance: none;
   appearance: none;
@@ -58,13 +58,13 @@
 }
 
 .search-dropdown:hover {
-  border-color: var(--saffron);
+  border-color: var(--custard);
 }
 
 .search-dropdown:focus {
-  outline: 2px solid var(--crust);
+  outline: 2px solid var(--cobalt);
   outline-offset: 1px;
-  border-color: var(--saffron);
+  border-color: var(--custard);
   box-shadow: var(--focus-halo);
 }
 
@@ -73,21 +73,21 @@
   align-items: center;
   justify-content: center;
   padding: 0.75rem 1.6rem;
-  background: var(--saffron);
-  color: var(--on-saffron);
+  background: var(--custard);
+  color: var(--on-custard);
   border: none;
   border-radius: var(--radius-pill);
   font-weight: 700;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease;
   min-width: 120px;
-  box-shadow: 0 4px 16px var(--saffron-glow);
+  box-shadow: 0 4px 16px var(--custard-glow);
 }
 
 .search-button:hover {
-  background: var(--saffron-hover);
+  background: var(--custard-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px var(--saffron-glow);
+  box-shadow: 0 8px 22px var(--custard-glow);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -1,5 +1,5 @@
 /* Rating stars: the brand four-point compass star (RatingStar.jsx).
-   Filled stars are Saffron with a --saffron-text outline, so the shape keeps
+   Filled stars are Saffron with a --custard-text outline, so the shape keeps
    3:1 contrast on Wheat; empty stars are an Olive outline. */
 .cc-star {
   position: relative;
@@ -14,14 +14,14 @@
 
 .cc-star--full svg,
 .cc-star .cc-star-half {
-  fill: var(--saffron);
-  stroke: var(--saffron-text);
+  fill: var(--custard);
+  stroke: var(--custard-text);
 }
 
 .cc-star--empty svg,
 .cc-star--half svg {
   fill: transparent;
-  stroke: var(--olive);
+  stroke: var(--muted);
 }
 
 .cc-star .cc-star-half {
@@ -59,7 +59,7 @@
   font-weight: 700;
   font-size: 1.2rem;
   font-variant-numeric: tabular-nums;
-  color: var(--crust);
+  color: var(--cobalt);
   margin-right: 5px;
 }
 
@@ -83,7 +83,7 @@
   font-weight: 700;
   font-variant-numeric: tabular-nums;
   letter-spacing: -0.02em;
-  color: var(--saffron-text);
+  color: var(--custard-text);
   margin-bottom: 5px;
 }
 

@@ -1,4 +1,5 @@
 import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
 
 // Modal built on the native <dialog> element, opened with showModal().
@@ -28,7 +29,8 @@ const Modal = ({ isOpen, onClose, title, children }) => {
     if (e.target === dialogRef.current) onClose();
   };
 
-  return (
+  // Rendered on <body> so the colours of the opener's section don't leak in
+  return createPortal(
     <dialog
       ref={dialogRef}
       className="modal"
@@ -47,7 +49,8 @@ const Modal = ({ isOpen, onClose, title, children }) => {
           <div className="modal-body">{children}</div>
         </div>
       )}
-    </dialog>
+    </dialog>,
+    document.body
   );
 };
 

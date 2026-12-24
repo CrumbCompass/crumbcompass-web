@@ -1,0 +1,96 @@
+// Everything the site can be searched and ranked by, as plain functions.
+// The API returns flat lists; these join them.
+
+import { bakeryPath, productPath, ratingOf } from '../seo/meta.js';
+import { NEIGHBOURHOODS, neighbourhoodOf, neighbourhoodPath } from '../seo/neighbourhoods.js';
+
+// The six pastries we have pictures of, in the order the homepage shows them.
+export const PASTRIES = [
+  { key: 'snegle', name: 'Kanelsnegl', words: ['snegl', 'cinnamon', 'kanel', 'swirl'] },
+  { key: 'cardamom', name: 'Cardamom bun', words: ['cardamom', 'kardemomme'] },
+  { key: 'croissant', name: 'Croissant', words: ['croissant'] },
+  { key: 'spandauer', name: 'Spandauer', words: ['spandauer'] },
+  { key: 'sourdough', name: 'Sourdough', words: ['sourdough', 'surdej'] },
+  { key: 'rye', name: 'Rugbrød', words: ['rye', 'rugbrod'] },
+];
+
+// "Østerbro" matches "osterbro", "Rugbrød" matches "rugbrod"
+export const fold = (text) =>
+  String(text ?? '')
+    .toLowerCase()
+    .replace(/ø/g, 'o')
+    .replace(/æ/g, 'ae')
+    .replace(/å/g, 'a')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .trim();
+
+// Which picture fits this product or subcategory name; null when none does.
+export const pastryKeyOf = (...names) => {
+  const text = fold(names.filter(Boolean).join(' '));
+  return PASTRIES.find((p) => p.words.some((word) => text.includes(word)))?.key ?? null;
+};
+
+// Highest score first, more reviews first on a tie, unrated last, then by name.
+export const byScore = (a, b) => {
+  const [x, y] = [ratingOf(a), ratingOf(b)];
+  return (y.value ?? 0) - (x.value ?? 0) || y.count - x.count || String(a.name).localeCompare(String(b.name), 'da');
+};
+
+export const buildCatalogue = ({ bakeries = [], products = [], categories = [] }) => {
+  const bakeryById = new Map(bakeries.map((b) => [b.id, b]));
+  const subById = new Map(categories.flatMap((c) => (c.subcategories ?? []).map((s) => [s.id, s])));
+  const joined = products
+    .map((p) => ({
+      ...p,
+      bakery: bakeryById.get(p.bakeryId) ?? null,
+      subcategory: subById.get(p.subcategoryId) ?? null,
+      art: pastryKeyOf(p.name, subById.get(p.subcategoryId)?.name),
+    }))
+    .sort(byScore);
+  return { bakeries: [...bakeries].sort(byScore), products: joined, categories };
+};
+
+// One entry per pictured pastry: who has it, best first, and where the full ranking lives.
+export const pastryBoard = ({ products, categories }) =>
+  PASTRIES.map((pastry) => {
+    const sub = categories
+      .flatMap((c) => (c.subcategories ?? []).map((s) => ({ ...s, categoryId: s.categoryId ?? c.id })))
+      .find((s) => pastryKeyOf(s.name) === pastry.key);
+    return {
+      ...pastry,
+      products: products.filter((p) => p.art === pastry.key),
+      path: sub ? `/product-rankings/${sub.categoryId}/${sub.id}` : '/product-categories',
+    };
+  });
+
+export const addressOf = (bakery) =>
+  [bakery?.streetName, bakery?.streetNumber].filter(Boolean).join(' ');
+
+export const areaOf = (bakery) => neighbourhoodOf(bakery?.zipCode).short;
+
+// The best rated product of a bakery, or null while nothing there has a score.
+export const bestAt = (bakery, products) =>
+  products.find((p) => p.bakeryId === bakery.id && ratingOf(p).value !== null) ?? null;
+
+export const searchCatalogue = (query, { bakeries, products }, limit = 5) => {
+  const words = fold(query).split(/\s+/).filter(Boolean);
+  if (!words.length) return { bakeries: [], products: [], areas: [] };
+  const has = (...parts) => {
+    const text = fold(parts.filter(Boolean).join(' '));
+    return words.every((word) => text.includes(word));
+  };
+  return {
+    products: products
+      .filter((p) => has(p.name, p.subcategory?.name, p.bakery?.name, areaOf(p.bakery)))
+      .slice(0, limit)
+      .map((p) => ({ ...p, path: productPath(p.id) })),
+    bakeries: bakeries
+      .filter((b) => has(b.name, addressOf(b), b.zipCode, areaOf(b)))
+      .slice(0, limit)
+      .map((b) => ({ ...b, path: bakeryPath(b.name) })),
+    areas: NEIGHBOURHOODS.filter((n) => has(n.name, n.postal) && bakeries.some((b) => neighbourhoodOf(b.zipCode) === n))
+      .slice(0, 3)
+      .map((n) => ({ ...n, path: neighbourhoodPath(n) })),
+  };
+};
