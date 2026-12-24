@@ -1,164 +1,77 @@
-import { Link } from 'react-router-dom';
-import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewModel';
-import SearchDropdown from '../components/SearchDropdown';
-import Button from '../components/Button';
-import RatingStar from '../components/RatingStar';
-import { useDocumentMeta } from '../seo/useDocumentMeta';
+import BakeryAreas from '../components/BakeryAreas';
+import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
+import PageHead from '../components/PageHead';
+import RateButton from '../components/RateButton';
+import { BAKERY_SORTS } from '../models/BakeryList';
 import { staticPageMeta } from '../seo/meta';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewModel';
 
 const BakeryRankings = () => {
   useDocumentMeta(staticPageMeta('/bakery-rankings'));
-  const {
-    bakeries,
-    totalBakeries,
-    loading,
-    error,
-    handleSearch,
-    hasMore,
-    loadMore
-  } = useBakeryRankingsViewModel();
-
-  const filterOptions = {
-    bakeries: [
-      {
-        name: 'zipCode',
-        label: 'Postal code',
-        options: [
-          { value: '', label: 'All Postal Codes' },
-          { value: '1000-1499', label: '1000-1499 - Copenhagen K (City Center)' },
-          { value: '1500-1799', label: '1500-1799 - Copenhagen V (Vesterbro)' },
-          { value: '1800-1999', label: '1800-1999 - Frederiksberg C' },
-          { value: '2000-2099', label: '2000-2099 - Frederiksberg' },
-          { value: '2100-2199', label: '2100-2199 - Copenhagen Ø (Østerbro)' },
-          { value: '2200-2299', label: '2200-2299 - Copenhagen N (Nørrebro)' },
-          { value: '2300-2399', label: '2300-2399 - Copenhagen S (Amager)' },
-          { value: '2400-2499', label: '2400-2499 - Copenhagen NV (Nordvest)' },
-          { value: '2500-2599', label: '2500-2599 - Valby' },
-          { value: '2600-2699', label: '2600-2699 - Glostrup' },
-          { value: '2700-2799', label: '2700-2799 - Brønshøj' },
-          { value: '2800-2899', label: '2800-2899 - Lyngby' },
-          { value: '2900-2999', label: '2900-2999 - Hellerup' }
-        ]
-      },
-      {
-        name: 'rating',
-        label: 'Minimum rating',
-        options: [
-          { value: '', label: 'All Ratings' },
-          { value: '9', label: '9+ out of 10' },
-          { value: '8', label: '8+ out of 10' },
-          { value: '7', label: '7+ out of 10' },
-          { value: '6', label: '6+ out of 10' }
-        ]
-      }
-    ]
-  };
-
-  // Ratings are shown out of 10, as everywhere on the site (the filter above uses the same scale)
-  const getBakeryRating = (bakery) => {
-    // Get the bakery's average rating from different possible sources
-    let rating = 0;
-    
-    if (typeof bakery.average_rating === 'number') {
-      rating = bakery.average_rating;
-    } else if (bakery.ratings && typeof bakery.ratings.overall === 'number') {
-      rating = bakery.ratings.overall;
-    }
-    
-    return rating.toFixed(1);
-  };
-
-  // Format bakery name for URL
-  const formatBakeryNameForUrl = (name) => {
-    return name.toLowerCase().replace(/\s+/g, '-');
-  };
-
-  // Get a simple bakery description
-  const getBakeryDescription = (bakery) => {
-    if (bakery.description) return bakery.description;
-    return `A wonderful bakery in Copenhagen located at ${bakery.streetName || 'an unknown street'}`;
-  };
+  const { status, retry, bakeries, total, top, areas, area, sort, chooseArea, chooseSort } = useBakeryRankingsViewModel();
 
   return (
-    <div className="container">
-      <div className="rankings-header">
-        <p className="rankings-eyebrow">Copenhagen's bakery guide</p>
-        <h1>Top Bakeries in Copenhagen</h1>
-        <p>Discover the best bakeries based on user reviews and ratings</p>
-      </div>
-      
-      {/* Modified SearchDropdown to hide product search option */}
-      <SearchDropdown 
-        onSearch={handleSearch}
-        filterOptions={filterOptions}
-        hideSwitcher={true} // Add a prop to hide the search type switcher
-        defaultType="bakeries" // Always set to bakeries
-      />
+    <>
+      <PageHead title="Best bakeries in Copenhagen" plate={{ art: top?.art, rim: `${top?.name ?? 'Bakeries'}  ✦  Copenhagen` }}>
+        <p>Scored from 1 to 10 by the people who eat there.</p>
+      </PageHead>
 
-      <div className="bakery-rankings">
-        {loading && bakeries.length === 0 ? (
-          <div className="loading">Loading bakeries...</div>
-        ) : error ? (
-          <div className="error-message">{error}</div>
-        ) : bakeries.length === 0 ? (
-          <div className="no-results">No bakeries found matching your criteria.</div>
-        ) : (
+      <div className="wrap section--tight">
+        {status === 'loading' && <BakeryRowsLoading />}
+        {status === 'error' && (
+          <div className="empty" role="alert">
+            <h2>The bakeries didn&apos;t load</h2>
+            <p>We couldn&apos;t reach the list just now.</p>
+            <button type="button" className="btn" onClick={retry}>Try again</button>
+          </div>
+        )}
+        {status === 'ready' && total === 0 && (
+          <div className="empty">
+            <h2>No bakeries yet</h2>
+            <p>The list is empty. Come back soon.</p>
+          </div>
+        )}
+        {status === 'ready' && total > 0 && (
           <>
-            <div className="bakery-count-info">
-              Showing {bakeries.length} of {totalBakeries} bakeries
+            <div className="bakery-tools">
+              <div className="chips" role="group" aria-label="Neighbourhood">
+                <button type="button" className="chip" aria-pressed={!area} onClick={() => chooseArea(null)}>All</button>
+                {areas.map(({ slug, name }) => (
+                  <button key={slug} type="button" className="chip" aria-pressed={slug === area?.slug} onClick={() => chooseArea(slug)}>{name}</button>
+                ))}
+              </div>
+              <label className="bakery-sort">
+                Sort by
+                <select value={sort} onChange={(e) => chooseSort(e.target.value)}>
+                  {BAKERY_SORTS.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+                </select>
+              </label>
             </div>
-            
-            <div className="bakery-list">
-              {bakeries.map((bakery, index) => (
-                <Link 
-                  to={`/bakery/${encodeURIComponent(formatBakeryNameForUrl(bakery.name))}`} 
-                  className="bakery-card" 
-                  key={bakery.id}
-                >
-                  <div className="bakery-rank">{index + 1}</div>
-                  <div className="bakery-image">
-                    <div className="placeholder-image">
-                      {bakery.name}
-                      {bakery.average_rating >= 9.4 && (
-                        <div className="top-review-badge">TOP REVIEW</div>
-                      )}
-                    </div>
-                  </div>
-                  <div className="bakery-details">
-                    <h2>{bakery.name}</h2>
-                    <p className="bakery-location">
-                      {bakery.streetName ? `${bakery.streetName} ${bakery.streetNumber || ''}` : ''} 
-                      {bakery.zipCode ? `${bakery.streetName ? ', ' : ''}${bakery.zipCode} Copenhagen` : ''}
-                    </p>
-                    <p className="bakery-description">
-                      {getBakeryDescription(bakery)}
-                    </p>
-                    <div className="bakery-rating">
-                      <span className="rating-value">{getBakeryRating(bakery)}</span>
-                      <RatingStar fill="full" />
-                      <span className="review-count">({bakery.review_count || 0} reviews)</span>
-                    </div>
-                  </div>
-                </Link>
-              ))}
-            </div>
-            
-            {hasMore && (
-              <div className="load-more-container">
-                <Button 
-                  onClick={loadMore} 
-                  disabled={loading}
-                  variant="secondary"
-                  className="load-more-button"
-                >
-                  {loading ? 'Loading...' : 'Load More Bakeries'}
-                </Button>
+            <p className="bakery-count" role="status">
+              {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}
+            </p>
+            {bakeries.length > 0 ? (
+              <BakeryRows bakeries={bakeries} />
+            ) : (
+              <div className="empty">
+                <h2>Nothing in {area.name} yet</h2>
+                <p>Try another neighbourhood, or see them all.</p>
+                <button type="button" className="btn" onClick={() => chooseArea(null)}>Show all bakeries</button>
               </div>
             )}
+            <div className="bakery-after">
+              <BakeryAreas title="By neighbourhood" areas={areas} />
+              <div>
+                <h2>Know one of these?</h2>
+                <p>Your score helps the next person choose.</p>
+                <RateButton type="bakery">Rate a bakery</RateButton>
+              </div>
+            </div>
           </>
         )}
       </div>
-    </div>
+    </>
   );
 };
 
