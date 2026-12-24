@@ -6,7 +6,7 @@ const ReviewItem = ({ rating, title = null, meta = '', text = '', details = [], 
   const scored = details.filter(([, value]) => value > 0);
   return (
     <li className="review-item">
-      <Score value={rating} />
+      <Score value={rating} digits={0} />
       <div>
         {title && <h3>{title}</h3>}
         {text && <p className="review-item-text">{text}</p>}
