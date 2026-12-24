@@ -5,6 +5,7 @@ import reviewService from '../services/reviewService';
 import { useNotification } from '../store/NotificationContext';
 import { useUser } from '../store/UserContext';
 import { User } from '../models/User';
+import { scoresChanged, useScoresVersion } from './scoresVersion';
 
 const PAGE = 10;
 
@@ -37,6 +38,8 @@ export const useUserProfileViewModel = () => {
     if (!isLoading && !currentUser && !isLeaving.current) navigate('/login', { replace: true });
   }, [isLoading, currentUser, navigate]);
 
+  const version = useScoresVersion();
+
   const load = useCallback(async () => {
     try {
       const [recent, totals] = await Promise.all([
@@ -53,7 +56,7 @@ export const useUserProfileViewModel = () => {
 
   useEffect(() => {
     if (userId) load();
-  }, [userId, load]);
+  }, [userId, load, version]);
 
   const openEdit = () => {
     setFormError(null);
@@ -92,10 +95,9 @@ export const useUserProfileViewModel = () => {
     setIsDeleting(true);
     try {
       await reviewService.deleteReview(toDelete.id, toDelete.type);
-      apiClient.clearCache(); // the scores in the cached lists are old now
+      scoresChanged(); // also reloads this page
       setToDelete(null);
       showSuccess('Your review is deleted.');
-      await load();
     } catch (error) {
       setDeleteError(`Could not delete your review: ${error.message}`);
     } finally {

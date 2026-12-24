@@ -121,7 +121,7 @@ const ProductProfile = () => {
         )}
         <p className="pastry-score">
           <Score value={scores.value} large />
-          {scores.count > 0 && <span>out of 10, from {reviewText(scores.count)}</span>}
+          {scores.count > 0 && <span><span aria-hidden="true">out of 10, </span>from {reviewText(scores.count)}</span>}
         </p>
         <div className="pastry-actions"><RateButton item={product}>Rate this pastry</RateButton></div>
       </PageHead>

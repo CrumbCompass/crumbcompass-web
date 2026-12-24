@@ -6,6 +6,7 @@ import { findBakery, mapUrl, subScoresOf } from '../models/BakeryList';
 import { SITE_NAME, bakeryMeta, httpUrl, staticPageMeta } from '../seo/meta';
 import { neighbourhoodOf, neighbourhoodPath } from '../seo/neighbourhoods';
 import { useCatalogue } from './useCatalogue';
+import { keepReady, useScoresVersion } from './scoresVersion';
 
 const FIRST_REVIEWS = 4;
 const MORE_REVIEWS = 10;
@@ -31,6 +32,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
 
   const [loaded, setLoaded] = useState({ id: null });
   const [attempt, setAttempt] = useState(0);
+  const version = useScoresVersion();
   const [shown, setShown] = useState({ id: null, count: FIRST_REVIEWS });
 
   useEffect(() => {
@@ -53,12 +55,13 @@ export const useBakeryProfileViewModel = (bakeryName) => {
         });
       })
       .catch(() => {
-        if (!cancelled) setLoaded({ id, status: 'error' });
+        const failed = { id, status: 'error' };
+        if (!cancelled) setLoaded((old) => (old.id === id ? keepReady(failed)(old) : failed));
       });
     return () => {
       cancelled = true;
     };
-  }, [id, attempt]);
+  }, [id, attempt, version]);
 
   // Results of the previous bakery never show on the next one
   const details = loaded.id === id ? loaded : { status: 'loading' };

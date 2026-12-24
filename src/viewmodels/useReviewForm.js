@@ -1,12 +1,12 @@
 import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
-import apiClient from '../services/api';
 import reviewService from '../services/reviewService';
 import { useUser } from '../store/UserContext';
 import { searchCatalogue } from '../models/catalogue';
 import { reviewSubmittedMessage } from '../models/Review';
 import { reviewErrors, reviewPayload } from '../models/reviewForm';
 import { useCatalogue } from './useCatalogue';
+import { scoresChanged } from './scoresVersion';
 
 const LIST = { bakery: 'bakeries', product: 'products' };
 const SHOWN = 5;
@@ -85,7 +85,7 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
       const created = await (kind === 'bakery'
         ? reviewService.createBakeryReview(review)
         : reviewService.createProductReview(review));
-      apiClient.clearCache(); // the scores in the cached lists are old now
+      scoresChanged();
       setPosted({ item, score, message: reviewSubmittedMessage(created, kind) });
       return null;
     } catch (error) {

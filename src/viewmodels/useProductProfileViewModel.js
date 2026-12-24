@@ -7,6 +7,7 @@ import { filterProducts, findKind, summariseReviews } from '../models/ProductRan
 import { ProductReview, ReviewSummary } from '../models/Review';
 import { productMeta, ratingOf } from '../seo/meta';
 import { useCatalogue } from './useCatalogue';
+import { keepReady, useScoresVersion } from './scoresVersion';
 
 const RELATED = 4;
 
@@ -38,17 +39,19 @@ export const useProductProfileViewModel = (productId) => {
   const [attempt, setAttempt] = useState(0);
   const [loaded, setLoaded] = useState({});
   const { catalogue } = useCatalogue();
+  const version = useScoresVersion();
   const request = `${productId}/${attempt}`;
 
   useEffect(() => {
     let current = true;
-    const finish = (result) => current && setLoaded({ request, ...result });
+    const finish = (result) =>
+      current && setLoaded((old) => (old.request === request ? keepReady({ request, ...result })(old) : { request, ...result }));
     loadProduct(productId)
       .then((data) => finish({ status: 'ready', ...data }))
       // 422 is an id that is not a number
       .catch((error) => finish({ status: [404, 422].includes(error.status) ? 'missing' : 'error' }));
     return () => { current = false; };
-  }, [productId, request]);
+  }, [productId, request, version]);
 
   const { status, product, reviews, summary } = loaded.request === request ? loaded : { status: 'loading' };
 
