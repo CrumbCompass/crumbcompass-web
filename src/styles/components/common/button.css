@@ -23,6 +23,6 @@
 .btn-link { min-height: 44px; padding: 0.4rem 0; border: 0; background: none; color: var(--cobalt); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .btn-link:hover { background: none; color: var(--ink); }
 
-.btn-sm { min-height: 40px; padding: 0.4rem 1rem; font-size: 0.95rem; }
+.btn-sm { min-height: 44px; padding: 0.4rem 1rem; font-size: 0.95rem; }
 .btn-lg { min-height: 56px; padding: 0.9rem 1.9rem; font-size: 1.12rem; }
 .btn:disabled, .btn-disabled, .search-results-button:disabled { opacity: 0.55; cursor: not-allowed; scale: 1; }

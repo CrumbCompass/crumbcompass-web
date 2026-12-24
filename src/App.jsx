@@ -50,7 +50,6 @@ function App() {
               <RecoveryLinkRedirect />
               <a className="skip-link" href="#main-content">Skip to main content</a>
               <NavBar />
-              <CookieBanner />
 
               <div className="content-section">
                 <main className="app-content" id="main-content" tabIndex={-1}>
@@ -80,6 +79,7 @@ function App() {
                 </main>
               </div>
 
+              <CookieBanner />
               <Footer />
             </div>
           </NotificationProvider>

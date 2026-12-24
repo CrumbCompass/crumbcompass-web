@@ -51,6 +51,8 @@ describe('catalogue', () => {
   it('searches names, streets and neighbourhoods without Danish letters', () => {
     expect(searchCatalogue('arhusgade', catalogue).bakeries[0].id).toBe(1);
     expect(searchCatalogue('osterbro', catalogue).areas[0].slug).toBe('osterbro');
+    expect(searchCatalogue('oesterbro', catalogue).areas[0].slug).toBe('osterbro');
+    expect(searchCatalogue('Aarhusgade', catalogue).bakeries[0].id).toBe(1);
     expect(searchCatalogue('cardamom juno', catalogue).products.map((p) => p.id)).toEqual([10]);
     expect(searchCatalogue('  ', catalogue).bakeries).toEqual([]);
   });

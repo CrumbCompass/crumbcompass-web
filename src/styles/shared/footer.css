@@ -3,7 +3,7 @@
 .cc-ft-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
 .cc-ft-grid p { max-width: 32ch; }
 .cc-ft-grid ul { list-style: none; }
-.app-footer a, .cc-ft-theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 40px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.app-footer a, .cc-ft-theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; cursor: pointer; }
 .app-footer a:hover, .cc-ft-theme:hover { text-decoration: underline; }
 .app-footer .cc-ft-bot { margin-top: 2.5rem; max-width: calc(var(--container-width) + 2 * var(--gutter)); font-size: 0.95rem; }
 @media (max-width: 900px) { .cc-ft-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; } .cc-ft-grid > div { grid-column: 1 / -1; } }

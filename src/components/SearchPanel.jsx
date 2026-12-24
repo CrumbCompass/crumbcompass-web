@@ -1,6 +1,6 @@
 import { useId, useState } from 'react';
 import PropTypes from 'prop-types';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import { Search } from 'lucide-react';
 import { useCatalogue } from '../viewmodels/useCatalogue';
 import { areaOf, searchCatalogue } from '../models/catalogue';
@@ -16,10 +16,19 @@ const SearchPanel = ({ onNavigate }) => {
   const found = searchCatalogue(query, catalogue);
   const total = found.products.length + found.bakeries.length + found.areas.length;
   const typed = query.trim() !== '';
+  const navigate = useNavigate();
+
+  const openFirst = (event) => {
+    event.preventDefault();
+    const [first] = [...found.areas, ...found.products, ...found.bakeries];
+    if (!first) return;
+    navigate(first.path);
+    onNavigate?.();
+  };
 
   return (
     <div className="search-panel">
-      <form role="search" onSubmit={(e) => e.preventDefault()}>
+      <form role="search" onSubmit={openFirst}>
         <label htmlFor={id} className="visually-hidden">Search pastries, bakeries and streets</label>
         <div className="search-field">
           <Search size={22} aria-hidden="true" />
@@ -28,7 +37,7 @@ const SearchPanel = ({ onNavigate }) => {
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Croissant, Juno, Nørrebro"
+            placeholder={status === 'ready' && !catalogue.products.length ? 'Juno, Nørrebro' : 'Croissant, Juno, Nørrebro'}
             autoComplete="off"
             enterKeyHint="search"
           />
@@ -53,15 +62,14 @@ const SearchPanel = ({ onNavigate }) => {
         <ul className="found-list">
           {found.areas.map((area) => (
             <li key={area.slug}>
-              <Link to={area.path} onClick={onNavigate}><strong>{area.short}</strong><span>All bakeries here</span></Link>
+              <Link to={area.path} onClick={onNavigate}><span className="found-name"><strong>{area.short}</strong><small>All bakeries here</small></span></Link>
             </li>
           ))}
           {found.products.map((product) => (
             <li key={`p${product.id}`}>
               <Link to={product.path} onClick={onNavigate}>
                 <PastryArt art={product.art} size={44} />
-                <strong>{product.name}</strong>
-                <span>{product.bakery?.name}</span>
+                <span className="found-name"><strong>{product.name}</strong><small>{product.bakery?.name}</small></span>
                 <Score value={ratingOf(product).value} />
               </Link>
             </li>
@@ -69,8 +77,7 @@ const SearchPanel = ({ onNavigate }) => {
           {found.bakeries.map((bakery) => (
             <li key={`b${bakery.id}`}>
               <Link to={bakery.path} onClick={onNavigate}>
-                <strong>{bakery.name}</strong>
-                <span>{areaOf(bakery)}</span>
+                <span className="found-name"><strong>{bakery.name}</strong><small>{areaOf(bakery)}</small></span>
                 <Score value={ratingOf(bakery).value} />
               </Link>
             </li>

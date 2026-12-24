@@ -14,8 +14,11 @@
 
 @media (max-width: 760px) {
   .cc-nav { flex-wrap: wrap; gap: 0 0.75rem; padding-block: 0.6rem 0.2rem; }
-  .cc-nav-brand .cc-wordmark, .cc-nav-rate-more { display: none; }
-  .cc-nav-links { order: 3; flex-basis: 100%; }
-  .cc-nav-r { gap: 0.5rem; }
+  .cc-nav-rate-more { display: none; }
+  .cc-nav-brand { gap: 0.6rem; }
+  .cc-nav-brand .cc-wordmark { height: 9px; width: auto; }
+  .cc-nav-r { display: contents; }
+  .cc-nav-links { order: 3; gap: 1.25rem; margin-right: auto; }
+  .cc-nav-icon, .cc-nav-login { order: 4; }
   .cc-nav-rate { min-height: 44px; padding: 0.5rem 1.2rem; }
 }

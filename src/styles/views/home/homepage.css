@@ -36,11 +36,11 @@
 @media (max-width: 760px) {
   .home-hero { min-height: 0; }
   .home-stage { display: block; }
-  .home-ask { padding-block: 0.75rem 0; }
+  .home-ask { padding-block: 1.5rem 0; }
   .home-answer { margin-top: 1.1rem; min-height: 12rem; }
   .home-answer li a { grid-template-columns: 4.5rem 1fr auto; }
   .home-plate { width: 104vw; margin: 1rem 0 -30vw 14vw; }
-  .home-pick { display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: 0.5rem; }
+  .home-pick { order: -1; display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: 0.5rem; }
   .home-pick button { flex: none; min-width: 104px; }
   .home-find { grid-template-columns: 1fr; margin-bottom: 1.75rem; }
   .home-rate { grid-template-columns: 1fr; }

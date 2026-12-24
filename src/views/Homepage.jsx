@@ -3,7 +3,7 @@
    OWN-WORLD       Blue-and-white Danish porcelain; the plate's rim is a compass rose.
    STORY           Pick a pastry, see who bakes it best, go there, rate it.
    FIRST VIEWPORT  The question, the answer, and one large plate.
-   FORM            Cobalt field, ruled white lists, custard only where you act. */
+   FORM            Cobalt field, ruled white lists, custard for the answer and for what you act on. */
 import { Link } from 'react-router-dom';
 import Plate from '../components/Plate';
 import RateButton from '../components/RateButton';
@@ -20,11 +20,12 @@ const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;
 
 const HomePage = () => {
   useDocumentMeta(staticPageMeta('/'));
-  const { status, retry, board, pastry, choosePastry, leaders, bakeries, bakeryCount } = useHomeViewModel();
+  const { status, retry, board, pastry, choosePastry, leaders, bakeries, bakeryCount, hasProducts } = useHomeViewModel();
   const name = pastry.name.toLowerCase();
   const [winner] = leaders;
+  // The photo shows the kind of pastry, so the rim never names a bakery
   const rim = winner
-    ? `${winner.bakery?.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  ${areaOf(winner.bakery) || 'Copenhagen'}`
+    ? `${pastry.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  Copenhagen`
     : `${pastry.name}  ✦  Copenhagen`;
 
   return (
@@ -61,8 +62,8 @@ const HomePage = () => {
               )}
               {status === 'ready' && leaders.length === 0 && (
                 <>
-                  <p>Nobody has scored one yet. Had a good one lately? Your score is the first.</p>
-                  <RateButton>Rate a {name}</RateButton>
+                  <p>Nobody has scored one yet. {hasProducts ? 'Had a good one lately? Your score is the first.' : 'Start with the bakery you know best.'}</p>
+                  {hasProducts ? <RateButton>Rate a {name}</RateButton> : <RateButton type="bakery">Rate a bakery</RateButton>}
                 </>
               )}
             </div>
@@ -119,7 +120,7 @@ const HomePage = () => {
         <div>
           <h2 id="home-rate">Had a good one this morning?</h2>
           <p>Give it a score from 1 to 10. That is how the next person finds it.</p>
-          <RateButton />
+          {hasProducts ? <RateButton /> : <RateButton type="bakery">Rate a bakery</RateButton>}
         </div>
       </section>
     </>

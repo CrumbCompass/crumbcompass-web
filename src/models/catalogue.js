@@ -14,13 +14,13 @@ export const PASTRIES = [
   { key: 'rye', name: 'Rugbrød', words: ['rye', 'rugbrod'] },
 ];
 
-// "Østerbro" matches "osterbro", "Rugbrød" matches "rugbrod"
+// "Østerbro" matches "osterbro" and "oesterbro", "Århusgade" matches "aarhusgade"
 export const fold = (text) =>
   String(text ?? '')
     .toLowerCase()
-    .replace(/ø/g, 'o')
+    .replace(/ø|oe/g, 'o')
     .replace(/æ/g, 'ae')
-    .replace(/å/g, 'a')
+    .replace(/å|aa/g, 'a')
     .normalize('NFD')
     .replace(/[\u0300-\u036f]/g, '')
     .trim();
