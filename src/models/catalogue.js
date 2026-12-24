@@ -48,7 +48,7 @@ export const buildCatalogue = ({ bakeries = [], products = [], categories = [] }
       art: pastryKeyOf(p.name, subById.get(p.subcategoryId)?.name),
     }))
     .sort(byScore);
-  return { bakeries: [...bakeries].sort(byScore), products: joined, categories };
+  return { bakeries: bakeries.toSorted(byScore), products: joined, categories };
 };
 
 // One entry per pictured pastry: who has it, best first, and where the full ranking lives.
