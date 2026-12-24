@@ -49,7 +49,7 @@ export const useBakeryProfileViewModel = (bakeryName) => {
         setLoaded({
           id,
           status: 'ready',
-          reviews: reviews.map(BakeryReview.fromApiResponse),
+          reviews: reviews.map((r) => new BakeryReview(r)),
           subScores: subScoresOf(stats),
           summary: ReviewSummary.fromApiResponse(summary),
         });
