@@ -1,202 +1,83 @@
-import { useState, useEffect, useMemo } from 'react';
-import apiClient from '../services/api';
-import productService from '../services/productService';
+import { useEffect, useMemo, useState } from 'react';
 import bakeryService from '../services/bakeryService';
+import productService from '../services/productService';
 import reviewService from '../services/reviewService';
-import { Product } from '../models/Product';
-import { Bakery } from '../models/Bakery';
+import { pastryKeyOf } from '../models/catalogue';
+import { filterProducts, findKind, summariseReviews } from '../models/ProductRanking';
 import { ProductReview, ReviewSummary } from '../models/Review';
-import { productMeta } from '../seo/meta';
+import { productMeta, ratingOf } from '../seo/meta';
+import { useCatalogue } from './useCatalogue';
+
+const RELATED = 4;
+
+const loadProduct = async (productId) => {
+  const [product, reviews, summary] = await Promise.all([
+    productService.getById(productId),
+    reviewService.getProductReviewsByProduct(productId),
+    // Optional: the page works without the AI summary
+    reviewService.getProductReviewSummary(productId).catch(() => null),
+  ]);
+  const bakery = product.bakeryId ? await bakeryService.getById(product.bakeryId) : null;
+  return {
+    product: { ...product, bakery },
+    reviews: reviews.map((r) => {
+      const review = new ProductReview(r);
+      // The review form fills in this sentence when the text is left empty
+      return { ...review, review: review.review === `Review for ${product.name}` ? '' : review.review };
+    }),
+    summary: ReviewSummary.fromApiResponse(summary),
+  };
+};
+
+const formatDate = (dateString) =>
+  dateString
+    ? new Date(dateString).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' })
+    : '';
 
 export const useProductProfileViewModel = (productId) => {
-  const [product, setProduct] = useState(null);
-  const [bakery, setBakery] = useState(null);
-  const [productReviews, setProductReviews] = useState([]);
-  const [reviewSummary, setReviewSummary] = useState(null);
-  const [similarProducts, setSimilarProducts] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [activeTab, setActiveTab] = useState('reviews');
+  const [attempt, setAttempt] = useState(0);
+  const [loaded, setLoaded] = useState({});
+  const { catalogue } = useCatalogue();
+  const request = `${productId}/${attempt}`;
 
   useEffect(() => {
-    const fetchProductData = async () => {
-      setLoading(true);
-      setError(null);
-      
-      try {
-        const productData = await productService.getById(productId);
-        const productModel = Product.fromApiResponse(productData);
-        setProduct(productModel);
+    let current = true;
+    const finish = (result) => current && setLoaded({ request, ...result });
+    loadProduct(productId)
+      .then((data) => finish({ status: 'ready', ...data }))
+      // 422 is an id that is not a number
+      .catch((error) => finish({ status: [404, 422].includes(error.status) ? 'missing' : 'error' }));
+    return () => { current = false; };
+  }, [productId, request]);
 
-        // Optional: the page works without the AI summary.
-        reviewService.getProductReviewSummary(productId)
-          .then((data) => setReviewSummary(ReviewSummary.fromApiResponse(data)))
-          .catch(() => setReviewSummary(null));
-        
-        if (productModel.categoryId) {
-          try {
-            const categoryRes = await apiClient.get(`/categories/${productModel.categoryId}`, true);
-            if (categoryRes) {
-              productModel.category = categoryRes;
-            }
-            
-            if (productModel.subcategoryId) {
-              const subcategoryRes = await apiClient.get(`/categories/subcategories/${productModel.subcategoryId}`, true);
-              if (subcategoryRes) {
-                productModel.subcategory = subcategoryRes;
-              }
-            }
-          } catch (err) {
-            console.error('Error fetching category data:', err);
-          }
-        }
-        
-        if (productModel.bakeryId) {
-          const [bakeryData, similarData, reviewsData] = await Promise.all([
-            bakeryService.getById(productModel.bakeryId),
-            productService.getProductsByBakery(productModel.bakeryId),
-            reviewService.getProductReviewsByProduct(productId)
-          ]);
-          
-          setBakery(Bakery.fromApiResponse(bakeryData));
-          setSimilarProducts((Array.isArray(similarData) ? similarData : (similarData?.products || []))
-            .filter(p => p.id !== parseInt(productId))
-            .slice(0, 3)
-            .map(p => Product.fromApiResponse(p)));
-          
-          // Debug the raw reviews data from API
-          
-          const reviewList = Array.isArray(reviewsData) ? reviewsData : reviewsData?.productReviews;
-          if (reviewList) {
-            const reviews = reviewList.map(r => {
+  const { status, product, reviews, summary } = loaded.request === request ? loaded : { status: 'loading' };
 
-              const username = r.username || 
-                    (r.user && r.user.username) || 
-                    (r.userId ? `User ${r.userId}` : 'Anonymous');
-              // Map directly from API response data
-              return {
-                id: r.id,
-                review: r.review,
-                username: username,
-                created_at: r.created_at,
-                overallRating: Number(r.overallRating) || 0,
-                tasteRating: Number(r.tasteRating) || 0,
-                priceRating: Number(r.priceRating) || 0,
-                presentationRating: Number(r.presentationRating) || 0,
-                userId: r.userId || null
-              };
-            });
-            
-            setProductReviews(reviews);
-          } else {
-            console.warn("No product reviews found in API response");
-            setProductReviews([]);
-          }
-        }
-      } catch (error) {
-        console.error("Error fetching product data:", error);
-        setError('Failed to load product information');
-      } finally {
-        setLoading(false);
-      }
-    };
+  const scores = useMemo(() => summariseReviews(reviews ?? []), [reviews]);
+  const pageMeta = useMemo(
+    () => product && productMeta({ ...product, averageRating: scores.value, reviewCount: scores.count }, product.bakery),
+    [product, scores]
+  );
 
-    if (productId) {
-      fetchProductData();
-    }
-  }, [productId]);
-
-  const calculateRatings = () => {
-    if (!productReviews || productReviews.length === 0) {
-      return {
-        overall: 0,
-        taste: 0,
-        price: 0,
-        presentation: 0
-      };
-    }
-
-    // Calculate sum of all ratings
-    let totalOverall = 0;
-    let totalTaste = 0;
-    let totalPrice = 0;
-    let totalPresentation = 0;
-    let countOverall = 0;
-    let countTaste = 0;
-    let countPrice = 0;
-    let countPresentation = 0;
-    
-    productReviews.forEach(review => {
-      // Log each review's properties for debugging
-      
-      // Handle overall rating
-      if (review.overallRating && review.overallRating > 0) {
-        totalOverall += Number(review.overallRating);
-        countOverall++;
-      }
-      
-      // Handle taste rating
-      if (review.tasteRating && review.tasteRating > 0) {
-        totalTaste += Number(review.tasteRating);
-        countTaste++;
-      }
-      
-      // Handle price rating
-      if (review.priceRating && review.priceRating > 0) {
-        totalPrice += Number(review.priceRating);
-        countPrice++;
-      }
-      
-      // Handle presentation rating
-      if (review.presentationRating && review.presentationRating > 0) {
-        totalPresentation += Number(review.presentationRating);
-        countPresentation++;
-      }
-    });
-    
-    // Calculate averages
-    const result = {
-      overall: countOverall > 0 ? totalOverall / countOverall : 0,
-      taste: countTaste > 0 ? totalTaste / countTaste : 0,
-      price: countPrice > 0 ? totalPrice / countPrice : 0,
-      presentation: countPresentation > 0 ? totalPresentation / countPresentation : 0
-    };
-    
-    return result;
-  };
-
-  const formatDate = (dateString) => {
-    if (!dateString) return '';
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric',
-      month: 'long',
-      day: 'numeric'
-    });
-  };
-
-  // Title, description and JSON-LD for this page (see src/seo), rated from
-  // the same reviews the page shows.
-  const pageMeta = useMemo(() => {
-    if (!product) return null;
-    const rated = productReviews.filter((r) => r.overallRating > 0);
-    const average = rated.length
-      ? rated.reduce((sum, r) => sum + r.overallRating, 0) / rated.length
-      : null;
-    return productMeta({ ...product, averageRating: average, reviewCount: rated.length }, bakery);
-  }, [product, bakery, productReviews]);
+  // Extras from the shared catalogue; the page is complete without them
+  const { category, kind } = findKind(catalogue.categories, product?.categoryId, product?.subcategoryId);
+  const others = product ? catalogue.products.filter((p) => p.id !== product.id) : [];
+  const art = pastryKeyOf(product?.name, kind?.name);
+  const { value } = ratingOf({ averageRating: scores.value });
 
   return {
+    status,
+    retry: () => setAttempt(attempt + 1),
     product,
+    reviews,
+    summary,
+    scores,
     pageMeta,
-    bakery,
-    productReviews,
-    reviewSummary,
-    similarProducts,
-    loading,
-    error,
-    activeTab,
-    setActiveTab,
-    calculateRatings,
-    formatDate
+    formatDate,
+    category,
+    kind,
+    // The photo shows the kind of pastry, so the rim never names the bakery
+    plate: { art, rim: product ? [product.name, value && `${value.toFixed(1)} out of 10`, 'Copenhagen'].filter(Boolean).join('  ✦  ') : '' },
+    sameBakery: others.filter((p) => product.bakeryId && p.bakeryId === product.bakeryId).slice(0, RELATED),
+    sameKind: kind ? filterProducts(others, { kindId: kind.id }).filter((p) => p.bakeryId !== product.bakeryId).slice(0, RELATED) : [],
   };
 };

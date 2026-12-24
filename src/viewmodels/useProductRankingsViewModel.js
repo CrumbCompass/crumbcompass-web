@@ -1,236 +1,66 @@
-import { useState, useEffect } from 'react';
-import { useParams, useNavigate } from 'react-router-dom';
-import productService from '../services/productService';
-import apiClient from '../services/api';
-import { Product } from '../models/Product';
+import { useMemo } from 'react';
+import { useParams, useSearchParams } from 'react-router-dom';
+import { pastryKeyOf } from '../models/catalogue';
+import { areasOf, filterProducts, findKind, rankingPath, withPositions } from '../models/ProductRanking';
+import { ratingOf } from '../seo/meta';
+import { neighbourhoodBySlug } from '../seo/neighbourhoods';
+import { useCatalogue } from './useCatalogue';
 
+// The path picks the category and the kind, ?area= the neighbourhood, so every
+// list has a link that can be shared.
 export const useProductRankingsViewModel = () => {
-  const { categoryId, subcategoryId } = useParams();
-  const navigate = useNavigate();
-  
-  const [category, setCategory] = useState(null);
-  const [subcategory, setSubcategory] = useState(null);
-  const [subcategories, setSubcategories] = useState([]);
-  const [selectedSubcategoryId, setSelectedSubcategoryId] = useState(subcategoryId || null);
-  const [productRankings, setProductRankings] = useState([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const [bakeries, setBakeries] = useState({});
+  const { categoryId, subcategoryId: kindId } = useParams();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const { status, catalogue, retry } = useCatalogue();
+  const area = neighbourhoodBySlug(searchParams.get('area'));
 
-  // Fetch category and subcategories
-  useEffect(() => {
-    const fetchCategoryData = async () => {
-      try {
-        setLoading(true);
-        
-        // If we have a categoryId, fetch the specific category
-        if (categoryId) {
-          const categoryResponse = await productService.getCategoryById(categoryId);
-          if (categoryResponse) {
-            setCategory(categoryResponse);
-          }
-          
-          // Fetch subcategories for this category
-          const subcategoriesResponse = await productService.getSubcategoriesByCategory(categoryId);
-          const subcategoryList = Array.isArray(subcategoriesResponse) ? subcategoriesResponse : subcategoriesResponse?.subcategories;
-          if (subcategoryList && subcategoryList.length) {
-            setSubcategories(subcategoryList);
-            
-            // IMPORTANT: If subcategoryId is provided from URL params, always use it
-            if (subcategoryId) {
-              setSelectedSubcategoryId(subcategoryId);
-              
-              // Get the specific subcategory details
-              const matchingSubcategory = subcategoryList.find(
-                sc => sc.id === subcategoryId || String(sc.id) === subcategoryId
-              );
-              
-              if (matchingSubcategory) {
-                setSubcategory(matchingSubcategory);
-              }
-            } else if (subcategoryList.length > 0) {
-              // Only default to first subcategory if none specified in URL
-              setSelectedSubcategoryId(subcategoryList[0].id);
-              setSubcategory(subcategoryList[0]);
-            }
-          }
-        } else {
-          // If no categoryId, fetch all subcategories
-          const allSubcategoriesResponse = await productService.getAllSubcategories();
-          const allSubcategoryList = Array.isArray(allSubcategoriesResponse) ? allSubcategoriesResponse : allSubcategoriesResponse?.subcategories;
-          if (allSubcategoryList && allSubcategoryList.length) {
-            setSubcategories(allSubcategoryList);
-            
-            // If subcategoryId is provided, set it as selected
-            if (subcategoryId) {
-              setSelectedSubcategoryId(subcategoryId);
-              
-              // Get the specific subcategory details
-              const matchingSubcategory = allSubcategoryList.find(
-                sc => sc.id === subcategoryId || String(sc.id) === subcategoryId
-              );
-              
-              if (matchingSubcategory) {
-                setSubcategory(matchingSubcategory);
-              }
-            } else if (allSubcategoryList.length > 0) {
-              // Select the first subcategory by default
-              setSelectedSubcategoryId(allSubcategoryList[0].id);
-              setSubcategory(allSubcategoryList[0]);
-            }
-          }
-        }
-        
-        // Fetch bakeries for lookup
-        const bakeriesResponse = await apiClient.get('/bakeries', true);
-        const bakeryList = Array.isArray(bakeriesResponse) ? bakeriesResponse : bakeriesResponse?.bakeries;
-        if (bakeryList) {
-          const bakeryMap = {};
-          bakeryList.forEach(bakery => {
-            bakeryMap[bakery.id] = bakery;
-          });
-          setBakeries(bakeryMap);
-        }
-        
-      } catch (error) {
-        console.error('Error fetching category data:', error);
-        setError('Failed to load category information. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    fetchCategoryData();
-  }, [categoryId, subcategoryId]);
+  const { category, kind } = findKind(catalogue.categories, categoryId, kindId);
+  const missing = status === 'ready' && Boolean((categoryId && !category) || (kindId && !kind));
 
-  // Fetch product rankings when the selected subcategory changes
-  useEffect(() => {
-    const fetchProductRankings = async () => {
-      if (!selectedSubcategoryId) return;
-      
-      try {
-        setLoading(true);
-        
-        // Fetch products by subcategory
-        const response = await productService.getProductsBySubcategory(selectedSubcategoryId);
-        const productList = Array.isArray(response) ? response : response?.products;
-        if (productList) {
-          const products = productList.map(p => Product.fromApiResponse(p));
-          
-          // Process products and create rankings
-          const rankingsWithReviews = await Promise.all(
-            products.map(async (product, index) => {
-              // Fetch reviews for this product
-              const reviewsResponse = await apiClient.get(`/reviews/product/product/${product.id}`, true);
-              const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
-              
-              // Calculate average rating
-              let avgRating = 0;
-              if (reviews.length > 0) {
-                const sum = reviews.reduce((acc, review) => acc + (review?.overallRating || 0), 0);
-                avgRating = sum / reviews.length;
-              }
-              
-              // Find the top review
-              let topReview = null;
-              if (reviews.length > 0) {
-                topReview = reviews.reduce((best, current) => {
-                  if (!best || !current) return best || current;
-                  return ((current?.overallRating || 0) > (best?.overallRating || 0)) ? current : best;
-                }, reviews[0]);
-              }
-              
-              // Get bakery information
-              const bakery = bakeries[product.bakeryId] || {};
-              
-              return {
-                rank: index + 1,
-                productId: product.id,
-                productName: product.name || subcategory?.name || 'Product',
-                bakeryId: product.bakeryId,
-                bakeryName: bakery.name || 'Unknown Bakery',
-                address: formatBakeryAddress(bakery),
-                topReview: topReview?.review || 'No reviews yet',
-                rating: avgRating.toFixed(1),
-                reviewCount: reviews.length,
-                image: product.imageUrl || ''
-              };
-            })
-          );
-          
-          // Sort by rating (highest first)
-          const sortedRankings = rankingsWithReviews.sort((a, b) => 
-            parseFloat(b.rating) - parseFloat(a.rating)
-          );
-          
-          setProductRankings(sortedRankings);
-        }
-      } catch (error) {
-        console.error('Error fetching product rankings:', error);
-        setError('Failed to load product rankings. Please try again later.');
-      } finally {
-        setLoading(false);
-      }
-    };
-    
-    fetchProductRankings();
-  }, [selectedSubcategoryId, bakeries]);
+  const inKind = useMemo(
+    () => filterProducts(catalogue.products, { categoryId, kindId }),
+    [catalogue, categoryId, kindId]
+  );
+  const listed = useMemo(() => withPositions(filterProducts(inKind, { area: area?.slug })), [inKind, area]);
+  const ranked = listed.filter((p) => p.position !== null);
 
-  // Format bakery address
-  const formatBakeryAddress = (bakery) => {
-    if (!bakery) return '';
-    
-    const addressParts = [];
-    if (bakery.streetName) addressParts.push(bakery.streetName);
-    if (bakery.streetNumber) addressParts.push(bakery.streetNumber);
-    
-    let line1 = addressParts.join(' ');
-    
-    const line2Parts = [];
-    if (bakery.zipCode) line2Parts.push(bakery.zipCode);
-    
-    let line2 = line2Parts.join(' ');
-    
-    if (line1 && line2) {
-      return `${line1}, ${line2}`;
-    } else if (line1) {
-      return line1;
-    } else if (line2) {
-      return line2;
-    } else {
-      return 'Address not available';
-    }
-  };
+  const query = area ? `?area=${area.slug}` : '';
+  const chips = category
+    ? [
+        { name: `All ${category.name.toLowerCase()}`, path: rankingPath(category.id), current: !kind },
+        ...(category.subcategories ?? []).map((s) => ({ name: s.name, path: rankingPath(category.id, s.id), current: s === kind })),
+      ]
+    : [
+        { name: 'Everything', path: rankingPath(), current: true },
+        ...catalogue.categories.map((c) => ({ name: c.name, path: rankingPath(c.id), current: false })),
+      ];
 
-  // Handle subcategory selection
-  const handleSubcategorySelect = (subcategoryId) => {
-    setSelectedSubcategoryId(subcategoryId);
-    
-    // Update URL
-    if (categoryId) {
-      navigate(`/product-rankings/${categoryId}/${subcategoryId}`);
-    } else {
-      navigate(`/product-rankings/${subcategoryId}`);
-    }
-    
-    // Find and set the selected subcategory
-    const selectedSubcategory = subcategories.find(sc => 
-      sc.id === subcategoryId || String(sc.id) === subcategoryId
-    );
-    if (selectedSubcategory) {
-      setSubcategory(selectedSubcategory);
-    }
-  };
+  const areas = areasOf(inKind);
+  if (area && !areas.some((a) => a.slug === area.slug)) areas.push({ slug: area.slug, name: area.short });
+
+  const [winner] = ranked;
+  const name = kind?.name ?? category?.name ?? 'Pastries';
+  const place = area?.short ?? 'Copenhagen';
 
   return {
-    category,
-    subcategory,
-    subcategories,
-    selectedSubcategoryId,
-    productRankings,
-    loading,
-    error,
-    handleSubcategorySelect,
-    categoryId
+    status: missing ? 'missing' : status,
+    retry,
+    name,
+    place,
+    kind,
+    area,
+    areas,
+    setArea: (slug) => setSearchParams(slug ? { area: slug } : {}, { replace: true }),
+    chips: chips.map((chip) => ({ ...chip, path: chip.path + query })),
+    ranked,
+    unrated: listed.filter((p) => p.position === null),
+    leaders: ranked.filter((p) => p.position === 1),
+    // The photo shows the kind of pastry, so the rim never names a bakery
+    plate: {
+      art: kind ? pastryKeyOf(kind.name) : (winner?.art ?? null),
+      rim: winner
+        ? `${kind?.name ?? winner.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  ${place}`
+        : `${name}  ✦  ${place}`,
+    },
   };
 };

@@ -1,124 +1,84 @@
-import { useState, useEffect } from 'react';
-import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
-import artCardamom from '../assets/cat-cardamom.webp';
-import artKanelsnegl from '../assets/cat-kanelsnegl.webp';
-import artTebirkes from '../assets/cat-tebirkes.webp';
-import artCroissant from '../assets/cat-croissant.webp';
-import artSourdough from '../assets/cat-sourdough.webp';
-import artCookie from '../assets/cat-cookie.webp';
-import artFlatlay from '../assets/flatlay.webp';
-import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { Link } from 'react-router-dom';
+import PageHead from '../components/PageHead';
+import Plate from '../components/Plate';
+import RateButton from '../components/RateButton';
+import Score from '../components/Score';
 import { staticPageMeta } from '../seo/meta';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
 
-// Map a category/product name to its Morning Light artwork by keyword
-const CATEGORY_ART = [
-  [/cardamom|kardemomme/i, artCardamom],
-  [/kanel|cinnamon|snegl|swirl/i, artKanelsnegl],
-  [/birkes|poppy|seed/i, artTebirkes],
-  [/croissant|vienn|lamin|pastr/i, artCroissant],
-  [/bread|brød|sourdough|surdej|loaf|rye|rug/i, artSourdough],
-  [/cookie|småkage|biscuit/i, artCookie],
-];
+const bakeryText = (count) => `${count} ${count === 1 ? 'bakery' : 'bakeries'}`;
 
-const categoryArt = (name = '') =>
-  (CATEGORY_ART.find(([re]) => re.test(name)) || [null, artFlatlay])[1];
-
+// The table seen from above: one plate per kind, on the same cobalt as the page head.
 const ProductCategorySelection = () => {
   useDocumentMeta(staticPageMeta('/product-categories'));
-  const {
-    categories,
-    activeCategory,
-    loading,
-    error,
-    handleMouseEnter,
-    handleMouseLeave,
-    navigateToSubcategory,
-    getCategorySubcategories
-  } = useProductCategoryViewModel();
-  
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Check for mobile screen size
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-    };
-  }, []);
-
-  const handleCategoryClick = (categoryId, e) => {
-    if (isMobile) {
-      e.preventDefault();
-      handleMouseEnter(categoryId === activeCategory ? null : categoryId);
-    }
-  };
-
-  const handleSubcategoryClick = (categoryId, subcategoryId, e) => {
-    e.preventDefault();
-    navigateToSubcategory(categoryId, subcategoryId);
-  };
+  const { status, retry, categories, hasProducts } = useProductCategoryViewModel();
+  const isEmpty = status === 'ready' && !hasProducts;
 
   return (
-    <div className="container">
-      <div className="category-selection-header">
-        <p className="category-selection-eyebrow">Pastry rankings</p>
-        <h1>Product Categories</h1>
-        <p>Browse our product categories and discover the best-rated Danish products</p>
-      </div>
+    <>
+      <PageHead title="Pick a pastry">
+        <p>
+          {isEmpty
+            ? 'No pastry has a score yet. Until then, start with the bakery you know best.'
+            : 'Every plate opens a ranking: who bakes it, and what people gave it out of 10.'}
+        </p>
+        {isEmpty && <div className="kind-rate"><RateButton type="bakery">Rate a bakery</RateButton></div>}
+      </PageHead>
 
-      {loading ? (
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <p>Loading categories...</p>
-        </div>
-      ) : error ? (
-        <div className="error-message">{error}</div>
-      ) : (
-        <div className="category-grid">
-          {categories.map((category) => (
-            <div 
-              key={category.id}
-              className={`category-card ${activeCategory === category.id ? 'active' : ''}`}
-              onMouseEnter={!isMobile ? () => handleMouseEnter(category.id) : undefined}
-              onMouseLeave={!isMobile ? handleMouseLeave : undefined}
-              onClick={(e) => handleCategoryClick(category.id, e)}
-            >
-              <div
-                className="category-content"
-                style={{ backgroundImage: `url(${categoryArt(category.name)})` }}
-              >
-                <h2>{category.name}</h2>
-                <p>{category.description}</p>
-              </div>
-
-              {/* Subcategory overlay */}
-              <div className="subcategory-overlay" style={{ display: activeCategory === category.id ? undefined : 'none' }}>
-                <h3>Select a type</h3>
-                <ul className="subcategory-list">
-                  {getCategorySubcategories(category.id).map((subcategory) => (
-                    <li key={subcategory.id}>
-                      <a 
-                        href="#" 
-                        className="subcategory-link"
-                        onClick={(e) => handleSubcategoryClick(category.id, subcategory.id, e)}
-                      >
-                        {subcategory.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      <div className="kind-table on-cobalt">
+        <div className="wrap">
+          <p className="visually-hidden" role="status">{status === 'loading' ? 'Loading pastries' : ''}</p>
+          {status === 'loading' && (
+            <ul className="kind-plates" aria-hidden="true">
+              {[1, 2, 3, 4, 5, 6].map((i) => <li key={i}><div className="skeleton" /></li>)}
+            </ul>
+          )}
+          {status === 'error' && (
+            <div className="kind-note" role="alert">
+              <p>We couldn&apos;t reach the list of pastries just now.</p>
+              <button type="button" className="btn" onClick={retry}>Try again</button>
             </div>
-          ))}
+          )}
+          {status === 'ready' && categories.length === 0 && (
+            <div className="kind-note">
+              <p>The table isn&apos;t set yet: no kinds of pastry are listed.</p>
+              <Link className="btn btn-secondary" to="/bakery-rankings">See all bakeries</Link>
+            </div>
+          )}
+          {categories.length > 0 && (
+            <div className="kind-categories">
+              {categories.map((category) => (
+                <section
+                  key={category.id}
+                  aria-labelledby={`kind-${category.id}`}
+                  style={{ '--kinds': Math.min(category.kinds.length, 3), '--kinds-phone': Math.min(category.kinds.length, 2) }}
+                >
+                  <div className="kind-heading">
+                    <h2 id={`kind-${category.id}`}>{category.name}</h2>
+                    <Link to={category.path}>All {category.name.toLowerCase()}, ranked</Link>
+                  </div>
+                  <ul className="kind-plates">
+                    {category.kinds.map((kind) => (
+                      <li key={kind.id}>
+                        <Link to={kind.path}>
+                          <Plate art={kind.art} rim={kind.top ? `${kind.name}  ✦  ${kind.top.toFixed(1)} out of 10` : kind.name} />
+                          <h3>{kind.name}</h3>
+                          {kind.bakeryCount > 0 && (
+                            <p><Score value={kind.top} /> {kind.top ? `best of ${bakeryText(kind.bakeryCount)}` : `At ${bakeryText(kind.bakeryCount)}`}</p>
+                          )}
+                          {hasProducts && kind.bakeryCount === 0 && <p>No bakery listed yet</p>}
+                        </Link>
+                      </li>
+                    ))}
+                  </ul>
+                </section>
+              ))}
+            </div>
+          )}
         </div>
-      )}
-    </div>
+      </div>
+    </>
   );
 };
 
