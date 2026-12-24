@@ -1,15 +1,11 @@
 import PropTypes from 'prop-types';
 import PageHead from './PageHead';
-import Plate from './Plate';
 
-// Log in, sign up and the password pages: a narrow form with a cropped plate beside it.
+// Log in, sign up and the password pages: a page head with a plate, and a narrow form.
 const AuthPage = ({ title, intro = null, art = 'cardamom', children }) => (
   <>
-    <PageHead title={title}>{intro && <p>{intro}</p>}</PageHead>
-    <div className="wrap section--tight auth-page">
-      <div className="narrow">{children}</div>
-      <div className="auth-plate"><Plate art={art} /></div>
-    </div>
+    <PageHead title={title} plate={{ art }}>{intro && <p>{intro}</p>}</PageHead>
+    <div className="wrap section--tight"><div className="narrow">{children}</div></div>
   </>
 );
 

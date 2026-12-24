@@ -11,6 +11,6 @@ html:has(dialog.modal[open]) { overflow: hidden; }
 dialog.modal .modal-content { display: flex; flex-direction: column; max-height: inherit; }
 dialog.modal .modal-header { display: flex; align-items: center; gap: 1rem; padding: 1.1rem 1rem 0.4rem 1.5rem; }
 dialog.modal .modal-title { font-size: 1.75rem; }
-dialog.modal .modal-close { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; font-size: 1.75rem; line-height: 1; cursor: pointer; }
+dialog.modal .modal-close { margin-left: auto; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: inherit; display: grid; place-items: center; cursor: pointer; }
 dialog.modal .modal-close:hover { background: var(--tint); }
 dialog.modal .modal-body { padding: 0.75rem 1.5rem 1.5rem; overflow-y: auto; overscroll-behavior: contain; }

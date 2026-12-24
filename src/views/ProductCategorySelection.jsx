@@ -17,7 +17,7 @@ const ProductCategorySelection = () => {
 
   return (
     <>
-      <PageHead title="Pick a pastry">
+      <PageHead title="Pick a pastry" plate={isEmpty ? { art: 'cardamom', rim: 'Cardamom bun  ✦  Copenhagen' } : undefined}>
         <p>
           {isEmpty
             ? 'No pastry has a score yet. Until then, start with the bakery you know best.'
@@ -64,7 +64,7 @@ const ProductCategorySelection = () => {
                           <Plate priority={false} art={kind.art} rim={kind.top ? `${kind.name}  ✦  ${kind.top.toFixed(1)} out of 10` : kind.name} />
                           <h3>{kind.name}</h3>
                           {kind.bakeryCount > 0 && (
-                            <p><Score value={kind.top} /> {kind.top ? `best of ${bakeryText(kind.bakeryCount)}` : `At ${bakeryText(kind.bakeryCount)}`}</p>
+                            <p><Score value={kind.top} /> {kind.top ? `${kind.bakeryCount > 1 ? 'best of' : 'at'} ${bakeryText(kind.bakeryCount)}` : `At ${bakeryText(kind.bakeryCount)}`}</p>
                           )}
                           {hasProducts && kind.bakeryCount === 0 && <p>No bakery listed yet</p>}
                         </Link>

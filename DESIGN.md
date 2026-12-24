@@ -6,6 +6,8 @@ The look of CRUMB. COMPASS on the web. Tokens live in `src/styles/core/variables
 
 A Danish coffee table: blue-and-white porcelain with one pastry on it. The rim of the plate is a compass rose. The site answers one question, "who bakes the best one?", so the score belongs to the pastry first and the bakery second.
 
+The direction came from a round of three prototypes (blue plate, counter, street). The blue plate was the recommended one and is built here; the owner's final choice is still open.
+
 ## Colour
 
 | Token | Use |

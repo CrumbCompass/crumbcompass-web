@@ -21,16 +21,17 @@
 .page-head h1 { color: #fff; max-width: 16ch; }
 .page-head p { margin-top: 1rem; max-width: 46ch; font-size: 1.15rem; color: #E4EBFF; }
 .page-head a { color: #fff; }
-.page-head a.btn { color: var(--on-custard); }
+.page-head a.btn:not(.btn-secondary) { color: var(--on-custard); }
 .page-head-body { position: relative; z-index: 1; }
 .page-head--plate .page-head-body { padding-right: clamp(0rem, 34vw, 30rem); }
 .page-head .plate { position: absolute; width: clamp(300px, 40vw, 540px); right: calc(var(--gutter) * -0.5); top: 50%; translate: 0 -50%; }
 .page-head-back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.6rem 0.5rem; font-weight: 600; }
 @media (max-width: 760px) {
   /* Long names (Christianshavn, Charlottenlund) must stay clear of the plate */
-  .page-head--plate h1 { font-size: clamp(1.75rem, 8.8vw, 2.5rem); }
+  .page-head--plate h1 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
   .page-head--plate .page-head-body { padding-right: 26vw; }
-  .page-head .plate { width: 74vw; right: -50vw; }
+  /* Half the plate, so half the pastry shows */
+  .page-head .plate { width: 54vw; right: -27vw; }
 }
 
 /* Score */

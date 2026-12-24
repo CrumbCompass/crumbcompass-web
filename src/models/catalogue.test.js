@@ -68,6 +68,8 @@ describe('catalogue', () => {
     expect(searchCatalogue('oesterbro', catalogue).areas[0].slug).toBe('osterbro');
     expect(searchCatalogue('Aarhusgade', catalogue).bakeries[0].id).toBe(1);
     expect(searchCatalogue('cardamom juno', catalogue).products.map((p) => p.id)).toEqual([10]);
+    // By the other name of the kind, not only by the product's own
+    expect(searchCatalogue('kardemomme', catalogue).products.map((p) => p.id)).toEqual([11, 10]);
     expect(searchCatalogue('  ', catalogue).bakeries).toEqual([]);
   });
 });

@@ -41,7 +41,7 @@
   .home-answer li a { grid-template-columns: 4.5rem 1fr auto; }
   .home-plate { width: 104vw; margin: 1rem 0 -30vw 14vw; }
   .home-pick { order: -1; display: flex; overflow-x: auto; scrollbar-width: none; padding-inline: 0.5rem; }
-  .home-pick button { flex: none; min-width: 104px; }
+  .home-pick button { flex: none; min-width: 104px; border-top: 0; border-bottom: 4px solid transparent; }
   .home-find { grid-template-columns: 1fr; margin-bottom: 1.75rem; }
   .home-rate { grid-template-columns: 1fr; }
   .home-rate img { max-height: 340px; }

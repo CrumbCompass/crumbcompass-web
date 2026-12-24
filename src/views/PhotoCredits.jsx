@@ -8,7 +8,7 @@ const PHOTOS = [
   { what: 'Kanelsnegl', by: 'Tasha Kostyuk', url: `${UNSPLASH.at}oGUN-XyymPU`, cut: true },
   { what: 'Croissant', by: 'Jocelyn Morales', url: `${UNSPLASH.at}qqIj5pV48-s`, cut: true },
   { what: 'Sourdough', by: 'Jens Meyers', url: `${UNSPLASH.at}WJMZ8V_AzOk`, cut: true },
-  { what: 'Rugbrød', by: 'Diego Arenas de Rodrigo', url: `${UNSPLASH.at}acIFPzsqR3k`, cut: true },
+  { what: 'Rye bread', by: 'Diego Arenas de Rodrigo', url: `${UNSPLASH.at}acIFPzsqR3k`, cut: true },
   { what: 'Spandauer', by: 'goodiesfirst', url: 'https://www.flickr.com/photos/49215102@N00/9035397917', cut: true, licence: 'CC BY 2.0', licenceUrl: 'https://creativecommons.org/licenses/by/2.0/' },
   { what: 'Pastries and coffee by the window', by: 'Ezgi Deliklitas', url: `${UNSPLASH.at}JlkyB9VH-hU` },
 ];

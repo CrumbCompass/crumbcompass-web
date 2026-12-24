@@ -38,7 +38,7 @@ const NavBar = () => {
           ) : (
             <Link to="/login" className="cc-nav-login">Log in</Link>
           )}
-          <RateButton className="btn cc-nav-rate"><span>Rate<span className="cc-nav-rate-more"> a pastry</span></span></RateButton>
+          <RateButton className="btn cc-nav-rate">Rate</RateButton>
         </div>
       </nav>
 

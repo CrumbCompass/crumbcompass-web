@@ -13,7 +13,7 @@ const BakeryRankings = () => {
 
   return (
     <>
-      <PageHead title="Best bakeries in Copenhagen" plate={{ art: top?.art, rim: `${top?.name ?? 'Bakeries'}  ✦  Copenhagen` }}>
+      <PageHead title="Best bakeries in Copenhagen" plate={{ art: top ? top.art : 'cardamom', rim: `${top?.name ?? 'Bakeries'}  ✦  Copenhagen` }}>
         <p>{unrated ? 'No scores yet. The first bakery you rate goes to the top.' : 'Scored from 1 to 10 by the people who eat there.'}</p>
       </PageHead>
 
@@ -41,12 +41,14 @@ const BakeryRankings = () => {
                   <button key={slug} type="button" className="chip" aria-pressed={slug === area?.slug} onClick={() => chooseArea(slug)}>{name}</button>
                 ))}
               </div>
-              <label className="bakery-sort">
-                Sort by
-                <select value={sort} onChange={(e) => chooseSort(e.target.value)}>
-                  {BAKERY_SORTS.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
-                </select>
-              </label>
+              {!unrated && (
+                <label className="bakery-sort">
+                  Sort by
+                  <select value={sort} onChange={(e) => chooseSort(e.target.value)}>
+                    {BAKERY_SORTS.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+                  </select>
+                </label>
+              )}
             </div>
             <p className="bakery-count" role="status">
               {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}

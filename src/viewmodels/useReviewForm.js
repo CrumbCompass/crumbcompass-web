@@ -39,7 +39,7 @@ export const useRatingPage = (kind) => {
 };
 
 export const useReviewForm = ({ initialKind, initialItem = null, initialItemId = null }) => {
-  const [kind, setKind] = useState(initialKind);
+  const [chosenKind, setKind] = useState(null);
   const [query, setQuery] = useState('');
   // undefined until the visitor picks or changes something: then the initial item counts
   const [picked, setPicked] = useState(undefined);
@@ -64,6 +64,9 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
   }, []);
 
   const { status, catalogue, retry } = useCatalogue();
+  // No pastries listed yet: start with the bakeries, not with an empty list
+  const noPastries = status === 'ready' && catalogue.products.length === 0 && !initialItem;
+  const kind = chosenKind ?? (noPastries ? 'bakery' : initialKind);
   const all = catalogue[LIST[kind]];
   // The catalogue's version of the item also has its bakery and picture
   const wantedId = initialItem?.id ?? initialItemId;

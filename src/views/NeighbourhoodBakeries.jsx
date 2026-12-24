@@ -28,7 +28,7 @@ const NeighbourhoodBakeries = () => {
 
   return (
     <>
-      <PageHead title={`Best bakeries in ${area.short}`} back={BACK} plate={{ art: top?.art, rim: `${top?.name ?? area.short}  ✦  Copenhagen` }}>
+      <PageHead title={`Best bakeries in ${area.short}`} back={BACK} plate={{ art: top ? top.art : 'cardamom', rim: `${top?.name ?? area.short}  ✦  Copenhagen` }}>
         <p>Postcode {postcode}, near {area.landmarks}.</p>
       </PageHead>
 

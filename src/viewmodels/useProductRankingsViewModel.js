@@ -57,7 +57,7 @@ export const useProductRankingsViewModel = () => {
     leaders: ranked.filter((p) => p.position === 1),
     // The photo shows the kind of pastry, so the rim never names a bakery
     plate: {
-      art: kind ? pastryKeyOf(kind.name) : (winner?.art ?? null),
+      art: kind ? pastryKeyOf(kind.name) : (winner ? winner.art : 'cardamom'),
       rim: winner
         ? `${kind?.name ?? winner.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  ${place}`
         : `${name}  ✦  ${place}`,

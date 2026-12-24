@@ -1,7 +1,4 @@
 /* Log in, sign up and the password pages (components/AuthPage.jsx) */
-.auth-page { display: grid; grid-template-columns: minmax(0, 30rem) minmax(0, 1fr); gap: clamp(2rem, 7vw, 7rem); overflow-x: clip; }
-.auth-plate { position: relative; }
-.auth-plate .plate { position: sticky; top: 110px; width: clamp(420px, 44vw, 620px); }
 .auth-submit { width: 100%; }
 .auth-links { margin-top: 1rem; }
 .auth-links + .auth-links { margin-top: 0; }
@@ -13,8 +10,3 @@
 .password-field button { position: absolute; inset: 3px 3px 3px auto; min-width: 68px; border: 0; border-radius: 8px; background: none; color: var(--cobalt); font-weight: 700; cursor: pointer; }
 .password-field button:hover { background: var(--custard-tint); }
 .password-rules { margin: 0 0 0.6rem 1.1rem; color: var(--muted); font-size: 0.95rem; }
-
-@media (max-width: 860px) {
-  .auth-page { grid-template-columns: minmax(0, 1fr); }
-  .auth-plate { display: none; }
-}

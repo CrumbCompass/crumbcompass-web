@@ -13,8 +13,10 @@
 .cc-nav-icon:hover { background: rgb(255 255 255 / 0.16); }
 
 @media (max-width: 760px) {
+  /* The logo row scrolls away, the menu row stays. Keyboard focus brings it back. */
+  .app-header { top: calc(-44px - 0.6rem); }
+  .app-header:has(:focus-visible) { top: 0; }
   .cc-nav { flex-wrap: wrap; gap: 0 0.75rem; padding-block: 0.6rem 0.2rem; }
-  .cc-nav-rate-more { display: none; }
   .cc-nav-brand { gap: 0.6rem; }
   .cc-nav-brand .cc-wordmark { height: 9px; width: auto; }
   .cc-nav-r { display: contents; }

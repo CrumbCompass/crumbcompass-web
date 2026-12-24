@@ -11,7 +11,7 @@ export const PASTRIES = [
   { key: 'croissant', name: 'Croissant', words: ['croissant'] },
   { key: 'spandauer', name: 'Spandauer', words: ['spandauer'] },
   { key: 'sourdough', name: 'Sourdough', words: ['sourdough', 'surdej'] },
-  { key: 'rye', name: 'Rugbrød', words: ['rye', 'rugbrod'] },
+  { key: 'rye', name: 'Rye bread', words: ['rye', 'rugbrod'] },
 ];
 
 // "Østerbro" matches "osterbro" and "oesterbro", "Århusgade" matches "aarhusgade"
@@ -85,7 +85,8 @@ export const searchCatalogue = (query, { bakeries, products }, limit = 5) => {
   };
   return {
     products: products
-      .filter((p) => has(p.name, p.subcategory?.name, p.bakery?.name, areaOf(p.bakery)))
+      // Also by its other names: "rugbrød" finds a "Rye Bread"
+      .filter((p) => has(p.name, p.subcategory?.name, p.bakery?.name, areaOf(p.bakery), ...(PASTRIES.find((k) => k.key === p.art)?.words ?? [])))
       .slice(0, limit)
       .map((p) => ({ ...p, path: productPath(p.id) })),
     bakeries: bakeries
