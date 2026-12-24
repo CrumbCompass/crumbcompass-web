@@ -9,7 +9,7 @@ import { User } from '../models/User';
 const PAGE = 10;
 
 const formatDate = (value) =>
-  value ? new Date(value).toLocaleDateString('en-DK', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
+  value ? new Date(value).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
 export const useUserProfileViewModel = () => {
   const { currentUser, isLoading, logout, setUser } = useUser();

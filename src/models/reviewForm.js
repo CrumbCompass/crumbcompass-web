@@ -16,7 +16,7 @@ export const SUB_SCORES = {
   product: [
     ['tasteRating', 'Taste'],
     ['priceRating', 'Price'],
-    ['presentationRating', 'Looks'],
+    ['presentationRating', 'Presentation'],
   ],
 };
 
