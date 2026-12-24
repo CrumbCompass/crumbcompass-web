@@ -36,7 +36,7 @@ const PrivacyPolicy = () => {
         <h2>Data Controller</h2>
         <p>
           <strong><BrandName /></strong> is not a juridical entity.
-          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:crumbcompass@gmail.com">crumbcompass@gmail.com</a>.
+          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>.
         </p>
 
         {/* Breach Notification */}
