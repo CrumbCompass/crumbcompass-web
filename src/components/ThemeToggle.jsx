@@ -15,7 +15,10 @@ const ThemeToggle = () => {
 
   const toggle = () => {
     const next = theme === 'light' ? 'dark' : 'light';
-    document.documentElement.setAttribute('data-theme', next);
+    const root = document.documentElement;
+    root.classList.add('theme-switching');
+    root.setAttribute('data-theme', next);
+    requestAnimationFrame(() => requestAnimationFrame(() => root.classList.remove('theme-switching')));
     document.querySelector('meta[name="color-scheme"]')?.setAttribute('content', next);
     try {
       localStorage.setItem('theme-preference', next); // an explicit choice overrides the system

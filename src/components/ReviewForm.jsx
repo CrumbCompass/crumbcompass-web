@@ -21,7 +21,7 @@ const Picker = ({ form }) => {
   };
 
   return (
-    <>
+    <div data-direction={form.hasChanged ? 'back' : undefined}>
       <div className="chips" role="group" aria-label="What do you want to rate?">
         {KINDS.map(([key, label]) => (
           <button key={key} type="button" className="chip" aria-pressed={kind === key} onClick={() => form.changeKind(key)}>{label}</button>
@@ -75,7 +75,7 @@ const Picker = ({ form }) => {
           ))}
         </ul>
       )}
-    </>
+    </div>
   );
 };
 
@@ -101,6 +101,7 @@ const ReviewForm = ({ kind: initialKind = 'product', item: initialItem = null, i
   if (posted) {
     return (
       <div className="review-posted" ref={postedRef} tabIndex={-1} role="status">
+        <svg className="review-check" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true"><path d="M10 25l10 10 18-21" pathLength="1" /></svg>
         <p className="score score--lg">{posted.score}</p>
         <h3>{posted.item.name}</h3>
         <p>{posted.message}</p>
@@ -127,7 +128,7 @@ const ReviewForm = ({ kind: initialKind = 'product', item: initialItem = null, i
   };
 
   return (
-    <form ref={formRef} onSubmit={handleSubmit} noValidate>
+    <form ref={formRef} onSubmit={handleSubmit} noValidate data-direction={hasChanged ? 'forward' : undefined}>
       <div className="review-chosen">
         {kind === 'product' && <PastryArt art={item.art} size={52} />}
         <p className="found-name"><strong>{item.name}</strong><small>{placeOf(kind, item)}</small></p>
