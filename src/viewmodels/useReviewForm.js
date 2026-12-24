@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import reviewService from '../services/reviewService';
 import { useUser } from '../store/UserContext';
@@ -49,6 +49,13 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
   const [shaking, setShaking] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [posted, setPosted] = useState(null);
+  const hasPosted = useRef(false);
+
+  // The page behind gets the new scores once the form closes. Sooner could remove the
+  // "no reviews yet" block that this dialog belongs to, and the dialog with it.
+  useEffect(() => () => {
+    if (hasPosted.current) scoresChanged();
+  }, []);
 
   const { status, catalogue, retry } = useCatalogue();
   const all = catalogue[LIST[kind]];
@@ -85,7 +92,7 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
       const created = await (kind === 'bakery'
         ? reviewService.createBakeryReview(review)
         : reviewService.createProductReview(review));
-      scoresChanged();
+      hasPosted.current = true;
       setPosted({ item, score, message: reviewSubmittedMessage(created, kind) });
       return null;
     } catch (error) {
