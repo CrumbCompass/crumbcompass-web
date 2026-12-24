@@ -16,7 +16,6 @@ import { bakeryPath, productPath, ratingOf, staticPageMeta } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
 
-
 const HomePage = () => {
   useDocumentMeta(staticPageMeta('/'));
   const { status, retry, board, pastry, choosePastry, leaders, bakeries, bakeryCount, hasProducts } = useHomeViewModel();
