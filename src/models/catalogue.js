@@ -94,3 +94,5 @@ export const searchCatalogue = (query, { bakeries, products }, limit = 5) => {
       .map((n) => ({ ...n, path: neighbourhoodPath(n) })),
   };
 };
+
+export const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;

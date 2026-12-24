@@ -8,8 +8,6 @@ import { neighbourhoodOf } from '../seo/neighbourhoods.js';
 // Ids are numbers in the API and text in the URL
 const same = (a, b) => String(a) === String(b);
 
-export const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;
-
 export const rankingPath = (categoryId, kindId) =>
   ['/product-rankings', categoryId, kindId].filter((part) => part !== undefined && part !== null).join('/');
 

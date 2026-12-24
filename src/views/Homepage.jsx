@@ -11,12 +11,11 @@ import Score from '../components/Score';
 import SearchPanel from '../components/SearchPanel';
 import windowPhoto from '../assets/photos/window.webp';
 import { PASTRY_ART } from '../components/pastryPhotos';
-import { addressOf, areaOf } from '../models/catalogue';
+import { addressOf, areaOf, reviewText } from '../models/catalogue';
 import { bakeryPath, productPath, ratingOf, staticPageMeta } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { useHomeViewModel } from '../viewmodels/useHomeViewModel';
 
-const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;
 
 const HomePage = () => {
   useDocumentMeta(staticPageMeta('/'));

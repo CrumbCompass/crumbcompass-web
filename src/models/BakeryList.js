@@ -48,8 +48,6 @@ export const subScoresOf = (stats) =>
     .map((key) => [key[0].toUpperCase() + key.slice(1), stats?.ratings?.[key]])
     .filter(([, value]) => value > 0);
 
-export const reviewText = (count) => `${count} ${count === 1 ? 'review' : 'reviews'}`;
-
 export const mapUrl = ({ name, streetName, streetNumber, zipCode }) =>
   `https://www.google.com/maps/search/?${new URLSearchParams({
     api: '1',

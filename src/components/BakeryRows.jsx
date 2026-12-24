@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { addressOf, areaOf } from '../models/catalogue';
-import { reviewText } from '../models/BakeryList';
+import { addressOf, areaOf, reviewText } from '../models/catalogue';
 import { bakeryPath, ratingOf } from '../seo/meta';
 import PastryArt from './PastryArt';
 import Score from './Score';

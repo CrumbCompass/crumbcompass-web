@@ -1,6 +1,6 @@
+import { reviewText } from '../models/catalogue';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import { reviewText } from '../models/BakeryList';
 import { productPath, ratingOf } from '../seo/meta';
 import PastryArt from './PastryArt';
 import Score from './Score';
