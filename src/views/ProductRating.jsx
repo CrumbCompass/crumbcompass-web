@@ -1,107 +1,24 @@
+import PageHead from '../components/PageHead';
+import ReviewForm from '../components/ReviewForm';
 import { useProductRatingViewModel } from '../viewmodels/useProductRatingViewModel';
-import CookieRating from '../components/CookieRatingComponent.jsx';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
 const ProductRating = () => {
   useDocumentMeta(staticPageMeta('/product-rating'));
-  const {
-    selectedBakery,
-    productRatings,
-    isSubmitting,
-    productName,
-    handleRatingChange,
-    handleCommentsChange,
-    handleSubmit,
-    goToNextStep
-  } = useProductRatingViewModel();
-  
+  const { ready, itemId } = useProductRatingViewModel();
+
   return (
-    <div className="container">
-      <div className="card">
-        <h2>Your Review:</h2>
-        <p>
-          {selectedBakery.name} - {productName}
-        </p>
-        
-        <div className="rating-container">
-          <div className="rating-row">
-            <div className="rating-label">Overall:</div>
-            <CookieRating 
-              rating={productRatings.overall} 
-              onChange={(value) => handleRatingChange('overall', value)} 
-              max={5}
-            />
-          </div>
-          
-          <div className="rating-row">
-            <div className="rating-label">Taste:</div>
-            <CookieRating 
-              rating={productRatings.taste} 
-              onChange={(value) => handleRatingChange('taste', value)} 
-              max={5}
-            />
-          </div>
-          
-          <div className="rating-row">
-            <div className="rating-label">Value:</div>
-            <CookieRating 
-              rating={productRatings.price} 
-              onChange={(value) => handleRatingChange('price', value)} 
-              max={5}
-            />
-          </div>
-          
-          <div className="rating-row">
-            <div className="rating-label">Presentation:</div>
-            <CookieRating 
-              rating={productRatings.presentation} 
-              onChange={(value) => handleRatingChange('presentation', value)} 
-              max={5}
-            />
-          </div>
-        </div>
-        
-        <div className="form-group">
-          <div className="textarea-container">
-             <textarea
-               rows="3"
-               value={productRatings.comments}
-               onChange={(e) => {
-                 // Only update if under the character limit
-                 if (e.target.value.length <= 480) {
-                   handleCommentsChange(e);
-                 }
-               }}
-               maxLength={480}
-               placeholder="Add additional comments..."
-             />
-             <div className="character-count">
-               <span className={productRatings.comments.length > 400 ? (productRatings.comments.length > 450 ? "count-warning" : "count-notice") : ""}>
-                 {productRatings.comments.length}/480
-               </span>
-             </div>
-           </div>
-        </div>
-        
-        <div className="nav-buttons">
-          <button 
-            className="btn"
-            onClick={() => goToNextStep('productSelection')}
-            disabled={isSubmitting}
-          >
-            Back
-          </button>
-          <button 
-            className="btn"
-            onClick={handleSubmit}
-            disabled={isSubmitting}
-          >
-            {isSubmitting ? 'Submitting...' : 'Next'}
-          </button>
+    <>
+      <PageHead title="Rate a pastry">
+        <p>Pick it, score it from 1 to 10 and say what it was like.</p>
+      </PageHead>
+      <div className="wrap section--tight">
+        <div className="review-page">
+          {ready ? <ReviewForm kind="product" itemId={itemId} /> : <p role="status">Checking that you&apos;re logged in…</p>}
         </div>
       </div>
-    </div>
+    </>
   );
 };
 

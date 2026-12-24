@@ -1,87 +1,18 @@
-import useAdminProductViewModel from '../../viewmodels/admin/useAdminProductViewModel';
 import Modal from '../../components/Modal';
-import Button from '../../components/Button';
-import ProductForm from '../../components/admin/AdminProductModal';
-import ProductList from '../../components/admin/AdminProductList';
-import { ShoppingBag, Plus } from 'lucide-react';
+import AdminSection from '../../components/admin/AdminSection';
+import AdminProductList from '../../components/admin/AdminProductList';
+import AdminProductModal from '../../components/admin/AdminProductModal';
+import { useAdminProductViewModel } from '../../viewmodels/admin/useAdminProductViewModel';
 
 const AdminProductView = () => {
-  const {
-    products,
-    bakeries,
-    isModalOpen,
-    currentProduct,
-    isLoading,
-    error,
-    searchTerm,
-    setSearchTerm,
-    filteredProducts,
-    handleOpenCreateModal,
-    handleOpenEditModal,
-    handleCloseModal,
-    handleSaveProduct,
-    handleDeleteProduct
-  } = useAdminProductViewModel();
-
+  const vm = useAdminProductViewModel();
   return (
-    <div className="section product-section">
-      <div className="section-header">
-        <div className="section-title">
-          <h2>
-            <ShoppingBag size={22} className="section-icon" />
-            Manage Products
-          </h2>
-          <p className="section-description">Add, edit, and manage products in the system</p>
-        </div>
-        <Button onClick={handleOpenCreateModal} disabled={isLoading}>
-          <Plus size={18} style={{ marginRight: '8px' }} />
-          Create New Product
-        </Button>
-      </div>
-
-      {/* Search Input */}
-      <div className="search-bar" style={{ marginBottom: '20px' }}>
-        <input
-          type="text"
-          placeholder="Search products by name..."
-          value={searchTerm}
-          onChange={(e) => setSearchTerm(e.target.value)}
-          style={{
-            padding: '8px 12px',
-            border: '1px solid var(--line)',
-            borderRadius: 'var(--border-radius)',
-            width: '100%',
-            maxWidth: '400px'
-          }}
-        />
-      </div>
-
-      {error && <div className="error-message">{error}</div>}
-
-      {isLoading && !products.length ? (
-        <div className="loading">Loading products...</div>
-      ) : (
-        <ProductList 
-          products={filteredProducts} 
-          onEdit={handleOpenEditModal} 
-          onDelete={handleDeleteProduct} 
-        />
-      )}
-
-      <Modal 
-        isOpen={isModalOpen} 
-        onClose={handleCloseModal}
-        title={currentProduct ? "Edit Product" : "Create Product"}
-      >
-        <ProductForm 
-          product={currentProduct} 
-          bakeries={bakeries}
-          onSubmit={handleSaveProduct} 
-          onCancel={handleCloseModal}
-          isSubmitting={isLoading}
-        />
+    <AdminSection title="Manage Products" action="Create New Product" vm={vm} search="Search products by name">
+      <AdminProductList products={vm.rows} onEdit={vm.openEdit} onDelete={vm.remove} />
+      <Modal isOpen={vm.isModalOpen} onClose={vm.closeModal} title={vm.editing ? 'Edit Product' : 'Create Product'}>
+        <AdminProductModal product={vm.editing} bakeries={vm.data.bakeries} categories={vm.data.categories} onSave={vm.save} onCancel={vm.closeModal} />
       </Modal>
-    </div>
+    </AdminSection>
   );
 };
 

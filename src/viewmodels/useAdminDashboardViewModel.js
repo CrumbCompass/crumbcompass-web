@@ -1,121 +1,52 @@
-import { useState, useEffect, useMemo } from 'react';
-import { useNavigate } from 'react-router-dom';
+import { useCallback, useEffect, useState } from 'react';
 import { useUser } from '../store/UserContext';
-import apiClient from '../services/api';
+import { readAll } from './admin/useAdminCrud';
+
+const formatDate = (value) =>
+  new Date(value).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+
+// Counts and the five newest reviews for the first admin page
+export const useAdminHomeViewModel = () => {
+  const [state, setState] = useState({ status: 'loading' }); // loading | ready | error
+
+  const load = useCallback(async () => {
+    try {
+      const [bakeries, products, bakeryReviews, productReviews, users] = await Promise.all(
+        ['/bakeries/', '/products/', '/reviews/bakery', '/reviews/product', '/users'].map(readAll),
+      );
+      const nameIn = (items, id) => items.find((item) => item.id === id)?.name ?? 'Unknown';
+      const recent = [
+        ...bakeryReviews.map((r) => ({ key: `b${r.id}`, time: r.created_at, score: r.overallRating, name: nameIn(bakeries, r.bakeryId), by: r.username })),
+        ...productReviews.map((r) => ({ key: `p${r.id}`, time: r.created_at, score: r.overallRating, name: nameIn(products, r.productId), by: r.username })),
+      ]
+        .sort((a, b) => new Date(b.time) - new Date(a.time))
+        .slice(0, 5)
+        .map((r) => ({ ...r, time: formatDate(r.time) }));
+      const held = (reviews) => reviews.filter((r) => r.status === 'pending').length;
+      setState({
+        status: 'ready',
+        counts: [
+          { label: 'Bakeries', value: bakeries.length, to: 'bakeries' },
+          { label: 'Products', value: products.length, to: 'products' },
+          { label: 'Bakery reviews', value: bakeryReviews.length, held: held(bakeryReviews), to: 'bakery-reviews' },
+          { label: 'Product reviews', value: productReviews.length, held: held(productReviews), to: 'product-reviews' },
+          { label: 'Users', value: users.length, to: 'users' },
+        ],
+        recent,
+      });
+    } catch {
+      setState({ status: 'error' });
+    }
+  }, []);
+
+  useEffect(() => {
+    load();
+  }, [load]);
+
+  return { ...state, retry: () => { setState({ status: 'loading' }); load(); } };
+};
 
 export const useAdminDashboardViewModel = () => {
-  const { currentUser, logout } = useUser();
-  const navigate = useNavigate();
-
-  // Track whether non-admin override has been acknowledged
-  const [override, setOverride] = useState(false);
-  const showWarning = useMemo(
-    () => !currentUser?.isAdmin && !override,
-    [currentUser, override]
-  );
-
-  const [loading, setLoading] = useState(true);
-  const [stats, setStats] = useState({ bakeries: 0, products: 0, reviews: 0, users: 0 });
-  const [recentActivity, setRecentActivity] = useState([]);
-
-  // Fetch dashboard data when admin access is granted
-  useEffect(() => {
-    if (showWarning) {
-      setLoading(false);
-      return;
-    }
-
-    let cancelled = false;
-    const fetchData = async () => {
-      setLoading(true);
-      try {
-        const endpoints = [
-          { key: 'bakeries', path: '/bakeries' },
-          { key: 'products', path: '/products' },
-          { key: 'bakeryReviews', path: '/reviews/bakery' },
-          { key: 'productReviews', path: '/reviews/product' },
-          { key: 'users', path: '/users' }
-        ];
-
-        const responses = await Promise.all(
-          endpoints.map(({ path }) => apiClient.get(path, true))
-        );
-
-        if (cancelled) return;
-
-        const [bakeries, products, bakeryReviews, productReviews, users] = responses;
-
-        const bakeryMap = new Map(bakeries.bakeries?.map(b => [b.id, b.name]));
-        const productMap = new Map(products.products?.map(p => [p.id, p.name]));
-
-        setStats({
-          bakeries: bakeries.bakeries?.length || 0,
-          products: products.products?.length || 0,
-          reviews: (bakeryReviews.bakeryReviews?.length || 0) + (productReviews.productReviews?.length || 0),
-          users: users.users?.length || 0
-        });
-
-        const extractReviews = (list = [], type, map, idKey) =>
-          list.slice(0, 3).map(r => ({
-            type,
-            time: r.created_at,
-            text: `New review for "${map.get(r[idKey]) || 'Unknown'}"`
-          }));
-
-        const recent = [
-          ...extractReviews(bakeryReviews.bakeryReviews, 'bakery_review', bakeryMap, 'bakeryId'),
-          ...extractReviews(productReviews.productReviews, 'product_review', productMap, 'productId')
-        ]
-          .sort((a, b) => new Date(b.time) - new Date(a.time))
-          .slice(0, 5);
-
-        setRecentActivity(recent);
-      } catch (err) {
-        console.error('Dashboard fetch error:', err);
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    fetchData();
-    return () => { cancelled = true; };
-  }, [showWarning]);
-
-  const proceedAnyway = () => setOverride(true);
-
-  const createMockAdminUser = () => {
-    localStorage.setItem(
-      'currentUser',
-      JSON.stringify({ id: 'admin1', username: 'admin', email: 'admin@example.com', isAdmin: true })
-    );
-    window.location.reload();
-  };
-
-  const formatDate = dateString => {
-    const date = new Date(dateString);
-    const today = new Date();
-    const yesterday = new Date(today);
-    yesterday.setDate(yesterday.getDate() - 1);
-
-    if (date.toDateString() === today.toDateString()) {
-      return `Today, ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-    }
-    if (date.toDateString() === yesterday.toDateString()) {
-      return `Yesterday, ${date.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
-    }
-    return date.toLocaleDateString([], { month: 'short', day: 'numeric', hour: '2-digit', minute: '2-digit' });
-  };
-
-  return {
-    currentUser,
-    logout,
-    navigate,
-    showWarning,
-    loading,
-    stats,
-    recentActivity,
-    createMockAdminUser,
-    proceedAnyway,
-    formatDate
-  };
+  const { currentUser, isLoading, logout } = useUser();
+  return { currentUser, isLoading, logout };
 };

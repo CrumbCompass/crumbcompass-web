@@ -1,15 +1,15 @@
-import React from 'react';
 import '../styles/components/other/privacypolicy.css';
 import BrandName from '../components/BrandName';
+import PageHead from '../components/PageHead';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
 const PrivacyPolicy = () => {
   useDocumentMeta(staticPageMeta('/privacy-policy'));
   return (
-    <div className="container">
-      <div className="privacy-policy">
-        <h1>Data Usage and Privacy Policy</h1>
+    <>
+      <PageHead title="Data Usage and Privacy Policy" />
+      <div className="wrap section--tight privacy-policy">
         <p>
           At <strong><BrandName /></strong>, we are committed to protecting your personal data and ensuring your privacy.
           We strictly adhere to the guidelines set forth by the General Data Protection Regulation (GDPR) to safeguard your information and respect your rights.
@@ -136,7 +136,7 @@ const PrivacyPolicy = () => {
           We are committed to addressing your concerns promptly and ensuring your data is handled responsibly.
         </p>
       </div>
-    </div>
+    </>
   );
 };
 
