@@ -62,7 +62,7 @@ const ProductCategorySelection = () => {
                     {category.kinds.map((kind) => (
                       <li key={kind.id}>
                         <Link to={kind.path}>
-                          <Plate art={kind.art} rim={kind.top ? `${kind.name}  ✦  ${kind.top.toFixed(1)} out of 10` : kind.name} />
+                          <Plate priority={false} art={kind.art} rim={kind.top ? `${kind.name}  ✦  ${kind.top.toFixed(1)} out of 10` : kind.name} />
                           <h3>{kind.name}</h3>
                           {kind.bakeryCount > 0 && (
                             <p><Score value={kind.top} /> {kind.top ? `best of ${bakeryText(kind.bakeryCount)}` : `At ${bakeryText(kind.bakeryCount)}`}</p>
