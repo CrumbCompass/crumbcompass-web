@@ -9,12 +9,12 @@ import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewM
 
 const BakeryRankings = () => {
   useDocumentMeta(staticPageMeta('/bakery-rankings'));
-  const { status, retry, bakeries, total, top, areas, area, sort, chooseArea, chooseSort } = useBakeryRankingsViewModel();
+  const { status, retry, bakeries, unrated, total, top, areas, area, sort, chooseArea, chooseSort } = useBakeryRankingsViewModel();
 
   return (
     <>
       <PageHead title="Best bakeries in Copenhagen" plate={{ art: top?.art, rim: `${top?.name ?? 'Bakeries'}  ✦  Copenhagen` }}>
-        <p>Scored from 1 to 10 by the people who eat there.</p>
+        <p>{unrated ? 'No scores yet. The first bakery you rate goes to the top.' : 'Scored from 1 to 10 by the people who eat there.'}</p>
       </PageHead>
 
       <div className="wrap section--tight">
