@@ -132,7 +132,7 @@ const organizationJsonLd = () => ({
   alternateName: SITE_ALTERNATE_NAMES,
   url: SITE_URL,
   logo: absoluteUrl('/android-chrome-512x512.png'),
-  email: 'crumbcompass@gmail.com',
+  email: 'support@crumbcompass.dk',
 });
 
 const websiteJsonLd = () => ({

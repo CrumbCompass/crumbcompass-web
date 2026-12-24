@@ -130,7 +130,7 @@ const PrivacyPolicy = () => {
           If you have any questions or concerns about our data usage policies or wish to exercise your rights under GDPR, please contact us at:
         </p>
         <p>
-          <strong>Email:</strong> <a href="crumbcompass@gmail.com">support@crumbcompass.com</a>
+          <strong>Email:</strong> <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>
         </p>
         <p>
           We are committed to addressing your concerns promptly and ensuring your data is handled responsibly.

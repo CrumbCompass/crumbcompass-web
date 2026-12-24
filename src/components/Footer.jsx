@@ -16,9 +16,9 @@ const Footer = () => (
         <li><Link to="/signup">Create account</Link></li>
       </ul>
       <ul>
-        <li><a href="mailto:crumbcompass@gmail.com">crumbcompass@gmail.com</a></li>
+        <li><a href="mailto:support@crumbcompass.dk">support@crumbcompass.dk</a></li>
         <li><a href="https://instagram.com/crumbcompass" target="_blank" rel="noopener noreferrer">Instagram</a></li>
-        <li><a href="mailto:crumbcompass@gmail.com?subject=[Bug Report]">Report a problem</a></li>
+        <li><a href="mailto:support@crumbcompass.dk?subject=[Bug Report]">Report a problem</a></li>
       </ul>
       <ul>
         <li><Link to="/privacy-policy">Privacy policy</Link></li>
