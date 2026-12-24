@@ -28,22 +28,27 @@
 .admin-scores { display: grid; grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr)); gap: 0.9rem 1rem; align-items: end; }
 
 .admin-table-box { overflow-x: auto; border: 1.5px solid var(--line); border-radius: 10px; background: var(--panel); }
-.admin-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; font-variant-numeric: tabular-nums; }
-.admin-table th, .admin-table td { padding: 0.5rem 0.9rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
+.admin-table { width: 100%; border-collapse: collapse; font-size: 0.97rem; }
+.admin-table th, .admin-table td { padding: 0.5rem 0.75rem; border-bottom: 1px solid var(--line); text-align: left; vertical-align: top; white-space: nowrap; }
 .admin-table thead th { background: var(--tint); font-weight: 700; }
 .admin-table tbody tr:last-child > * { border-bottom: 0; }
 .admin-table tbody th, .admin-table tbody td { padding-block: 0.8rem; }
 .admin-table tbody th { font-weight: 700; }
-.admin-table .admin-text { min-width: 18rem; white-space: normal; overflow-wrap: anywhere; }
+.admin-table .admin-text { min-width: 15rem; white-space: normal; overflow-wrap: anywhere; }
 .admin-table td:has(> .admin-actions) { padding-block: 0.15rem; }
 .admin-actions { display: flex; gap: 1rem; }
-.admin-actions button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--cobalt); font-weight: 700; cursor: pointer; }
+.admin-actions button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--cobalt); font-weight: 700; text-align: left; cursor: pointer; }
 .admin-actions button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .admin-actions .admin-delete { color: var(--error); }
+/* Wide tables keep their buttons in view while the rest scrolls */
+@media (min-width: 861px) {
+  .admin-table tr > :last-child { position: sticky; right: 0; border-left: 1px solid var(--line); background: var(--panel); }
+  .admin-table thead tr > :last-child { background: var(--tint); }
+}
 .admin-status { font-weight: 700; color: var(--success); }
 .admin-status--pending { color: var(--warning); }
 .admin-status--rejected { color: var(--muted); }
-.admin-reason { display: block; min-width: 12rem; white-space: normal; color: var(--muted); font-size: 0.9rem; }
+.admin-reason { display: block; min-width: 9rem; white-space: normal; color: var(--muted); font-size: 0.9rem; }
 
 /* AdminUserModal.jsx */
 .help-text { display: block; margin-bottom: 0.4rem; color: var(--muted); font-size: 0.95rem; }
