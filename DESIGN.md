@@ -20,7 +20,7 @@ Custard is never text on a light surface. The pastry photos bring all other warm
 
 ## Type
 
-Young Serif for headings and scores. It has one weight, so never ask for bold. Schibsted Grotesk for everything else. Scores use lining figures and one decimal.
+Young Serif for headings and scores. It has one weight, so never ask for bold. Schibsted Grotesk for everything else. Scores use lining figures. An average has one decimal; the score one person gave is a whole number.
 
 ## Building blocks
 
