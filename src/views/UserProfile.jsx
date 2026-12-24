@@ -103,7 +103,6 @@ const UserProfile = () => {
                 value={form.username}
                 onChange={vm.changeForm}
                 required
-                minLength={3}
                 maxLength={24}
                 autoComplete="username"
                 autoCorrect="off"

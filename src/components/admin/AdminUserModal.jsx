@@ -181,8 +181,8 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       </div>
 
       {!isEditing && (
-        <div className="form-group checkbox-group">
-          <label htmlFor="isAdmin" className="checkbox-label">
+        <div className="form-group">
+          <label htmlFor="isAdmin" className="admin-check">
             <input
               type="checkbox"
               id="isAdmin"
@@ -197,7 +197,7 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       )}
 
       {errors.form && (
-        <div className="error-text form-error" role="alert">{errors.form}</div>
+        <div className="error-message" role="alert">{errors.form}</div>
       )}
 
       <div className="form-actions">
@@ -205,7 +205,7 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
           Cancel
         </Button>
         <Button type="submit" variant="primary" disabled={isSubmitting}>
-          {isSubmitting ? "Saving..." : isEditing ? "Save changes" : "Create user"}
+          {isSubmitting ? "Saving…" : isEditing ? "Save changes" : "Create user"}
         </Button>
       </div>
     </form>
