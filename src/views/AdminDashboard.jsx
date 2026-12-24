@@ -1,4 +1,5 @@
-import { Link, Navigate, NavLink, Route, Routes } from 'react-router-dom';
+import { useEffect, useRef } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
 import PageHead from '../components/PageHead';
 import AdminCategoriesManager from '../components/admin/AdminCategoriesManager';
 import AdminBakeryReviewView from './admin/AdminBakeryReviewView';
@@ -64,6 +65,26 @@ const AdminHome = () => {
   );
 };
 
+const AdminNav = () => {
+  const { pathname } = useLocation();
+  const ref = useRef(null);
+
+  // On a phone the row of sections scrolls: keep the open one in view
+  useEffect(() => {
+    ref.current.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
+
+  return (
+    <nav ref={ref} className="admin-nav" aria-label="Admin sections">
+      <ul>
+        {SECTIONS.map(([path, label]) => (
+          <li key={path}><NavLink to={`/admin-dashboard${path && `/${path}`}`} end={!path}>{label}</NavLink></li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
+
 const AdminDashboard = () => {
   useDocumentMeta(staticPageMeta('/admin-dashboard'));
   const { currentUser, isLoading, logout } = useAdminDashboardViewModel();
@@ -80,13 +101,7 @@ const AdminDashboard = () => {
         </div>
       </PageHead>
       <div className="wrap">
-        <nav className="admin-nav" aria-label="Admin sections">
-          <ul>
-            {SECTIONS.map(([path, label]) => (
-              <li key={path}><NavLink to={`/admin-dashboard${path && `/${path}`}`} end={!path}>{label}</NavLink></li>
-            ))}
-          </ul>
-        </nav>
+        <AdminNav />
         <Routes>
           <Route path="/" element={<AdminHome />} />
           <Route path="bakeries" element={<AdminBakeryView />} />

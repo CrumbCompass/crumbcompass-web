@@ -1,8 +1,8 @@
 /* First admin page: counts and newest reviews as two ruled lists */
 .admin-home { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 2rem clamp(2rem, 5vw, 4.5rem); }
 .admin-counts { list-style: none; margin-top: 0.75rem; border-bottom: 1px solid var(--line); }
-.admin-counts li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; padding-block: 0.4rem; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+.admin-counts li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; min-height: 52px; padding-block: 0.4rem; border-top: 1px solid var(--line); }
 .admin-counts a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; }
-.admin-counts strong { font-size: 1.2rem; }
+.admin-counts strong { font-size: 1.2rem; font-variant-numeric: tabular-nums; }
 .admin-counts small { display: block; color: var(--muted); font-size: 0.9rem; }
 .admin-counts em { margin-right: 0.75rem; color: var(--warning); font-style: normal; font-weight: 600; }

@@ -201,11 +201,11 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       )}
 
       <div className="form-actions">
-        <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
-          Cancel
-        </Button>
         <Button type="submit" variant="primary" disabled={isSubmitting}>
           {isSubmitting ? "Saving…" : isEditing ? "Save changes" : "Create user"}
+        </Button>
+        <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
+          Cancel
         </Button>
       </div>
     </form>

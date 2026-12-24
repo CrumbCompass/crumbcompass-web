@@ -15,6 +15,7 @@ const SHOWN = 5;
 // the login page, which sends them back with the same state (models/afterLogin.js).
 export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave }) => {
   const { currentUser, isLoading } = useUser();
+  const { pathname } = useLocation();
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,9 +23,9 @@ export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave 
     onLeave?.();
     navigate('/login', {
       replace,
-      state: { from: window.location.pathname, reviewIntent: true, reviewType: kind, itemId },
+      state: { from: pathname, reviewIntent: true, reviewType: kind, itemId },
     });
-  }, [wanted, isLoading, currentUser, kind, itemId, replace, onLeave, navigate]);
+  }, [wanted, isLoading, currentUser, kind, itemId, pathname, replace, onLeave, navigate]);
 
   return Boolean(wanted && currentUser);
 };
