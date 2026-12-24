@@ -89,7 +89,7 @@ const SignUp = () => {
           We store your username and email for your account. Read more in the <Link to="/privacy-policy">privacy policy</Link>.
         </p>
         <button type="submit" className="btn btn-lg auth-submit" aria-disabled={isSubmitting}>
-          {isSubmitting ? 'Creating your account…' : 'Sign Up'}
+          {isSubmitting ? 'Creating your account…' : 'Sign up'}
         </button>
       </form>
       <p className="auth-links">Already have an account? <Link to="/login" state={state}>Log in</Link></p>

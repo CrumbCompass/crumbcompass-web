@@ -31,7 +31,7 @@ const ProductCategorySelection = () => {
         )}
       </PageHead>
 
-      <div className="kind-table on-cobalt">
+      {!(isEmpty && categories.length === 0) && <div className="kind-table on-cobalt">
         <div className="wrap">
           <p className="visually-hidden" role="status">{status === 'loading' ? 'Loading pastries' : ''}</p>
           {status === 'loading' && (
@@ -76,7 +76,7 @@ const ProductCategorySelection = () => {
             </div>
           )}
         </div>
-      </div>
+      </div>}
     </>
   );
 };
