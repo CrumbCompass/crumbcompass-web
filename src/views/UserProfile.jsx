@@ -46,8 +46,8 @@ const UserProfile = () => {
         {vm.memberSince && <p className="profile-since">Member since {vm.memberSince}</p>}
         <p role="status">{vm.pendingEmail && `Waiting for you to confirm ${vm.pendingEmail}: open the link we emailed there.`}</p>
         <div className="form-actions">
-          <button type="button" className="btn btn-secondary" onClick={vm.openEdit}>Edit Profile</button>
-          <button type="button" className="btn btn-secondary" onClick={vm.handleLogout}>Log Out</button>
+          <button type="button" className="btn btn-secondary" onClick={vm.openEdit}>Edit profile</button>
+          <button type="button" className="btn btn-secondary" onClick={vm.handleLogout}>Log out</button>
         </div>
       </PageHead>
 

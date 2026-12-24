@@ -40,7 +40,7 @@ const BakeryProfile = () => {
 
   if (status === 'missing') {
     return (
-      <PageHead title="We don't know that bakery">
+      <PageHead title="We don't know that bakery" plate={{}}>
         <p>The link may be old, or the bakery isn&apos;t listed yet.</p>
         <div className="bakery-head-actions"><Link className="btn" to={BACK.to}>See all bakeries</Link></div>
       </PageHead>

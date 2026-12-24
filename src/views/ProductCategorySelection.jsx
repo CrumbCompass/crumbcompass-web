@@ -23,7 +23,12 @@ const ProductCategorySelection = () => {
             ? 'No pastry has a score yet. Until then, start with the bakery you know best.'
             : 'Every plate opens a ranking: who bakes it, and what people gave it out of 10.'}
         </p>
-        {isEmpty && <div className="kind-rate"><RateButton type="bakery">Rate a bakery</RateButton></div>}
+        {isEmpty && (
+          <div className="kind-rate">
+            <RateButton type="bakery">Rate a bakery</RateButton>
+            <Link className="btn btn-secondary" to="/bakery-rankings">See all bakeries</Link>
+          </div>
+        )}
       </PageHead>
 
       <div className="kind-table on-cobalt">
@@ -38,12 +43,6 @@ const ProductCategorySelection = () => {
             <div className="kind-note" role="alert">
               <p>We couldn&apos;t reach the list of pastries just now.</p>
               <button type="button" className="btn" onClick={retry}>Try again</button>
-            </div>
-          )}
-          {status === 'ready' && categories.length === 0 && (
-            <div className="kind-note">
-              <p>The table isn&apos;t set yet: no kinds of pastry are listed.</p>
-              <Link className="btn btn-secondary" to="/bakery-rankings">See all bakeries</Link>
             </div>
           )}
           {categories.length > 0 && (

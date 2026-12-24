@@ -41,7 +41,7 @@ const Login = () => {
         />
         {error && <p className="auth-error" role="alert">{error}</p>}
         <button type="submit" className="btn btn-lg auth-submit" aria-disabled={isSubmitting}>
-          {isSubmitting ? 'Logging in…' : 'Log In'}
+          {isSubmitting ? 'Logging in…' : 'Log in'}
         </button>
       </form>
       <p className="auth-links"><Link to="/forgot-password">Forgot your password?</Link></p>

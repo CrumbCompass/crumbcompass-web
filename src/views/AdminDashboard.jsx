@@ -97,7 +97,7 @@ const AdminDashboard = () => {
       <PageHead title="Admin">
         <div className="admin-user">
           <span>{currentUser.username}</span>
-          <button type="button" className="btn btn-secondary btn-sm" onClick={logout}>Logout</button>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={logout}>Log out</button>
         </div>
       </PageHead>
       <div className="wrap">

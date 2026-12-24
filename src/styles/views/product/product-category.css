@@ -1,6 +1,6 @@
 /* Pastries: a table seen from above. Three plates across, two on a phone; a
    category takes as many columns as it has kinds, so small ones share a row. */
-.kind-rate { margin-top: 1.5rem; }
+.kind-rate { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .kind-table { background: var(--brand-cobalt); color: #fff; padding-bottom: clamp(4rem, 8vw, 7rem); overflow: clip; }
 .kind-categories, .kind-table .wrap > .kind-plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(3.5rem, 6vw, 5.5rem) clamp(1rem, 4vw, 3.5rem); }
 .kind-categories > section { grid-column: span var(--kinds); }

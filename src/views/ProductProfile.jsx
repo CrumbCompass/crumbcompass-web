@@ -81,8 +81,9 @@ const ProductProfile = () => {
 
   if (status === 'missing') {
     return (
-      <PageHead title="We don't have that pastry" back={BACK} plate={{}}>
+      <PageHead title="We don't have that pastry" plate={{}}>
         <p>It may have left the menu, or the link is wrong.</p>
+        <div className="pastry-actions"><Link className="btn" to={BACK.to}>See all pastries</Link></div>
       </PageHead>
     );
   }
