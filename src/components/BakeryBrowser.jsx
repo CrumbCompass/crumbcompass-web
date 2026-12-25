@@ -1,4 +1,4 @@
-import { useId } from 'react';
+import { startTransition, useId, useOptimistic } from 'react';
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import BakeryRows, { BakeryRowsLoading } from './BakeryRows';
@@ -13,6 +13,14 @@ const BakeryBrowser = ({ list, title, limit = Infinity }) => {
   const id = useId();
   const { status, retry, bakeries, unrated, total, areas, area, sort, min, chooseArea, chooseSort, chooseMin, clearFilters, query } = list;
   const isShort = limit !== Infinity;
+  // The filter lives in the URL, which React updates a moment later. Without this the slider
+  // jumps back in between, and fast key presses get lost on a slow phone.
+  const [shownMin, showMin] = useOptimistic(min);
+  const slideTo = (score) =>
+    startTransition(() => {
+      showMin(score > ANY ? score : 0);
+      chooseMin(score > ANY ? score : null);
+    });
 
   return (
     <section className={`bakery-browser ${isShort ? '' : 'bakery-browser--full'}`} aria-labelledby={`${id}-title`}>
@@ -31,17 +39,17 @@ const BakeryBrowser = ({ list, title, limit = Infinity }) => {
             </fieldset>
             {!unrated && (
               <div className="bakery-min">
-                <label htmlFor={`${id}-min`}>Lowest score <output htmlFor={`${id}-min`}>{min ? min.toFixed(1) : 'any'}</output></label>
+                <label htmlFor={`${id}-min`}>Lowest score <output htmlFor={`${id}-min`}>{shownMin ? shownMin.toFixed(1) : 'any'}</output></label>
                 <input
                   id={`${id}-min`}
                   type="range"
                   min={ANY}
                   max={MIN_SCORES.at(-1)}
                   step={0.5}
-                  value={min || ANY}
-                  style={{ '--filled': `${(((min || ANY) - ANY) / (MIN_SCORES.at(-1) - ANY)) * 100}%` }}
-                  aria-valuetext={min ? `${min.toFixed(1)} or higher` : 'Any score'}
-                  onChange={(e) => chooseMin(Number(e.target.value) > ANY ? Number(e.target.value) : null)}
+                  value={shownMin || ANY}
+                  style={{ '--filled': `${(((shownMin || ANY) - ANY) / (MIN_SCORES.at(-1) - ANY)) * 100}%` }}
+                  aria-valuetext={shownMin ? `${shownMin.toFixed(1)} or higher` : 'Any score'}
+                  onChange={(e) => slideTo(Number(e.target.value))}
                 />
               </div>
             )}
