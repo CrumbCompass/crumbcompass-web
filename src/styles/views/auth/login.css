@@ -3,7 +3,7 @@
 .auth h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 4.2vw, 3.4rem); }
 .auth-intro { margin: -0.5rem 0 1.5rem; font-size: 1.15rem; }
 .auth-picture { display: grid; place-items: center; min-height: 460px; border-radius: var(--border-radius); overflow: clip; background: var(--band); }
-.auth-picture img { width: min(86%, 480px); height: auto; rotate: 14deg; }
+.auth-picture img { width: min(80%, 400px); height: auto; rotate: 14deg; }
 @media (max-width: 900px) {
   .auth { grid-template-columns: minmax(0, 1fr); }
   .auth-picture { display: none; }

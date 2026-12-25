@@ -45,7 +45,7 @@ Dela Gothic One for headings, names and scores. It has one weight, so never ask 
 
 ## Layout
 
-A `.wrap` of 1340px; the counter and the colour bands run the full width. Headings are left aligned. Corners are 10 to 14px. On phones the trays stack.
+Everything uses the full width of the screen and starts at the same left edge. From 1800px the neighbourhoods stand beside the bakery list. Headings are left aligned. Corners are 10 to 14px. On phones the trays stack.
 
 ## Motion
 

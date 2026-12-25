@@ -5,3 +5,10 @@
 .bakery-areas li { display: flex; justify-content: space-between; align-items: center; gap: 1rem; border-top: 1px solid var(--line); color: var(--muted); }
 .bakery-areas a { display: inline-flex; align-items: center; min-height: 48px; font-weight: 700; }
 @media (max-width: 760px) { .bakery-after { grid-template-columns: minmax(0, 1fr); } }
+
+/* On a very wide screen the neighbourhoods stand beside the list, so a score stays near its name */
+@media (min-width: 1800px) {
+  .section--tight:has(> .bakery-after) { display: grid; grid-template-columns: minmax(0, 1fr) 30rem; grid-template-rows: auto auto 1fr; column-gap: 7rem; align-items: start; }
+  .section--tight > * { grid-column: 1; }
+  .section--tight > .bakery-after { grid-column: 2; grid-row: 1 / span 3; display: grid; grid-template-columns: minmax(0, 1fr); gap: 3rem; margin-top: 0; }
+}

@@ -10,7 +10,7 @@ import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewM
 
 const BakeryRankings = () => {
   useDocumentMeta(staticPageMeta('/bakery-rankings'));
-  const { status, retry, bakeries, unrated, total, areas, area, sort, min, chooseArea, chooseSort, chooseMin, clearFilters } = useBakeryRankingsViewModel();
+  const { status, retry, bakeries, unrated, total, areas, area, sort, missingPart, min, chooseArea, chooseSort, chooseMin, clearFilters } = useBakeryRankingsViewModel();
 
   return (
     <>
@@ -61,7 +61,7 @@ const BakeryRankings = () => {
               )}
             </div>
             <p className="bakery-count" role="status">
-              {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}{min > 0 && ` with ${min} or higher`}
+              {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}{min > 0 && ` with ${min} or higher`}{missingPart && `. We couldn't load the ${missingPart} scores, so this is sorted by overall score`}
             </p>
             {bakeries.length > 0 ? (
               <BakeryRows bakeries={bakeries} />

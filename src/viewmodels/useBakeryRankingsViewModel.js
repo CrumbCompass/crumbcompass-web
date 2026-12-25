@@ -14,7 +14,8 @@ export const useBakeryRankingsViewModel = () => {
   const area = neighbourhoodBySlug(params.get('area'));
   const sort = [...BAKERY_SORTS, ...BAKERY_PARTS].find((s) => s.key === params.get('sort'))?.key ?? 'score';
   const min = MIN_SCORES.find((score) => String(score) === params.get('min')) ?? 0;
-  const parts = useBakeryParts(catalogue.bakeries);
+  const { parts, partsFailed } = useBakeryParts(catalogue.bakeries);
+  const part = BAKERY_PARTS.find((p) => p.key === sort);
 
   const setParam = (key, value) =>
     setParams(
@@ -39,6 +40,8 @@ export const useBakeryRankingsViewModel = () => {
     areas,
     area: area && { slug: area.slug, name: area.short },
     sort,
+    // The name of the score we could not sort by; the list is then in overall order
+    missingPart: partsFailed && part ? part.name.toLowerCase() : null,
     min,
     clearFilters: () => setParams({}, { replace: true }),
     chooseMin: (score) => setParam('min', score),
