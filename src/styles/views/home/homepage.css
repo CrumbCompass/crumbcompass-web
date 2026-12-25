@@ -13,6 +13,7 @@
 .home-window { flex: 1 1 0; min-width: 0; transition: flex-grow 0.38s var(--ease-out); }
 .home-window[data-open] { flex-grow: 5.2; }
 .home-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(27 21 18 / 0.95), rgb(27 21 18 / 0.72) 36%, rgb(27 21 18 / 0.2) 68%, rgb(27 21 18 / 0.25)); }
+.home-window:first-child > img { object-position: 50% 78%; }
 .home-window-in { position: absolute; z-index: 1; left: 1.75rem; bottom: 1.6rem; width: min(27.5rem, calc(100% - 3.5rem)); }
 .home-window h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
 .home-window button[aria-expanded] { border: 0; padding: 0; background: none; color: var(--on-band); text-align: left; letter-spacing: inherit; cursor: pointer; }
@@ -61,6 +62,8 @@
   .home-windows { flex-direction: column; height: 660px; }
   .home-window { flex-basis: 60px; }
   .home-window[data-open] { flex-grow: 9; }
+  .home-window[data-open]::after { background: linear-gradient(to top, rgb(27 21 18 / 0.95), rgb(27 21 18 / 0.78) 60%, rgb(27 21 18 / 0.55) 82%, rgb(27 21 18 / 0.1)); }
+  .home-window:not([data-open])::after { background: linear-gradient(to right, rgb(27 21 18 / 0.88), rgb(27 21 18 / 0.65) 55%, rgb(27 21 18 / 0.15)); }
   .home-window-in { left: 1.15rem; bottom: 0.9rem; width: calc(100% - 2.3rem); }
   .home-window:not([data-open]) h2 { font-size: 1.45rem; }
   .home-window:not([data-open]) button { padding: 0 1.15rem; writing-mode: horizontal-tb; rotate: none; }
@@ -68,6 +71,11 @@
   .bakery-filters { gap: 1.1rem; }
 }
 @media (max-width: 760px) {
+  /* One row of neighbourhoods that scrolls sideways, so the first bakery is on the first screen */
+  .bakery-filters { grid-template-columns: minmax(0, 1fr); }
+  .bakery-filters .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter); }
+  .bakery-filters .chip { flex: none; }
+  .bakery-browser--full .bakery-filters h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .bakery-browser .score:not(.score--none) { font-size: 2.6rem; }
   .score-picks { display: grid; grid-template-columns: repeat(5, 52px); }
 }

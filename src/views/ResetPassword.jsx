@@ -11,7 +11,7 @@ const ResetPassword = () => {
 
   if (status === 'done') {
     return (
-      <AuthPage title="Password changed" art="spandauer">
+      <AuthPage title="Password changed">
         <p role="status">Your password has been changed.</p>
         <p className="auth-links"><Link to="/login">Log in with your new password</Link></p>
       </AuthPage>
@@ -20,7 +20,7 @@ const ResetPassword = () => {
 
   if (!link.accessToken) {
     return (
-      <AuthPage title="Choose a new password" art="spandauer">
+      <AuthPage title="Choose a new password">
         <p role="alert">{link.error || 'Open this page from the link in your password reset email.'}</p>
         <p className="auth-links"><Link to="/forgot-password">Send a new reset link</Link></p>
       </AuthPage>
@@ -29,7 +29,7 @@ const ResetPassword = () => {
 
   // The hidden username lets password managers save the new password for the right account
   return (
-    <AuthPage title="Choose a new password" intro={link.email ? `For ${link.email}.` : null} art="spandauer">
+    <AuthPage title="Choose a new password" intro={link.email ? `For ${link.email}.` : null}>
       <form onSubmit={handleSubmit} className={status === 'error' ? 'shake' : undefined}>
         <input type="email" name="username" autoComplete="username" value={link.email} readOnly hidden />
         <PasswordField

@@ -136,7 +136,7 @@ const ProductRankings = () => {
         {total === 0 && (
           <div className="empty">
             <h2>{area ? `None listed in ${area.short}` : 'None listed yet'}</h2>
-            <p>{area ? 'Another neighbourhood may have one.' : 'We don\'t know a bakery that sells this yet. You can already rate the bakeries themselves.'}</p>
+            <p>{area ? 'Another neighbourhood may have one.' : `${isKind ? 'We don\'t know a bakery that sells this yet.' : 'No pastry is on the list yet.'} You can already rate the bakeries themselves.`}</p>
             {area
               ? <button type="button" className="btn" onClick={() => setArea('')}>Show all of Copenhagen</button>
               : <RateButton type="bakery">Rate a bakery</RateButton>}

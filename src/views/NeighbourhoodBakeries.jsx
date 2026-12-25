@@ -1,17 +1,22 @@
 import { Link, useParams } from 'react-router-dom';
+import counter from '../assets/photos/counter.webp';
+import shop from '../assets/photos/shop-pink.webp';
+import seat from '../assets/photos/window.webp';
 import BakeryAreas from '../components/BakeryAreas';
 import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
 import PageHead from '../components/PageHead';
+import { ratingOf } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { useNeighbourhoodBakeriesViewModel } from '../viewmodels/useNeighbourhoodBakeriesViewModel';
 
 const BACK = { to: '/bakery-rankings', label: 'All bakeries' };
+const PHOTOS = [shop, counter, seat];
 
 // /bakeries-in/:slug, e.g. "Best bakeries in Nørrebro". Prerendered for search
 // engines and AI search by scripts/prerender.mjs; this is the in-app version.
 const NeighbourhoodBakeries = () => {
   const { slug } = useParams();
-  const { status, retry, area, postcode, bakeries, top, otherAreas, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
+  const { status, retry, area, postcode, bakeries, otherAreas, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
   useDocumentMeta(pageMeta);
 
   if (!area) {
@@ -26,9 +31,11 @@ const NeighbourhoodBakeries = () => {
     );
   }
 
+  const isUnrated = status === 'ready' && !bakeries.some((b) => ratingOf(b).value);
+
   return (
     <>
-      <PageHead title={`Best bakeries in ${area.short}`} back={BACK} art={top?.art ?? 'cardamom'}>
+      <PageHead title={`${isUnrated ? 'Bakeries' : 'Best bakeries'} in ${area.short}`} back={BACK} photos={PHOTOS}>
         <p>Postcode {postcode}, near {area.landmarks}.</p>
       </PageHead>
 
@@ -48,6 +55,7 @@ const NeighbourhoodBakeries = () => {
             <Link className="btn" to={BACK.to}>See all bakeries</Link>
           </div>
         )}
+        {bakeries.length > 0 && isUnrated && <p className="bakery-count">None rated yet.</p>}
         {bakeries.length > 0 && <BakeryRows bakeries={bakeries} />}
         <div className="bakery-after"><BakeryAreas title="Other neighbourhoods" areas={otherAreas} /></div>
       </div>

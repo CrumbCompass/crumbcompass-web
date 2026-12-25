@@ -9,19 +9,22 @@ const windowsFrom = (art) => {
   return [0, 1, 2].map((i) => PASTRIES[(start + i) % PASTRIES.length].key);
 };
 
-// Top of every inner page. `art` is the pastry to picture (a key of PASTRIES).
+// Top of every inner page. `art` is the pastry to picture (a key of PASTRIES); pages about
+// a street of bakeries pass three `photos` instead.
 // Children sit under the title (intro, score, buttons).
-const PageHead = ({ title, back, art, children }) => (
-  <header className={`page-head on-band ${art ? 'page-head--art' : ''}`}>
+const PageHead = ({ title, back, art, photos, children }) => (
+  <header className={`page-head on-band ${art || photos ? 'page-head--art' : ''}`}>
     <div className="wrap">
       <div className="page-head-body">
         {back && <Link className="page-head-back" to={back.to}>{back.label}</Link>}
         <h1>{title}</h1>
         {children}
       </div>
-      {art && (
+      {(art || photos) && (
         <div className="page-head-windows" key={art} aria-hidden="true">
-          {windowsFrom(art).map((key, i) => <PhotoWindow key={key} art={key} priority={i === 0} />)}
+          {photos
+            ? photos.map((src, i) => <PhotoWindow key={src} src={src} priority={i === 0} />)
+            : windowsFrom(art).map((key, i) => <PhotoWindow key={key} art={key} priority={i === 0} />)}
         </div>
       )}
     </div>
@@ -32,6 +35,7 @@ PageHead.propTypes = {
   title: PropTypes.node.isRequired,
   back: PropTypes.shape({ to: PropTypes.string.isRequired, label: PropTypes.string.isRequired }),
   art: PropTypes.string,
+  photos: PropTypes.arrayOf(PropTypes.string),
   children: PropTypes.node,
 };
 

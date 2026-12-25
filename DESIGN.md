@@ -4,7 +4,7 @@ The look of CRUMB. COMPASS on the web, one of two alternatives (the other is Bak
 
 ## Idea
 
-You walk past bakery windows in the morning and stop at the one that has what you want. The homepage has a search field and five windows; one is always open and shows who does it best. The same windows return at the top of every inner page and as the street of pastries.
+You walk past bakery windows in the morning and stop at the one that has what you want. The homepage has a search field and five windows; one is always open and shows who does it best. The same windows return at the top of the lists and pastry pages and as the street of pastries. Forms have no picture, and a bakery without a scored pastry gets ten score buttons instead of a photo that isn't theirs.
 
 The colours, fonts and logo are the Morning Light brand guidelines (2026-12-10), unchanged.
 

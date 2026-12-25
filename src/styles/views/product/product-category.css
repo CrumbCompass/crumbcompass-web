@@ -17,6 +17,7 @@
 .kind-windows .photo-window, .kind-windows .skeleton { height: clamp(260px, 26vw, 360px); border-radius: var(--border-radius); }
 .kind-windows .photo-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(27 21 18 / 0.94), rgb(27 21 18 / 0.7) 30%, rgb(27 21 18 / 0.08) 68%); }
 .kind-windows .photo-window:not(.photo-window--cut) > img { object-position: 50% 72%; }
+.kind-windows .photo-window[data-art="cardamom"] > img { object-position: 50% 56%; }
 .kind-windows .photo-window > svg { bottom: 34%; }
 .kind-windows .photo-window--cut > img { inset: 4% 8% 26%; height: 70%; }
 .kind-name { position: absolute; z-index: 1; inset: auto 1.25rem 1.1rem; }
@@ -35,4 +36,5 @@
   .kind-windows li { grid-column: span var(--phone); }
   .kind-windows .photo-window, .kind-windows .skeleton { height: 232px; }
   .kind-name { inset: auto 0.9rem 0.9rem; }
+  .kind-name p { flex-direction: column; }
 }

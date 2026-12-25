@@ -10,7 +10,7 @@ const ForgotPassword = () => {
 
   if (status === 'sent') {
     return (
-      <AuthPage title="Check your inbox" art="croissant">
+      <AuthPage title="Check your inbox">
         <p role="status">{message}</p>
         <p className="auth-links">Open the link in the email to choose a new password. Look in your spam folder too.</p>
         <p className="auth-links"><Link to="/login">Back to login</Link></p>
@@ -19,7 +19,7 @@ const ForgotPassword = () => {
   }
 
   return (
-    <AuthPage title="Reset your password" intro="Enter the email you signed up with and we'll send you a reset link." art="croissant">
+    <AuthPage title="Reset your password" intro="Enter the email you signed up with and we'll send you a reset link.">
       <form onSubmit={handleSubmit} className={status === 'error' ? 'shake' : undefined}>
         <div className="form-group">
           <label htmlFor="reset-email">Email:</label>

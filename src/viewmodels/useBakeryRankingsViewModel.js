@@ -39,7 +39,6 @@ export const useBakeryRankingsViewModel = () => {
     bakeries,
     unrated: status === 'ready' && !catalogue.bakeries.some((b) => ratingOf(b).value),
     total: catalogue.bakeries.length,
-    top: useMemo(() => listBakeries(catalogue)[0]?.best ?? null, [catalogue]),
     areas,
     area: area && { slug: area.slug, name: area.short },
     sort,

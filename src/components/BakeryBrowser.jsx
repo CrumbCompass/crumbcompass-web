@@ -15,7 +15,7 @@ const BakeryBrowser = ({ list, title, limit = Infinity }) => {
   const isShort = limit !== Infinity;
 
   return (
-    <section className="bakery-browser" aria-labelledby={`${id}-title`}>
+    <section className={`bakery-browser ${isShort ? '' : 'bakery-browser--full'}`} aria-labelledby={`${id}-title`}>
       <div className="bakery-filters">
         <h2 id={`${id}-title`}>{title}</h2>
         {status === 'ready' && total > 0 && (
@@ -75,7 +75,7 @@ const BakeryBrowser = ({ list, title, limit = Infinity }) => {
         {status === 'ready' && total > 0 && (
           <>
             <p className="bakery-count" role="status">
-              {bakeries.length === total ? count(total) : `${bakeries.length} of ${count(total)}`}{area && ` in ${area.name}`}{min > 0 && `, ${min.toFixed(1)} or higher`}
+              {bakeries.length === total ? count(total) : `${bakeries.length} of ${count(total)}`}{area && ` in ${area.name}`}{min > 0 && `, ${min.toFixed(1)} or higher`}{unrated && ', none rated yet'}
             </p>
             {bakeries.length > 0 ? (
               <BakeryRows bakeries={bakeries.slice(0, limit)} as="h3" />

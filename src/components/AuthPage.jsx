@@ -1,10 +1,10 @@
 import PropTypes from 'prop-types';
 import PageHead from './PageHead';
 
-// Log in, sign up and the password pages: a page head with a picture, and a narrow form.
-const AuthPage = ({ title, intro = null, art = 'cardamom', children }) => (
+// Log in, sign up and the password pages: a title and a narrow form, no picture in the way.
+const AuthPage = ({ title, intro = null, children }) => (
   <>
-    <PageHead title={title} art={art}>{intro && <p>{intro}</p>}</PageHead>
+    <PageHead title={title}>{intro && <p>{intro}</p>}</PageHead>
     <div className="wrap section--tight"><div className="narrow">{children}</div></div>
   </>
 );
@@ -12,7 +12,6 @@ const AuthPage = ({ title, intro = null, art = 'cardamom', children }) => (
 AuthPage.propTypes = {
   title: PropTypes.string.isRequired,
   intro: PropTypes.node,
-  art: PropTypes.string,
   children: PropTypes.node.isRequired,
 };
 

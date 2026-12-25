@@ -1,9 +1,9 @@
 import { useRef } from 'react';
 import { flushSync } from 'react-dom';
 import PropTypes from 'prop-types';
-import RateButton from './RateButton';
 import ReviewItem from './ReviewItem';
 import ReviewSummary from './ReviewSummary';
+import ScorePicks from './ScorePicks';
 
 // The review form stores "Review for <bakery>" when the comment is left empty; nobody wrote that.
 const writtenText = (review, bakery) => (review.review === `Review for ${bakery.name}` ? '' : review.review ?? '');
@@ -49,7 +49,7 @@ const BakeryReviews = ({ bakery, status, retry, reviews, more, showMore, subScor
         {status === 'ready' && reviews.length === 0 && (
           <div className="bakery-first">
             <p>Nobody has reviewed {bakery.name} yet. Been there? Your score is the first.</p>
-            <RateButton type="bakery" item={bakery}>Write the first review</RateButton>
+            <ScorePicks type="bakery" item={bakery} />
           </div>
         )}
         {status === 'ready' && reviews.length > 0 && (

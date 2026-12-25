@@ -20,7 +20,7 @@ const SignUp = () => {
   };
 
   return (
-    <AuthPage title="Create an account" intro="Then you can score what you eat." art="snegle">
+    <AuthPage title="Create an account" intro="Then you can score what you eat.">
       <form
         ref={formRef}
         onSubmit={submit}
