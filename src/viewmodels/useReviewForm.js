@@ -4,6 +4,7 @@ import reviewService from '../services/reviewService';
 import { useUser } from '../store/UserContext';
 import { searchCatalogue } from '../models/catalogue';
 import { reviewSubmittedMessage } from '../models/Review';
+import { clearDraft, readDraft, saveDraft } from '../models/reviewDraft';
 import { reviewErrors, reviewPayload } from '../models/reviewForm';
 import { useCatalogue } from './useCatalogue';
 import { scoresChanged } from './scoresVersion';
@@ -39,13 +40,21 @@ export const useRatingPage = (kind) => {
 };
 
 export const useReviewForm = ({ initialKind, initialItem = null, initialItemId = null }) => {
-  const [chosenKind, setKind] = useState(null);
+  const { currentUser } = useUser();
+  const { pathname, search } = useLocation();
+  // What was typed when the session ended, if it is about this item
+  const [draft] = useState(() => {
+    const kept = readDraft(currentUser?.id);
+    const wanted = initialItem?.id ?? initialItemId;
+    return kept && (!wanted || (kept.kind === initialKind && kept.itemId === wanted)) ? kept : null;
+  });
+  const [chosenKind, setKind] = useState(draft?.kind ?? null);
   const [query, setQuery] = useState('');
   // undefined until the visitor picks or changes something: then the initial item counts
   const [picked, setPicked] = useState(undefined);
-  const [score, setScore] = useState(null);
-  const [subScores, setSubScores] = useState({});
-  const [comment, setComment] = useState('');
+  const [score, setScore] = useState(draft?.score ?? null);
+  const [subScores, setSubScores] = useState(draft?.subScores ?? {});
+  const [comment, setComment] = useState(draft?.comment ?? '');
   const [errors, setErrors] = useState({});
   const [shaking, setShaking] = useState(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -59,6 +68,7 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
     isOpen.current = true;
     return () => {
       isOpen.current = false;
+      clearDraft(); // closed by the visitor; a page that is left for the login page never gets here
       if (hasPosted.current) scoresChanged();
     };
   }, []);
@@ -69,7 +79,7 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
   const kind = chosenKind ?? (noPastries ? 'bakery' : initialKind);
   const all = catalogue[LIST[kind]];
   // The catalogue's version of the item also has its bakery and picture
-  const wantedId = initialItem?.id ?? initialItemId;
+  const wantedId = initialItem?.id ?? initialItemId ?? draft?.itemId;
   const initial = (wantedId ? all.find((i) => i.id === wantedId) : null) ?? initialItem;
   const item = picked === undefined ? initial : picked;
   const found = query.trim() ? searchCatalogue(query, catalogue, Infinity)[LIST[kind]] : all.slice(0, SHOWN);
@@ -96,11 +106,13 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
       return first;
     }
     setIsSubmitting(true);
+    saveDraft({ userId: currentUser?.id, from: pathname + search, kind, itemId: item.id, score, subScores, comment });
     try {
       const review = reviewPayload({ kind, item, score, subScores, comment });
       const created = await (kind === 'bakery'
         ? reviewService.createBakeryReview(review)
         : reviewService.createProductReview(review));
+      clearDraft();
       if (!isOpen.current) {
         scoresChanged(); // closed while posting
         return null;
@@ -137,7 +149,8 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
     // Focus follows only what the visitor did, not the first render
     hasChanged: picked !== undefined,
     pick: setPicked,
-    unpick: () => setPicked(null),
+    // The optional scores were about the old item, and are folded away for the next one
+    unpick: () => { setPicked(null); setSubScores({}); },
     score,
     setScore: (value) => { setScore(value); clearError('score'); },
     subScores,

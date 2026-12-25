@@ -47,6 +47,8 @@ describe('rankings', () => {
   it('counts bakeries, not products, and leaves out empty categories', () => {
     const board = kindBoard(catalogue);
     expect(board.map((c) => c.name)).toEqual(['Pastries', 'Bread']);
+    const direct = kindBoard({ categories: [{ id: 3, name: 'Cakes' }, { id: 4, name: 'Empty' }], products: [{ id: 1, name: 'Cake', categoryId: 3 }] });
+    expect(direct).toMatchObject([{ name: 'Cakes', path: '/product-rankings/3', kinds: [] }]);
     expect(board[0].kinds.map((k) => [k.name, k.art, k.bakeryCount, k.top])).toEqual([['Cardamom bun', 'cardamom', 3, 9.7], ['Tebirkes', null, 0, null]]);
     expect(board[0].kinds[0].path).toBe('/product-rankings/1/5');
     expect(rankingPath()).toBe('/product-rankings');

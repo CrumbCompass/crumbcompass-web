@@ -79,8 +79,9 @@ export const useUserProfileViewModel = () => {
         username: form.username.trim(),
         email: form.email.trim(),
       });
-      if (isLeaving.current) return; // logged out while saving
-      setUser(User.fromApiResponse(updated));
+      // Logged out while saving, here or on a later page: stay logged out
+      if (isLeaving.current) return;
+      setUser((current) => (current?.id === userId ? User.fromApiResponse(updated) : current));
       setPendingEmail(updated.pendingEmail || null);
       setForm(null);
       showSuccess(

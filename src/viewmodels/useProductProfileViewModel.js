@@ -5,11 +5,18 @@ import reviewService from '../services/reviewService';
 import { pastryKeyOf } from '../models/catalogue';
 import { filterProducts, findKind, averageSubScores } from '../models/ProductRanking';
 import { ProductReview, ReviewSummary } from '../models/Review';
-import { productMeta, ratingOf } from '../seo/meta';
+import { SITE_NAME, productMeta, ratingOf, staticPageMeta } from '../seo/meta';
 import { useCatalogue } from './useCatalogue';
 import { keepReady, useScoresVersion } from './scoresVersion';
 
 const RELATED = 4;
+
+const NOT_FOUND_META = {
+  ...staticPageMeta('/product-rankings', null),
+  title: `Pastry not found | ${SITE_NAME}`,
+  description: `This pastry is not on ${SITE_NAME}.`,
+  noindex: true,
+};
 
 const loadProduct = async (productId) => {
   const [product, reviews, summary] = await Promise.all([
@@ -58,7 +65,10 @@ export const useProductProfileViewModel = (productId) => {
   // The API's average, so this page and the rankings round the same way
   const { value, count } = ratingOf(product);
   const details = useMemo(() => averageSubScores(reviews ?? []), [reviews]);
-  const pageMeta = useMemo(() => product && productMeta(product, product.bakery), [product]);
+  const pageMeta = useMemo(
+    () => (status === 'missing' ? NOT_FOUND_META : product && productMeta(product, product.bakery)),
+    [status, product]
+  );
 
   // Extras from the shared catalogue; the page is complete without them
   const { category, kind } = findKind(catalogue.categories, product?.categoryId, product?.subcategoryId);

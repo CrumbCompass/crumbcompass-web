@@ -18,13 +18,15 @@ const LINES = {
 
 // The bakery counter: six pastries side by side. The one you point at, tab to or tap
 // opens and shows who bakes it best. `pastry` is the one that is open at first.
+const readsWithKeyboard = (counter) => counter.querySelector('.counter-more :focus-visible');
+
 const PastryCounter = ({ board, pastry, status, retry, hasProducts }) => {
   const [chosen, setChosen] = useState(null);
   const open = chosen ?? pastry;
 
   return (
     <section className="counter" aria-label="Choose a pastry">
-      {board.map(({ key, name, path, leaders }) => {
+      {board.map(({ key, name, path, pathName, leaders }) => {
         const isOpen = key === open;
         return (
           <div
@@ -34,7 +36,7 @@ const PastryCounter = ({ board, pastry, status, retry, hasProducts }) => {
             data-open={isOpen || undefined}
             // On a phone the tray above closes and pulls this one up, maybe off the screen
             onTransitionEnd={(e) => isOpen && e.target === e.currentTarget && e.propertyName === 'height' && e.currentTarget.scrollIntoView({ block: 'nearest' })}
-            onPointerEnter={(e) => e.pointerType === 'mouse' && setChosen(key)}
+            onPointerEnter={(e) => e.pointerType === 'mouse' && !readsWithKeyboard(e.currentTarget.parentElement) && setChosen(key)}
           >
             <img src={PASTRY_ART[key]} alt="" width={560} height={560} />
             <div className="counter-in">
@@ -62,7 +64,7 @@ const PastryCounter = ({ board, pastry, status, retry, hasProducts }) => {
                           </li>
                         ))}
                       </ol>
-                      <Link className="counter-all" to={path}>All {name.toLowerCase()} scores</Link>
+                      <Link className="counter-all" to={path}>{pathName}</Link>
                     </>
                   )}
                   {status === 'ready' && leaders.length === 0 && (

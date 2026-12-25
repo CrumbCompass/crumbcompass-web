@@ -59,11 +59,14 @@ export const pastryBoard = ({ products, categories }) =>
       .flatMap((c) => (c.subcategories ?? []).map((s) => ({ ...s, categoryId: s.categoryId ?? c.id })))
       .filter((s) => pastryKeyOf(s.name) === pastry.key);
     const [sub] = subs;
+    // Several kinds of croissant: only the category's ranking has them all
+    const whole = subs.length > 1 && categories.find((c) => c.id === sub.categoryId);
     return {
       ...pastry,
       products: products.filter((p) => p.art === pastry.key),
-      // Several kinds of croissant: only the category's ranking has them all
-      path: sub ? ['/product-rankings', sub.categoryId, subs.length === 1 && sub.id].filter(Boolean).join('/') : '/product-categories',
+      path: sub ? ['/product-rankings', sub.categoryId, !whole && sub.id].filter(Boolean).join('/') : '/product-categories',
+      // What that page lists
+      pathName: !sub ? 'All pastries' : whole ? `All ${whole.name.toLowerCase()}, ranked` : `All ${pastry.name.toLowerCase()} scores`,
     };
   });
 

@@ -42,6 +42,8 @@ export const useBakeryRankingsViewModel = () => {
     sort,
     // The name of the score we could not sort by; the list is then in overall order
     missingPart: partsFailed && part ? part.name.toLowerCase() : null,
+    // The scores to sort by are still on their way: no other order in the meantime
+    isSorting: Boolean(part && !parts && !partsFailed && catalogue.bakeries.length),
     min,
     clearFilters: () => setParams({}, { replace: true }),
     chooseMin: (score) => setParam('min', score),

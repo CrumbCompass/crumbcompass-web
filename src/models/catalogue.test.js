@@ -49,7 +49,8 @@ describe('catalogue', () => {
     expect(one.find((p) => p.key === 'cardamom').products).toEqual([]);
 
     const two = board([{ id: 8, name: 'Butter croissant' }, { id: 9, name: 'Almond croissant' }], []);
-    expect(two.find((p) => p.key === 'croissant').path).toBe('/product-rankings/1');
+    expect(two.find((p) => p.key === 'croissant')).toMatchObject({ path: '/product-rankings/1', pathName: 'All pastries, ranked' });
+    expect(one.find((p) => p.key === 'croissant').pathName).toBe('All croissant scores');
   });
 
   it('works with an empty site', () => {

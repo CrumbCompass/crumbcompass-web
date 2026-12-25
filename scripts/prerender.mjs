@@ -15,6 +15,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { byScore } from '../src/models/catalogue.js';
 import {
   INDEXABLE_STATIC_PATHS,
   STATIC_PATHS,
@@ -93,8 +94,6 @@ const ratingText = (item) => {
   return value && count > 0 ? `${value}/10 (${count} review${count === 1 ? '' : 's'})` : 'not rated yet';
 };
 
-const byRating = (a, b) => (ratingOf(b).value || 0) - (ratingOf(a).value || 0);
-
 // ---------- API ----------
 
 const getJson = async (path) => {
@@ -150,10 +149,10 @@ const productListItem = (product, bakery) =>
 const staticBody = (path, meta, { bakeries, products, bakeryById }) => {
   const heading = `<h1>${escapeHtml(meta.title.replace(` | ${SITE_NAME}`, ''))}</h1><p>${escapeHtml(meta.description)}</p>`;
   if (path === '/bakery-rankings' && bakeries.length) {
-    return `<main>${heading}<ol>${[...bakeries].sort(byRating).map(bakeryListItem).join('')}</ol></main>`;
+    return `<main>${heading}<ol>${[...bakeries].sort(byScore).map(bakeryListItem).join('')}</ol></main>`;
   }
   if (path === '/product-rankings' && products.length) {
-    const top = [...products].sort(byRating).slice(0, 100);
+    const top = [...products].sort(byScore).slice(0, 100);
     return `<main>${heading}<ol>${top.map((p) => productListItem(p, bakeryById.get(p.bakeryId))).join('')}</ol></main>`;
   }
   return '';
@@ -184,7 +183,7 @@ const bakeryBody = (bakery, products) => {
     order ? `<p>${order}</p>` : '',
     website ? `<p><a href="${escapeHtml(website)}" rel="noopener">Bakery website</a></p>` : '',
     products.length
-      ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byRating).map((p) => productListItem(p)).join('')}</ul>`
+      ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byScore).map((p) => productListItem(p)).join('')}</ul>`
       : '',
     '</main>',
   ].join('');
@@ -199,7 +198,7 @@ const neighbourhoodBody = (area, meta, bakeries, productsByBakery) =>
     `<p>${escapeHtml(meta.description)}</p>`,
     `<p>Updated ${TODAY}. Ratings come from CRUMB. COMPASS reviewers; each bakery's page has the latest reviews. Check opening hours on the bakery's own website before you go.</p>`,
     '<ol>',
-    ...[...bakeries].sort(byRating).map((bakery) => {
+    ...[...bakeries].sort(byScore).map((bakery) => {
       const address = bakeryAddress(bakery).text;
       const order = orderText(productsByBakery.get(bakery.id) || []);
       return (

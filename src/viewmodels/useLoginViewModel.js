@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useUser } from '../store/UserContext';
 import { afterLogin } from '../models/afterLogin';
+import { draftIntent, hasDraft, readDraft } from '../models/reviewDraft';
 
 export const useLoginViewModel = () => {
   const { currentUser, login } = useUser();
@@ -15,7 +16,7 @@ export const useLoginViewModel = () => {
   // Runs after logging in here, and for visitors who already were
   useEffect(() => {
     if (!currentUser) return;
-    const next = afterLogin(currentUser, state);
+    const next = afterLogin(currentUser, state ?? draftIntent(readDraft(currentUser.id)));
     navigate(next.path, { replace: true, state: next.state });
   }, [currentUser, state, navigate]);
 
@@ -38,6 +39,6 @@ export const useLoginViewModel = () => {
     isSubmitting, error, handleSubmit,
     // Handed on to the sign-up page, so a new account also returns to the review
     state,
-    isReviewing: Boolean(state?.reviewIntent),
+    isReviewing: Boolean(state?.reviewIntent) || hasDraft(),
   };
 };

@@ -30,7 +30,7 @@ const AdminReviewList = ({ kind, noun, reviews, items, onEdit, onDelete, onModer
   >
     {reviews.map((review) => {
       const id = kind === 'bakery' ? review.bakeryId : review.productId;
-      const name = items.find((item) => item.id === id)?.name ?? review[`${kind}_name`] ?? `Unknown ${kind}`;
+      const name = items.find((item) => item.id === id)?.label ?? review[`${kind}_name`] ?? `Unknown ${kind}`;
       const status = review.status || 'approved';
       return (
         <tr key={review.id}>

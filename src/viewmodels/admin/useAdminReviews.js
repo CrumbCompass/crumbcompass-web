@@ -1,16 +1,24 @@
 import { useMemo, useState } from 'react';
 import reviewService from '../../services/reviewService';
+import { addressOf } from '../../models/catalogue';
 import { readAll, useAdminCrud } from './useAdminCrud';
 
 const PAGE = 50;
 const searchIn = (review) => review.review;
 
+// `label` tells two croissants, or two shops of one bakery, apart
+export const withPlace = (items, bakeries) => {
+  const nameOf = new Map(bakeries.map((b) => [b.id, b.name]));
+  return items.map((item) => ({ ...item, label: [item.name, nameOf.get(item.bakeryId) ?? addressOf(item)].filter(Boolean).join(', ') }));
+};
+
 const loader = (kind) => async () => {
-  const [rows, items] = await Promise.all([
+  const [rows, bakeries, products] = await Promise.all([
     readAll(`/reviews/${kind}`),
-    readAll(kind === 'bakery' ? '/bakeries/' : '/products/'),
+    readAll('/bakeries/'),
+    kind === 'product' ? readAll('/products/') : [],
   ]);
-  return { rows, items };
+  return { rows, items: withPlace(kind === 'bakery' ? bakeries : products, bakeries) };
 };
 const LOAD = { bakery: loader('bakery'), product: loader('product') };
 

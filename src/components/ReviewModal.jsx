@@ -39,11 +39,13 @@ const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSel
   });
 
   const review = resumed ?? { kind: initialReviewType, item: initialSelectedItem };
+  // `key` below: going back to another bakery's page with the dialog open starts a new review,
+  // instead of moving these words to that bakery
   const isChecking = isOpen && isLoading && !currentUser;
 
   return (
     <Modal isOpen={ready || isChecking || Boolean(resumed)} onClose={close} title={review.item ? 'Your score' : 'Rate a pastry or bakery'}>
-      {isChecking ? <p role="status">Checking that you&apos;re logged in…</p> : <ReviewForm {...review} onDone={close} />}
+      {isChecking ? <p role="status">Checking that you&apos;re logged in…</p> : <ReviewForm key={`${review.kind}-${review.item?.id ?? review.itemId}`} {...review} onDone={close} />}
     </Modal>
   );
 };

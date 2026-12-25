@@ -124,58 +124,61 @@ const ReviewForm = ({ kind: initialKind = 'product', item: initialItem = null, i
   const handleSubmit = async (event) => {
     event.preventDefault();
     const failed = await form.submit();
-    formRef.current?.querySelector(`[data-field="${failed}"] :is(input, textarea)`)?.focus();
+    formRef.current?.querySelector(`[data-field="${failed}"] :is(input, textarea, button)`)?.focus();
   };
 
   return (
     <form ref={formRef} onSubmit={handleSubmit} noValidate data-direction={hasChanged ? 'forward' : undefined}>
-      <div className="review-chosen">
-        {kind === 'product' && <PastryArt art={item.art} size={52} />}
-        <p className="found-name"><strong>{item.name}</strong><small>{placeOf(kind, item)}</small></p>
-        <button type="button" className="btn-link" onClick={form.unpick}>Change</button>
-      </div>
-
-      <div {...shakeOn('score')}>
-        <RatingComponent value={form.score} onChange={form.setScore} error={errors.score} />
-      </div>
-
-      <div {...shakeOn('comment')}>
-        <label htmlFor={`${id}-comment`}>What was it like?</label>
-        <textarea
-          id={`${id}-comment`}
-          rows={3}
-          maxLength={COMMENT_MAX}
-          required={COMMENT_REQUIRED}
-          value={comment}
-          onChange={(e) => form.setComment(e.target.value)}
-          aria-invalid={Boolean(errors.comment)}
-          aria-describedby={`${id}-hint${errors.comment ? ` ${id}-error` : ''}`}
-        />
-        {errors.comment && <p className="error-text" id={`${id}-error`} role="alert">{errors.comment}</p>}
-        <p className="form-hint" id={`${id}-hint`}>
-          {COMMENT_REQUIRED ? 'One line is enough.' : 'Optional.'}
-          {comment.length > COMMENT_MAX - 100 && ` ${COMMENT_MAX - comment.length} characters left.`}
-        </p>
-      </div>
-
-      <details className="review-more">
-        <summary>Add more scores (optional)</summary>
-        <div className="review-more-grid">
-          {SUB_SCORES[kind].map(([field, label]) => (
-            <div key={field}>
-              <label htmlFor={`${id}-${field}`}>{label}</label>
-              <select
-                id={`${id}-${field}`}
-                value={form.subScores[field] ?? ''}
-                onChange={(e) => form.setSubScore(field, Number(e.target.value) || null)}
-              >
-                <option value="">No score</option>
-                {Array.from({ length: 10 }, (_, i) => 10 - i).map((n) => <option key={n} value={n}>{n}</option>)}
-              </select>
-            </div>
-          ))}
+      {/* Locked while posting: a change now would not be in the review that is on its way */}
+      <fieldset className="review-fields" disabled={form.isSubmitting}>
+        <div className="review-chosen">
+          {kind === 'product' && <PastryArt art={item.art} size={52} />}
+          <p className="found-name"><strong>{item.name}</strong><small>{placeOf(kind, item)}</small></p>
+          <button type="button" className="btn-link" onClick={form.unpick}>Change</button>
         </div>
-      </details>
+
+        <div {...shakeOn('score')}>
+          <RatingComponent value={form.score} onChange={form.setScore} error={errors.score} />
+        </div>
+
+        <div {...shakeOn('comment')}>
+          <label htmlFor={`${id}-comment`}>What was it like?</label>
+          <textarea
+            id={`${id}-comment`}
+            rows={3}
+            maxLength={COMMENT_MAX}
+            required={COMMENT_REQUIRED}
+            value={comment}
+            onChange={(e) => form.setComment(e.target.value)}
+            aria-invalid={Boolean(errors.comment)}
+            aria-describedby={`${id}-hint${errors.comment ? ` ${id}-error` : ''}`}
+          />
+          {errors.comment && <p className="error-text" id={`${id}-error`} role="alert">{errors.comment}</p>}
+          <p className="form-hint" id={`${id}-hint`}>
+            {COMMENT_REQUIRED ? 'One line is enough.' : 'Optional.'}
+            {comment.length > COMMENT_MAX - 100 && ` ${COMMENT_MAX - comment.length} characters left.`}
+          </p>
+        </div>
+
+        <details className="review-more">
+          <summary>Add more scores (optional)</summary>
+          <div className="review-more-grid">
+            {SUB_SCORES[kind].map(([field, label]) => (
+              <div key={field}>
+                <label htmlFor={`${id}-${field}`}>{label}</label>
+                <select
+                  id={`${id}-${field}`}
+                  value={form.subScores[field] ?? ''}
+                  onChange={(e) => form.setSubScore(field, Number(e.target.value) || null)}
+                >
+                  <option value="">No score</option>
+                  {Array.from({ length: 10 }, (_, i) => 10 - i).map((n) => <option key={n} value={n}>{n}</option>)}
+                </select>
+              </div>
+            ))}
+          </div>
+        </details>
+      </fieldset>
 
       <div {...shakeOn('form')}>
         {errors.form && <p className="error-message" role="alert">{errors.form}</p>}

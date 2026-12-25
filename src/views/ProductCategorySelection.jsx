@@ -55,12 +55,12 @@ const ProductCategorySelection = () => {
           </div>
         )}
         {categories.map((category) => (
-          <section key={category.id} aria-labelledby={`kind-${category.id}`} data-few={category.kinds.length < 3 ? category.kinds.length : undefined}>
+          <section key={category.id} aria-labelledby={`kind-${category.id}`} data-few={category.kinds.length && category.kinds.length < 3 ? category.kinds.length : undefined}>
             <div className="kind-heading">
               <h2 id={`kind-${category.id}`}>{category.name}</h2>
               <Link to={category.path}>All {category.name.toLowerCase()}, ranked</Link>
             </div>
-            <ul className="kind-trays">
+            {category.kinds.length > 0 && <ul className="kind-trays">
               {category.kinds.map((kind, i) => (
                 <li key={kind.id} style={{ '--wide': span(i, category.kinds.length, 4), '--phone': span(i, category.kinds.length, 2) }}>
                   <Link to={kind.path} className="kind-tray on-band" data-pastry={kind.art ?? 'other'}>
@@ -75,7 +75,7 @@ const ProductCategorySelection = () => {
                   </Link>
                 </li>
               ))}
-            </ul>
+            </ul>}
           </section>
         ))}
       </div>}

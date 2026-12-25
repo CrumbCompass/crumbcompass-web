@@ -27,7 +27,7 @@ const AdminReviewModal = ({ kind, noun, review = null, items, onSave, onCancel }
     <AdminForm onSave={save} onCancel={onCancel} saveLabel={review ? 'Update Review' : 'Create Review'}>
       {review ? (
         <p className="admin-about">
-          {noun}: <strong>{items.find((item) => item.id === review[idField])?.name ?? 'Unknown'}</strong>, by{' '}
+          {noun}: <strong>{items.find((item) => item.id === review[idField])?.label ?? 'Unknown'}</strong>, by{' '}
           <strong>{review.username || 'Anonymous'}</strong>
         </p>
       ) : (
@@ -35,7 +35,7 @@ const AdminReviewModal = ({ kind, noun, review = null, items, onSave, onCancel }
           <label htmlFor={idField}>{noun}: *</label>
           <select id={idField} name={idField} value={form[idField]} onChange={change} required>
             <option value="">Select a {noun}</option>
-            {items.map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+            {items.map((item) => <option key={item.id} value={item.id}>{item.label}</option>)}
           </select>
           <p className="form-hint">The review is posted under your own account.</p>
         </div>

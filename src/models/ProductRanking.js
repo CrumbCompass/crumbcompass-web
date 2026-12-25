@@ -48,7 +48,8 @@ export const findKind = (categories, categoryId, kindId) => {
 };
 
 // Every category with its kinds: how many bakeries sell it and the top score.
-// The category with the most kinds comes first, and the best scored kind in it.
+// The category with the most kinds comes first, and the best scored kind in it. A category
+// without kinds stays when it has products: its ranking lists them.
 export const kindBoard = ({ categories, products }) =>
   categories
     .map((category) => ({
@@ -69,7 +70,7 @@ export const kindBoard = ({ categories, products }) =>
         })
         .sort((a, b) => (b.top ?? 0) - (a.top ?? 0) || b.bakeryCount - a.bakeryCount || a.name.localeCompare(b.name, 'da')),
     }))
-    .filter((category) => category.kinds.length > 0)
+    .filter((category) => category.kinds.length > 0 || filterProducts(products, { categoryId: category.id }).length > 0)
     .sort((a, b) => b.kinds.length - a.kinds.length);
 
 const average = (values) => {
