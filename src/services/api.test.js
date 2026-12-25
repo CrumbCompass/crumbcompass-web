@@ -54,3 +54,11 @@ describe('ApiClient cache', () => {
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 });
+
+describe('ApiClient answers', () => {
+  it('takes the empty answer to a delete as success', async () => {
+    vi.stubGlobal('fetch', async () => new Response(null, { status: 204, headers: { 'content-type': 'application/json' } }));
+
+    expect(await apiClient.delete('/reviews/bakery/1')).toBeNull();
+  });
+});

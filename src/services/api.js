@@ -209,6 +209,9 @@ class ApiClient {
         throw error;
       }
 
+      // 204 has no body, also when the API labels it as JSON (every delete)
+      if (response.status === 204) return null;
+
       // Parse response based on content type
       const contentType = response.headers.get('content-type');
       let parsedResponse;
