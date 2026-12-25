@@ -108,6 +108,7 @@ const STATIC_PAGES = {
     title: 'Privacy policy',
     description: 'How CRUMB. COMPASS collects, uses and protects your data.',
   },
+  '/photo-credits': { title: 'Photo credits', noindex: true },
   '/login': { title: 'Log in', noindex: true },
   '/signup': { title: 'Sign up', noindex: true },
   '/forgot-password': { title: 'Reset your password', noindex: true },
@@ -131,7 +132,7 @@ const organizationJsonLd = () => ({
   alternateName: SITE_ALTERNATE_NAMES,
   url: SITE_URL,
   logo: absoluteUrl('/android-chrome-512x512.png'),
-  email: 'crumbcompass@gmail.com',
+  email: 'support@crumbcompass.dk',
 });
 
 const websiteJsonLd = () => ({

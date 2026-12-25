@@ -78,7 +78,7 @@ const BookTab = () => {
           
           <div className="bug-section">
               <a
-                href="mailto:crumbcompass@gmail.com?subject=[Bug Report]"
+                href="mailto:support@crumbcompass.dk?subject=[Bug Report]"
                 className="bug-button"
                 aria-label="Report a bug by email"
               >

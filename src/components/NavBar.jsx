@@ -1,90 +1,50 @@
 import { useState } from 'react';
-import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Link, NavLink } from 'react-router-dom';
+import { Search, User } from 'lucide-react';
 import { useUser } from '../store/UserContext';
-import { User, Plus } from 'lucide-react';
-import ReviewModal from './ReviewModal';
 import { BrandSymbol, BrandWordmark } from './BrandLogo';
+import Modal from './Modal';
+import RateButton from './RateButton';
+import SearchPanel from './SearchPanel';
 
 const NavBar = () => {
   const { currentUser } = useUser();
-  const location = useLocation();
-  const navigate = useNavigate();
-  const [isReviewModalOpen, setIsReviewModalOpen] = useState(false);
-
-  const openReviewModal = () => {
-    if (!currentUser) {
-      navigate('/login', {
-        state: {
-          from: location.pathname,
-          reviewIntent: true
-        }
-      });
-    } else {
-      setIsReviewModalOpen(true);
-    }
-  };
-
-  const closeReviewModal = () => {
-    setIsReviewModalOpen(false);
-  };
-
-  // Determine profile path based on user role
-  const getProfilePath = () => {
-    if (currentUser && currentUser.isAdmin) {
-      return '/admin-dashboard';
-    }
-    return '/profile';
-  };
+  const [searchOpen, setSearchOpen] = useState(false);
+  const account = currentUser?.isAdmin
+    ? { to: '/admin-dashboard', label: 'Admin Dashboard' }
+    : { to: '/profile', label: 'View Profile' };
 
   return (
-    <header className="app-header">
+    <header className="app-header on-band">
       <nav className="cc-nav" aria-label="Main navigation">
-        <div className="cc-nav-inner">
-          <Link to="/" className="cc-nav-brand" aria-label="CRUMB. COMPASS home">
-            <BrandSymbol />
-            <BrandWordmark />
-          </Link>
+        <Link to="/" className="cc-nav-brand" aria-label="CRUMB. COMPASS home">
+          <BrandSymbol />
+          <BrandWordmark />
+        </Link>
 
-          <ul className="cc-nav-links">
-            <li><Link to="/bakery-rankings">Bakery Rankings</Link></li>
-            <li><Link to="/product-categories">Product Rankings</Link></li>
-          </ul>
+        <ul className="cc-nav-links">
+          <li><NavLink to="/bakery-rankings">Bakeries</NavLink></li>
+          <li><NavLink to="/product-categories">Pastries</NavLink></li>
+        </ul>
 
-          <div className="cc-nav-r">
-            {currentUser ? (
-              <>
-                <button onClick={openReviewModal} className="cc-btn-si" type="button">
-                  <Plus size={15} />
-                  <span>Review</span>
-                </button>
-                <Link
-                  to={getProfilePath()}
-                  className="cc-nav-icon"
-                  title={currentUser.isAdmin ? "Admin Dashboard" : "View Profile"}
-                  aria-label={currentUser.isAdmin ? "Admin Dashboard" : "View Profile"}
-                >
-                  <User size={18} />
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link to="/login" className="cc-nav-login">Log in</Link>
-                <button onClick={openReviewModal} className="cc-btn-si" type="button">
-                  <Plus size={15} />
-                  <span>Review</span>
-                </button>
-                <Link to="/signup" className="cc-btn-si cc-btn-si--solid">Sign up</Link>
-              </>
-            )}
-          </div>
+        <div className="cc-nav-r">
+          <button type="button" className="cc-nav-icon" aria-label="Search" onClick={() => setSearchOpen(true)}>
+            <Search size={21} aria-hidden="true" />
+          </button>
+          {currentUser ? (
+            <Link to={account.to} className="cc-nav-icon" title={account.label} aria-label={account.label}>
+              <User size={21} aria-hidden="true" />
+            </Link>
+          ) : (
+            <Link to="/login" className="cc-nav-login">Log in</Link>
+          )}
+          <RateButton className="btn cc-nav-rate">Rate</RateButton>
         </div>
       </nav>
 
-      {/* Connected Review Modal */}
-      <ReviewModal
-        isOpen={isReviewModalOpen}
-        onClose={closeReviewModal}
-      />
+      <Modal isOpen={searchOpen} onClose={() => setSearchOpen(false)} title="Search">
+        <SearchPanel onNavigate={() => setSearchOpen(false)} />
+      </Modal>
     </header>
   );
 };

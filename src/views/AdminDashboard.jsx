@@ -1,174 +1,119 @@
-import { Routes, Route, NavLink } from 'react-router-dom';
-import { useAdminDashboardViewModel } from '../viewmodels/useAdminDashboardViewModel';
+import { useEffect, useRef } from 'react';
+import { Link, Navigate, NavLink, Route, Routes, useLocation } from 'react-router-dom';
+import PageHead from '../components/PageHead';
+import AdminCategoriesManager from '../components/admin/AdminCategoriesManager';
+import AdminBakeryReviewView from './admin/AdminBakeryReviewView';
 import AdminBakeryView from './admin/AdminBakeryView';
+import AdminProductReviewView from './admin/AdminProductReviewView';
 import AdminProductView from './admin/AdminProductView';
 import AdminUserView from './admin/AdminUserView';
-import AdminBakeryReviewView from './admin/AdminBakeryReviewView';
-import AdminProductReviewView from './admin/AdminProductReviewView';
-import AdminCategoriesManager from '../components/admin/AdminCategoriesManager';
-import Button from '../components/Button';
-import BrandName from '../components/BrandName';
+import { useAdminDashboardViewModel, useAdminHomeViewModel } from '../viewmodels/useAdminDashboardViewModel';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
+const SECTIONS = [
+  ['', 'Dashboard'],
+  ['bakeries', 'Bakeries'],
+  ['products', 'Products'],
+  ['product-categories', 'Product Categories'],
+  ['bakery-reviews', 'Bakery Reviews'],
+  ['product-reviews', 'Product Reviews'],
+  ['users', 'Users'],
+];
 
-const AdminHome = ({ stats, recentActivity, loading, formatDate }) => {
-  if (loading) {
-    return <div className="loading">Loading dashboard data...</div>;
+const AdminHome = () => {
+  const { status, counts, recent, retry } = useAdminHomeViewModel();
+
+  if (status === 'loading') return <p className="admin-note" role="status">Loading…</p>;
+  if (status === 'error') {
+    return (
+      <div className="error-message" role="alert">
+        We couldn&apos;t load the dashboard. <button type="button" className="btn-link" onClick={retry}>Try again</button>
+      </div>
+    );
   }
 
   return (
     <div className="admin-home">
-      <h2>Welcome to the Admin Dashboard</h2>
-      <p>Select a section from the sidebar to manage your bakery data.</p>
-      
-      <div className="admin-stats">
-        <div className="stat-card">
-          <h3>{stats.bakeries}</h3>
-          <p>Bakeries</p>
-        </div>
-        <div className="stat-card">
-          <h3>{stats.products}</h3>
-          <p>Products</p>
-        </div>
-        <div className="stat-card">
-          <h3>{stats.reviews}</h3>
-          <p>Reviews</p>
-        </div>
-        <div className="stat-card">
-          <h3>{stats.users}</h3>
-          <p>Users</p>
-        </div>
-      </div>
-
-      <div className="admin-recent-activity">
-        <h3>Recent Activity</h3>
-        <div className="activity-list">
-          {recentActivity.map((activity, index) => (
-            <div key={index} className="activity-item">
-              <span className="activity-time">{formatDate(activity.time)}</span>
-              <span className="activity-text">{activity.text}</span>
-            </div>
+      <section aria-labelledby="admin-counts">
+        <h2 id="admin-counts">Right now</h2>
+        <ul className="admin-counts">
+          {counts.map(({ label, value, held, to }) => (
+            <li key={to}>
+              <Link to={to}>{label}</Link>
+              <span>{held > 0 && <em>{held} held by AI</em>} <strong>{value}</strong></span>
+            </li>
           ))}
-          {recentActivity.length === 0 && (
-            <div className="activity-item">
-              <span className="activity-text">No recent activity</span>
-            </div>
-          )}
-        </div>
-      </div>
+        </ul>
+      </section>
+      <section aria-labelledby="admin-recent">
+        <h2 id="admin-recent">Newest reviews</h2>
+        {recent.length === 0 ? (
+          <p className="admin-note">No reviews yet.</p>
+        ) : (
+          <ul className="admin-counts">
+            {recent.map((review) => (
+              <li key={review.key}>
+                <span>{review.name}<small>{review.by || 'Anonymous'}, {review.time}</small></span>
+                <strong>{review.score}<span className="visually-hidden"> out of 10</span></strong>
+              </li>
+            ))}
+          </ul>
+        )}
+      </section>
     </div>
   );
 };
 
-const Admin = () => {
-  useDocumentMeta(staticPageMeta('/admin-dashboard'));
-  const {
-    currentUser,
-    logout,
-    navigate,
-    loading,
-    stats,
-    recentActivity,
-    formatDate
-  } = useAdminDashboardViewModel();
-  
-  if (!currentUser || !currentUser.isAdmin) {
-    // If user is not an admin, redirect to home
-    navigate('/', { replace: true });
-    return null; // Return null while redirecting
-  }
-  
+const AdminNav = () => {
+  const { pathname } = useLocation();
+  const ref = useRef(null);
+
+  // On a phone the row of sections scrolls: keep the open one in view
+  useEffect(() => {
+    ref.current.querySelector('[aria-current="page"]')?.scrollIntoView({ block: 'nearest', inline: 'center' });
+  }, [pathname]);
+
   return (
-    <div className="admin-container">
-      <div className="admin-header">
-        <div className="logo-container">
-          <div className="brand-name"><BrandName /> Admin</div>
-          <div className="brand-subtitle">Management System</div>
+    <nav ref={ref} className="admin-nav" aria-label="Admin sections">
+      <ul>
+        {SECTIONS.map(([path, label]) => (
+          <li key={path}><NavLink to={`/admin-dashboard${path && `/${path}`}`} end={!path}>{label}</NavLink></li>
+        ))}
+      </ul>
+    </nav>
+  );
+};
+
+const AdminDashboard = () => {
+  useDocumentMeta(staticPageMeta('/admin-dashboard'));
+  const { currentUser, isLoading, logout } = useAdminDashboardViewModel();
+
+  if (isLoading) return <div className="loading-container"><p role="status">Checking that you&apos;re logged in…</p></div>;
+  if (!currentUser?.isAdmin) return <Navigate to="/" replace />;
+
+  return (
+    <div className="admin">
+      <PageHead title="Admin">
+        <div className="admin-user">
+          <span>{currentUser.username}</span>
+          <button type="button" className="btn btn-secondary btn-sm" onClick={logout}>Log out</button>
         </div>
-        <div className="header-actions">
-          <div className="user-info">
-            <span>{currentUser?.username || 'Admin User'}</span>
-          </div>
-          <Button 
-            variant="link" 
-            size="small"
-            onClick={logout}
-          >
-            Logout
-          </Button>
-        </div>
-      </div>
-      
-      <div className="admin-layout">
-        <aside className="admin-sidebar">
-          <nav>
-            <ul>
-              <li>
-                <NavLink to="/admin-dashboard" end className={({ isActive }) => isActive ? 'active' : ''}>
-                  Dashboard
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/admin-dashboard/bakeries" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Bakeries
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/admin-dashboard/products" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Products
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/admin-dashboard/product-categories" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Product Categories
-                </NavLink>
-                
-              </li>
-              <li>
-                <NavLink to="/admin-dashboard/bakery-reviews" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Bakery Reviews
-                </NavLink>
-              </li>
-              <li>
-                <NavLink to="/admin-dashboard/product-reviews" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Product Reviews
-                </NavLink>
-              </li>
-                <NavLink to="/admin-dashboard/users" className={({ isActive }) => isActive ? 'active' : ''}>
-                  Users
-                </NavLink>
-              <li>
-                
-              </li>
-            </ul>
-          </nav>
-        </aside>
-        
-        <main className="admin-content">
-          <Routes>
-            <Route 
-              path="/" 
-              element={
-                <AdminHome 
-                  stats={stats} 
-                  recentActivity={recentActivity} 
-                  loading={loading} 
-                  formatDate={formatDate} 
-                />
-              } 
-            />
-            <Route path="bakeries" element={<AdminBakeryView />} />
-            <Route path="products" element={<AdminProductView />} />
-            <Route path="users" element={<AdminUserView />} />
-            <Route path="bakery-reviews" element={<AdminBakeryReviewView />} />
-            <Route path="product-reviews" element={<AdminProductReviewView />} />
-            <Route path="product-categories" element={<AdminCategoriesManager />} />
-          </Routes>
-        </main>
+      </PageHead>
+      <div className="wrap">
+        <AdminNav />
+        <Routes>
+          <Route path="/" element={<AdminHome />} />
+          <Route path="bakeries" element={<AdminBakeryView />} />
+          <Route path="products" element={<AdminProductView />} />
+          <Route path="users" element={<AdminUserView />} />
+          <Route path="bakery-reviews" element={<AdminBakeryReviewView />} />
+          <Route path="product-reviews" element={<AdminProductReviewView />} />
+          <Route path="product-categories" element={<AdminCategoriesManager />} />
+        </Routes>
       </div>
     </div>
   );
 };
 
-export default Admin;
+export default AdminDashboard;

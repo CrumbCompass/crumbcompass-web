@@ -1,85 +1,65 @@
 import { Link, useParams } from 'react-router-dom';
-import { useNeighbourhoodBakeriesViewModel } from '../viewmodels/useNeighbourhoodBakeriesViewModel';
-import RatingStar from '../components/RatingStar';
+import counter from '../assets/photos/counter.webp';
+import shop from '../assets/photos/shop-pink.webp';
+import seat from '../assets/photos/window.webp';
+import BakeryAreas from '../components/BakeryAreas';
+import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
+import PageHead from '../components/PageHead';
+import { ratingOf } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
-import { bakeryPath, SITE_NAME } from '../seo/meta';
-import { neighbourhoodPath } from '../seo/neighbourhoods';
+import { useNeighbourhoodBakeriesViewModel } from '../viewmodels/useNeighbourhoodBakeriesViewModel';
+
+const BACK = { to: '/bakery-rankings', label: 'All bakeries' };
+const PHOTOS = [shop, counter, seat];
 
 // /bakeries-in/:slug, e.g. "Best bakeries in Nørrebro". Prerendered for search
 // engines and AI search by scripts/prerender.mjs; this is the in-app version.
 const NeighbourhoodBakeries = () => {
   const { slug } = useParams();
-  const { area, postcodes, items, loading, error, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
+  const { status, retry, area, postcode, bakeries, otherAreas, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
   useDocumentMeta(pageMeta);
 
   if (!area) {
     return (
-      <div className="container">
-        <div className="rankings-header">
-          <h1>Neighbourhood not found</h1>
-          <p>
-            See <Link to="/bakery-rankings">every bakery in Copenhagen</Link> instead.
-          </p>
-        </div>
-      </div>
+      <>
+        <PageHead title="We don't know that neighbourhood">
+          <p>Pick one below, or see every bakery in Copenhagen.</p>
+          <div className="bakery-head-actions"><Link className="btn" to={BACK.to}>See all bakeries</Link></div>
+        </PageHead>
+        <div className="wrap section--tight"><BakeryAreas title="Neighbourhoods" areas={otherAreas} /></div>
+      </>
     );
   }
 
+  const isUnrated = status === 'ready' && !bakeries.some((b) => ratingOf(b).value);
+
   return (
-    <div className="container">
-      <nav aria-label="Breadcrumbs" className="breadcrumb">
-        <ol>
-          <li><Link to="/">{SITE_NAME}</Link></li>
-          <li><Link to="/bakery-rankings">Best bakeries in Copenhagen</Link></li>
-          <li><Link to={neighbourhoodPath(area)} aria-current="page">{area.short}</Link></li>
-        </ol>
-      </nav>
+    <>
+      <PageHead title={`${isUnrated ? 'Bakeries' : 'Best bakeries'} in ${area.short}`} back={BACK} photos={PHOTOS}>
+        <p>Postcode {postcode}, near {area.landmarks}.</p>
+      </PageHead>
 
-      <div className="rankings-header">
-        <p className="rankings-eyebrow">Postcode {postcodes}{area.postal.startsWith('København') ? ` ${area.postal}` : ''}</p>
-        <h1>Best bakeries in {area.short}, Copenhagen</h1>
-        <p>Independent bakeries in {area.name}, near {area.landmarks}, ranked by our reviewers out of 10.</p>
-      </div>
-
-      <div className="bakery-rankings">
-        {loading ? (
-          <div className="loading">Loading bakeries...</div>
-        ) : error ? (
-          <div className="error-message">{error}</div>
-        ) : items.length === 0 ? (
-          <div className="no-results">
-            No bakeries in {area.short} yet. See <Link to="/bakery-rankings">every bakery in Copenhagen</Link>.
+      <div className="wrap section--tight">
+        {status === 'loading' && <BakeryRowsLoading rows={2} />}
+        {status === 'error' && (
+          <div className="empty" role="alert">
+            <h2>The bakeries didn&apos;t load</h2>
+            <p>We couldn&apos;t reach the list just now.</p>
+            <button type="button" className="btn" onClick={retry}>Try again</button>
           </div>
-        ) : (
-          <ol className="bakery-list neighbourhood-list">
-            {items.map(({ bakery, rating }, index) => (
-              <li key={bakery.id}>
-                <Link to={bakeryPath(bakery.name)} className="bakery-card">
-                  <div className="bakery-rank">{index + 1}</div>
-                  <div className="bakery-details">
-                    <h2>{bakery.name}</h2>
-                    <p className="bakery-location">{bakery.address}</p>
-                    <div className="bakery-rating">
-                      {rating.value && rating.count > 0 ? (
-                        <>
-                          <span className="rating-value">{rating.value.toFixed(1)}</span>
-                          <RatingStar fill="full" />
-                          <span className="review-count">
-                            ({rating.count} review{rating.count === 1 ? '' : 's'})
-                          </span>
-                        </>
-                      ) : (
-                        <span className="review-count">Not rated yet</span>
-                      )}
-                    </div>
-                  </div>
-                </Link>
-              </li>
-            ))}
-          </ol>
         )}
+        {status === 'ready' && bakeries.length === 0 && (
+          <div className="empty">
+            <h2>No bakeries here yet</h2>
+            <p>We haven&apos;t listed one in {area.short}. There may be one nearby.</p>
+            <Link className="btn" to={BACK.to}>See all bakeries</Link>
+          </div>
+        )}
+        {bakeries.length > 0 && isUnrated && <p className="bakery-count">None rated yet.</p>}
+        {bakeries.length > 0 && <BakeryRows bakeries={bakeries} />}
+        <div className="bakery-after"><BakeryAreas title="Other neighbourhoods" areas={otherAreas} /></div>
       </div>
-    </div>
+    </>
   );
 };
 

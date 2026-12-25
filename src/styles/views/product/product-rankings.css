@@ -1,346 +1,44 @@
-/* Container and Header */
-.product-container {
-  max-width: 800px;
-  min-width: 800px;
-  margin: 0 auto;
-  padding: 20px;
+/* Pastry ranking: a ruled list with the position in front */
+.rank-action { margin-top: 1.5rem; }
+.rank-filters { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 2rem; }
+.rank-filters nav { min-width: 0; }
+.rank-area { display: flex; align-items: center; gap: 0.75rem; }
+.rank-area label { font-weight: 600; }
+.rank-area select { width: auto; cursor: pointer; }
+.rank-loading .skeleton { height: 84px; margin-bottom: 1rem; }
+
+.rank-row { display: grid; grid-template-columns: 2.25rem 6.5rem minmax(0, 1.2fr) minmax(0, 1fr) 6rem; gap: 0.25rem 1.25rem; align-items: center; min-height: 92px; padding: 1.1rem 0; color: inherit; text-decoration: none; }
+.rank-row--art { grid-template-columns: 2.25rem 6.5rem minmax(0, 1.2fr) minmax(0, 1fr) 6rem 72px; }
+.rank-position { font-weight: 700; font-size: 1.2rem; font-variant-numeric: tabular-nums; color: var(--muted); }
+.rank-row h2, .rank-row h3 { font-family: var(--font-display); font-size: 1.6rem; font-weight: 600; line-height: 1.15; letter-spacing: -0.02em; overflow-wrap: anywhere; }
+.rank-row p { color: var(--muted); }
+.rank-row .score { font-size: 2.25rem; }
+.row-list > li:first-child .rank-row .score { font-size: 3.25rem; }
+.rank-row img { width: 72px; height: 72px; object-fit: contain; transition: rotate 0.25s var(--ease-out); }
+@media (hover: hover) and (pointer: fine) {
+  .rank-row:hover :is(h2, h3) { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+  .rank-row:hover img { rotate: 10deg; }
 }
 
-.product-rankings-header {
-  margin-bottom: 30px;
-  text-align: center;
-}
+.rank-unrated { margin-top: 3.5rem; }
+.rank-unrated > h2 { margin-bottom: 1.25rem; font-size: 1.75rem; }
+.rank-unrated .rank-row { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr) 72px; min-height: 72px; }
+.rank-rate { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; margin-top: 2.5rem; }
 
-.product-rankings-eyebrow {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 0.4rem;
-}
-
-.product-rankings-header h1 {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 10px;
-  color: var(--char);
-}
-
-.product-rankings-header p {
-  font-size: 1.05rem;
-  color: var(--olive);
-}
-
-.product-category-nav {
-  margin-top: 20px;
-}
-
-.product-back-link {
-  color: var(--crust);
-  text-decoration: none;
-  font-weight: 600;
-  font-size: 0.85rem;
-  display: inline-block;
-  margin-bottom: 20px;
-}
-
-.product-back-link:hover {
-  text-decoration: underline;
-}
-
-/* Subcategory Navigation */
-.product-navigation {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 30px;
-  justify-content: center;
-}
-
-.product-nav-item {
-  padding: 0.5rem 1.1rem;
-  background-color: var(--saffron-tint);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  font-weight: 600;
-  font-size: 0.85rem;
-  transition: all 0.2s ease;
-  color: var(--crust);
-}
-
-.product-nav-item:hover {
-  background-color: var(--primary-light);
-  color: var(--char);
-}
-
-.product-nav-item.product-active {
-  background-color: var(--saffron);
-  color: var(--on-saffron);
-  border-color: var(--saffron);
-}
-
-/* Ranking Section */
-.product-ranking-section {
-  margin-top: 30px;
-}
-
-.product-ranking-title {
-  margin-bottom: 20px;
-  text-align: center;
-}
-
-.product-ranking-title h2 {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--char);
-  position: relative;
-  display: inline-block;
-  padding-bottom: 10px;
-}
-
-.product-ranking-title h2:after {
-  content: '';
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 80px;
-  height: 3px;
-  border-radius: 3px;
-  background-color: var(--saffron);
-}
-
-/* Product Rankings Grid */
-.product-rankings-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.2rem;
-  margin-top: 30px;
-}
-
-/* Product Ranking Card */
-.product-ranking-card {
-  display: block;
-  text-decoration: none;
-  color: inherit;
-  background-color: var(--secondary-light);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  overflow: hidden;
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-  position: relative;
-}
-
-.product-ranking-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.product-ranking-content {
-  padding: 20px;
-  display: grid;
-  grid-template-columns: 1fr auto;
-  grid-template-rows: auto auto;
-  grid-template-areas:
-    "info rating"
-    "review rating";
-  gap: 15px;
-}
-
-/* Rank Badge */
-.product-rank-badge {
-  position: absolute;
-  top: 10px;
-  left: 10px;
-  width: 30px;
-  height: 30px;
-  border-radius: 50%;
-  background-color: var(--saffron);
-  color: var(--on-saffron);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.9rem;
-}
-
-/* Medal styling for top three */
-.product-ranking-card:nth-child(1) .product-rank-badge {
-  background-color: var(--gold);
-  color: var(--on-saffron);
-}
-
-.product-ranking-card:nth-child(2) .product-rank-badge {
-  background-color: var(--silver);
-  color: var(--on-saffron);
-}
-
-.product-ranking-card:nth-child(3) .product-rank-badge {
-  background-color: var(--bronze);
-  color: var(--on-saffron);
-}
-
-.product-ranking-card:nth-child(1) {
-  border-top: 3px solid var(--gold);
-}
-
-.product-ranking-card:nth-child(2) {
-  border-top: 3px solid var(--silver);
-}
-
-.product-ranking-card:nth-child(3) {
-  border-top: 3px solid var(--bronze);
-}
-
-/* Product Info */
-.product-info {
-  grid-area: info;
-  padding-left: 25px; /* Make space for the rank badge */
-}
-
-.product-name {
-  font-family: var(--font-display);
-  font-size: 1.2rem;
-  font-weight: 700;
-  margin: 0 0 5px 0;
-  color: var(--char);
-}
-
-.product-bakery-info {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  font-size: 0.85rem;
-  color: var(--olive);
-}
-
-.product-bakery-name {
-  color: var(--crust);
-  text-decoration: none;
-  font-weight: 600;
-  cursor: pointer;
-}
-
-.product-bakery-name:hover {
-  text-decoration: underline;
-}
-
-.product-postal {
-  color: var(--olive);
-  font-size: 0.82rem;
-}
-
-/* Review Section */
-.product-review-section {
-  grid-area: review;
-  padding-top: 10px;
-  border-top: 1px solid var(--line);
-}
-
-.product-review-heading {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
-  margin-bottom: 5px;
-  color: var(--olive);
-}
-
-.product-review-text {
-  font-size: 0.9rem;
-  color: var(--char);
-  opacity: 0.82;
-  margin: 0;
-  line-height: 1.5;
-  overflow: hidden;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  line-clamp: 3;
-  -webkit-box-orient: vertical;
-  text-overflow: ellipsis;
-}
-
-/* Rating Display */
-.product-rating-container {
-  grid-area: rating;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  width: 150px;
-  padding-left: 15px;
-  border-left: 1px solid var(--line);
-}
-
-.product-rating-value {
-  font-family: var(--font-display);
-  font-size: 1.8rem;
-  font-weight: 700;
-  color: var(--saffron-text);
-  font-variant-numeric: tabular-nums;
-}
-
-.product-review-count {
-  font-size: 0.78rem;
-  color: var(--olive);
-  margin-top: 5px;
-}
-
-/* Loading and Error States */
-.product-loading-indicator {
-  text-align: center;
-  padding: 30px;
-  color: var(--olive);
-}
-
-.product-error-container {
-  text-align: center;
-  padding: 40px 20px;
-  background-color: var(--secondary-light);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-  margin: 30px 0;
-}
-
-.product-error-message {
-  color: var(--error);
-  margin-bottom: 20px;
-}
-
-.product-no-rankings-message {
-  text-align: center;
-  padding: 40px 20px;
-  background-color: var(--secondary-light);
-  border-radius: var(--border-radius);
-  box-shadow: var(--shadow);
-}
-
-.product-btn {
-  display: inline-block;
-  padding: 0.7rem 1.5rem;
-  border: none;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  font-weight: 700;
-  font-size: 0.9rem;
-  text-decoration: none;
-  transition: background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.product-btn-primary {
-  background-color: var(--saffron);
-  color: var(--on-saffron);
-}
-
-.product-btn-primary:hover {
-  background-color: var(--saffron-hover);
-  color: var(--on-saffron);
-  transform: translateY(-1px);
+@media (max-width: 760px) {
+  .rank-filters { gap: 0.75rem; margin-bottom: 1.25rem; }
+  .rank-filters nav { width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); }
+  .rank-filters .chips { position: relative; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; padding: 4px var(--gutter); }
+  .rank-filters .chip { white-space: nowrap; }
+  .rank-area { width: 100%; }
+  .rank-area select { flex: 1; min-width: 0; }
+  .rank-row, .rank-row--art { grid-template-columns: 1.25rem 4.25rem minmax(0, 1fr) auto; gap: 0.1rem 0.75rem; }
+  .rank-row > .rank-position, .rank-row > .score { grid-row: 1 / span 3; }
+  .rank-row :is(h2, h3), .rank-row .rank-where, .rank-row .rank-count { grid-column: 3; font-size: 1rem; }
+  .rank-row :is(h2, h3) { font-size: 1.4rem; }
+  .rank-row :is(img, .art-star) { grid-column: 4; grid-row: 1 / span 3; }
+  .row-list > li:first-child .rank-row .score { font-size: 2.5rem; }
+  .rank-unrated .rank-row { grid-template-columns: minmax(0, 1fr) auto; }
+  .rank-unrated .rank-row :is(h3, .rank-where) { grid-column: 1; }
+  .rank-unrated .rank-row :is(img, .art-star) { grid-column: 2; }
 }

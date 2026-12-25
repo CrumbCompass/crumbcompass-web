@@ -1,56 +1,6 @@
-.privacy-policy {
-    max-width: 800px;
-    margin: 2rem auto;
-    padding: 2rem;
-    background-color: var(--secondary-light);
-    border-radius: var(--border-radius);
-    box-shadow: var(--shadow);
-  }
-  
-  .privacy-policy h1 {
-    color: var(--crust);
-    font-size: 2rem;
-    margin-bottom: 1.5rem;
-    text-align: center;
-  }
-  
-  .privacy-policy h2 {
-    color: var(--saffron-text);
-    font-size: 1.5rem;
-    margin-top: 2rem;
-    margin-bottom: 1rem;
-  }
-  
-  .privacy-policy p {
-    margin-bottom: 1rem;
-    line-height: 1.6;
-    color: var(--text-theme);
-  }
-  
-  .privacy-policy ul {
-    margin-left: 1.5rem;
-    margin-bottom: 1.5rem;
-  }
-  
-  .privacy-policy li {
-    margin-bottom: 0.8rem;
-    line-height: 1.5;
-    color: var(--text-theme);
-  }
-  
-  .privacy-policy a {
-    color: var(--saffron-text);
-    text-decoration: none;
-    transition: color 0.3s ease;
-  }
-  
-  .privacy-policy a:hover {
-    color: var(--primary-dark);
-    text-decoration: underline;
-  }
-/* Links inside running text need more than colour to stand out (WCAG 1.4.1) */
-.privacy-policy p a,
-.privacy-policy li a {
-  text-decoration: underline;
-  text-underline-offset: 2px;
-}
+.privacy-policy > * { max-width: 68ch; }
+.privacy-policy h2 { margin: 2.75rem 0 0.6rem; font-size: 1.6rem; }
+.privacy-policy p { margin-bottom: 0.9rem; }
+.privacy-policy ul { margin: 0 0 1.25rem 1.2rem; }
+.privacy-policy li { margin-bottom: 0.6rem; }
+.privacy-policy a { overflow-wrap: anywhere; }

@@ -1,414 +1,81 @@
-/* ============================================================= */
-/* Morning Light homepage (final-morning-light.html) */
-/* ============================================================= */
+/* First view: the question and the search, then five windows */
+.home-find { position: relative; z-index: 4; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 1.25rem 3.5rem; align-items: end; padding-block: clamp(0.75rem, 2.4vw, 2rem) 1.75rem; }
+.home-find h1 { font-size: clamp(2.9rem, 6.2vw, 5.75rem); line-height: 0.94; }
+.home-find h1 em { display: block; }
+.home-find .search-panel { position: relative; }
+.home-find .search-field input[type="search"] { min-height: 66px; border-color: var(--ink); border-radius: 14px; font-size: 1.2rem; }
+.home-find .search-found { position: absolute; inset: calc(100% + 8px) 0 auto; padding: 0.5rem 1rem; border-radius: 14px; background: var(--panel); box-shadow: var(--shadow-hover); outline: none; }
+.home-find .search-found:empty, .home-find .search-panel:not(:focus-within) .search-found { display: none; }
+.home-find .search-note { margin-block: 0.6rem; }
+.home-find .found-list { margin-top: 0; }
 
-/* ---------------------- */
-/* Hero with golden light-wash */
-/* ---------------------- */
-.cc-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-  margin: 1.5rem 0 2.75rem;
-  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.25rem, 5vw, 3.5rem);
-  /* Real golden-morning bakery photo under a soft wheat veil so the char text stays readable */
-  background:
-    radial-gradient(ellipse 74% 88% at 50% 42%, color-mix(in oklab, var(--glow) 82%, transparent) 0%, color-mix(in oklab, var(--glow) 42%, transparent) 55%, color-mix(in oklab, var(--glow) 8%, transparent) 78%, transparent 100%),
-    linear-gradient(180deg, color-mix(in oklab, var(--wheat) 35%, transparent) 0%, transparent 30%, transparent 72%, color-mix(in oklab, var(--wheat) 55%, transparent) 100%),
-    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
-    linear-gradient(155deg, var(--glow) 0%, var(--wheat) 42%, var(--hero-end) 100%);
+.home-windows { display: flex; gap: 8px; height: clamp(400px, calc(100svh - 400px), 620px); }
+.home-window { flex: 1 1 0; min-width: 0; transition: flex-grow 0.38s var(--ease-out); }
+.home-window[data-open] { flex-grow: 5.2; }
+.home-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(27 21 18 / 0.95), rgb(27 21 18 / 0.72) 36%, rgb(27 21 18 / 0.2) 68%, rgb(27 21 18 / 0.25)); }
+.home-window:first-child > img { object-position: 50% 78%; }
+.home-window-in { position: absolute; z-index: 1; left: 1.75rem; bottom: 1.6rem; width: min(27.5rem, calc(100% - 3.5rem)); }
+.home-window h2 { font-size: clamp(2rem, 3.5vw, 3.1rem); }
+.home-window button[aria-expanded] { border: 0; padding: 0; background: none; color: var(--on-band); text-align: left; letter-spacing: inherit; cursor: pointer; }
+/* Closed: the whole window is the button, its name runs up the side */
+.home-window:not([data-open]) .home-window-in { inset: 0; width: auto; }
+.home-window:not([data-open]) h2 { height: 100%; font-size: 1.6rem; line-height: 1; }
+.home-window:not([data-open]) button { width: 100%; height: 100%; padding: 1.6rem 1.5rem; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; text-shadow: 0 1px 8px var(--night); }
+.home-window:not([data-open]) button:focus-visible { outline-offset: -6px; }
+.home-window-more { margin-top: 1rem; animation: fadeIn 0.24s 0.1s ease-out backwards; }
+.home-window-more ol { list-style: none; }
+.home-window-more li { border-top: 1px solid var(--band-line); }
+.home-window-more li a { display: grid; grid-template-columns: 3.4rem minmax(0, 1fr) auto; gap: 0.5rem; align-items: center; min-height: 48px; color: var(--on-band); text-decoration: none; }
+.home-window-more li a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
+.home-window-more .score { font-size: 1.8rem; }
+.home-window-all { display: inline-flex; align-items: center; min-height: 44px; margin-top: 0.35rem; color: var(--on-band); font-weight: 600; }
+.home-window-more p { margin-bottom: 1.1rem; font-size: 1.15rem; }
+.home-window-more .skeleton { height: 40px; margin-top: 0.6rem; opacity: 0.25; }
+
+/* Bakery list with the filters beside it: homepage and /bakery-rankings */
+.bakery-browser { display: grid; grid-template-columns: 20rem minmax(0, 1fr); gap: 2.5rem clamp(2.5rem, 5vw, 4.5rem); align-items: start; }
+.bakery-filters { display: grid; gap: 1.75rem; }
+.bakery-filters h2 { font-size: clamp(2.25rem, 3.6vw, 3.1rem); }
+.bakery-filters fieldset { min-width: 0; border: 0; }
+.bakery-filters legend { margin-bottom: 0.6rem; font-weight: 600; }
+.bakery-filters label { font-weight: 600; }
+.bakery-min output { font-family: var(--font-display); font-size: 1.6rem; font-variant-numeric: lining-nums; line-height: 1; }
+.bakery-min input { --track: linear-gradient(to right, var(--link) var(--filled), var(--action-track) 0); appearance: none; display: block; width: 100%; height: 44px; background: none; cursor: pointer; }
+.bakery-min input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--track); }
+.bakery-min input::-moz-range-track { height: 6px; border-radius: 3px; background: var(--track); }
+.bakery-min input::-webkit-slider-thumb { appearance: none; width: 26px; height: 26px; margin-top: -10px; border: 0; border-radius: 50%; background: var(--link); }
+.bakery-min input::-moz-range-thumb { width: 26px; height: 26px; border: 0; border-radius: 50%; background: var(--link); }
+.bakery-browser .bakery-count { margin: 0 0 0.75rem; }
+.bakery-browser .score:not(.score--none) { font-size: 3.25rem; }
+.bakery-browser .empty { padding-top: 0.5rem; }
+.bakery-all { margin-top: 1.75rem; }
+
+.home-rate { background: var(--tint); padding-block: clamp(3.5rem, 7vw, 6rem); }
+.home-rate p { margin-top: 1rem; font-size: 1.15rem; }
+.score-picks { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 1.75rem; }
+.score-picks button { width: 52px; height: 52px; padding: 0; border: 1.5px solid var(--ink); border-radius: 50%; background: none; font-family: var(--font-display); font-size: 1.45rem; font-weight: 600; font-variant-numeric: lining-nums; line-height: 1; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
+.score-picks button:hover { background: var(--action); border-color: var(--on-action); color: var(--on-action); }
+.score-picks button:active { scale: 0.97; }
+
+@media (max-width: 900px) {
+  .home-find { grid-template-columns: minmax(0, 1fr); }
+  .home-windows { flex-direction: column; height: 660px; }
+  .home-window { flex-basis: 60px; }
+  .home-window[data-open] { flex-grow: 9; }
+  .home-window[data-open]::after { background: linear-gradient(to top, rgb(27 21 18 / 0.95), rgb(27 21 18 / 0.78) 60%, rgb(27 21 18 / 0.55) 82%, rgb(27 21 18 / 0.1)); }
+  .home-window:not([data-open])::after { background: linear-gradient(to right, rgb(27 21 18 / 0.88), rgb(27 21 18 / 0.65) 55%, rgb(27 21 18 / 0.15)); }
+  .home-window-in { left: 1.15rem; bottom: 0.9rem; width: calc(100% - 2.3rem); }
+  .home-window:not([data-open]) h2 { font-size: 1.45rem; }
+  .home-window:not([data-open]) button { padding: 0 1.15rem; writing-mode: horizontal-tb; rotate: none; }
+  .bakery-browser { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }
+  .bakery-filters { gap: 1.1rem; }
 }
-
-/* Dark theme: an espresso veil over the photo so the light text stays readable */
-:root[data-theme="dark"] .cc-hero {
-  background:
-    radial-gradient(ellipse 74% 88% at 50% 42%, color-mix(in oklab, var(--wheat) 86%, transparent) 0%, color-mix(in oklab, var(--wheat) 62%, transparent) 55%, color-mix(in oklab, var(--wheat) 30%, transparent) 78%, color-mix(in oklab, var(--wheat) 15%, transparent) 100%),
-    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
-    var(--wheat);
-}
-
-.cc-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 2px 1px at 11% 29%, color-mix(in oklab, var(--crust) 22%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1px 2px at 28% 63%, color-mix(in oklab, var(--crust) 17%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 46% 17%, color-mix(in oklab, var(--crust) 12%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1.5px 2px at 62% 75%, color-mix(in oklab, var(--crust) 20%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 78% 37%, color-mix(in oklab, var(--crust) 15%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1px 1.5px at 89% 57%, color-mix(in oklab, var(--crust) 18%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 36% 84%, color-mix(in oklab, var(--crust) 13%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1.5px 1px at 17% 72%, color-mix(in oklab, var(--crust) 14%, transparent) 0%, transparent 100%);
-}
-
-.cc-hero-in {
-  position: relative;
-  z-index: 1;
-  max-width: 660px;
-  margin: 0 auto 1.9rem;
-  text-align: center;
-}
-
-.cc-eyebrow {
-  font-size: 0.73rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 0.7rem;
-}
-
-.cc-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.9rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--char);
-  margin-bottom: 0.9rem;
-}
-
-.cc-hero h1 em {
-  font-style: italic;
-  color: var(--crust);
-}
-
-.cc-hero-sub {
-  font-size: 1.05rem;
-  color: var(--olive);
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-/* ---------------------- */
-/* Section header pattern */
-/* ---------------------- */
-.cc-sec-hd {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.7rem;
-  flex-wrap: wrap;
-}
-
-.cc-sec-lbl {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 0.4rem;
-}
-
-.cc-results h2,
-.cc-sec-hd h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--char);
-}
-
-.cc-results {
-  margin: 0 auto 3rem;
-}
-
-.cc-results-count {
-  color: var(--olive);
-  font-size: 0.92rem;
-  margin-top: 0.35rem;
-}
-
-/* ---------------------- */
-/* Promotional band */
-/* ---------------------- */
-.cc-promo {
-  background:
-    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, color-mix(in oklab, var(--glow) 82%, transparent) 58%, color-mix(in oklab, var(--glow) 12%, transparent) 82%, transparent 100%),
-    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
-    var(--glow);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  margin: 0 auto 2.75rem;
-  overflow: hidden;
-}
-
-/* Dark theme: fade into the dark glow instead of the light one */
-:root[data-theme="dark"] .cc-promo {
-  background:
-    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, color-mix(in oklab, var(--glow) 82%, transparent) 58%, color-mix(in oklab, var(--glow) 12%, transparent) 82%, transparent 100%),
-    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
-    var(--glow);
-}
-
-.cc-promo-in {
-  padding: clamp(1.75rem, 4vw, 2.6rem);
-  max-width: 62%;
-}
-
-@media (max-width: 768px) {
-  .cc-promo {
-    background:
-      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, color-mix(in oklab, var(--glow) 35%, transparent) 100%),
-      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
-      var(--glow);
-  }
-  :root[data-theme="dark"] .cc-promo {
-    background:
-      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, color-mix(in oklab, var(--glow) 35%, transparent) 100%),
-      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
-      var(--glow);
-  }
-  .cc-promo-in {
-    max-width: 100%;
-  }
-}
-
-.cc-promo-in h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--char);
-  margin-bottom: 0.6rem;
-}
-
-.cc-promo-txt {
-  color: var(--olive);
-  font-size: 1rem;
-  max-width: 520px;
-  margin-bottom: 1.5rem;
-}
-
-/* ---------------------- */
-/* Buttons */
-/* ---------------------- */
-.cc-btn {
-  display: inline-block;
-  background: var(--saffron);
-  color: var(--on-saffron);
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 0.7rem 1.7rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.cc-btn:hover {
-  background: var(--saffron-hover);
-  color: var(--on-saffron);
-  transform: translateY(-1px);
-}
-
-.cc-btn-outline {
-  display: inline-block;
-  background: transparent;
-  border: 1.5px solid var(--saffron);
-  color: var(--crust);
-  border-radius: var(--radius-pill);
-  padding: 0.62rem 1.55rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.cc-btn-outline:hover {
-  background: var(--saffron);
-  color: var(--on-saffron);
-}
-
-.cc-reset {
-  background: var(--saffron-tint);
-  color: var(--crust);
-  border: 1px solid var(--line);
-  padding: 0.5rem 1.05rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.cc-reset:hover {
-  background: var(--saffron-glow);
-  transform: translateY(-1px);
-}
-
-/* ---------------------- */
-/* Bakery card grid */
-/* ---------------------- */
-.cc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-  gap: 1.2rem;
-  margin-top: 0.5rem;
-}
-
-.cc-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.cc-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.cc-card-tile {
-  position: relative;
-  height: 152px;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(52deg, transparent 0, transparent 4px, color-mix(in oklab, var(--crust) 5.5%, transparent) 4px, color-mix(in oklab, var(--crust) 5.5%, transparent) 5px),
-    linear-gradient(142deg, var(--saffron) 0%, color-mix(in oklab, var(--saffron), var(--crust)) 52%, var(--crust) 100%);
-}
-
-.cc-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cc-card-ph {
-  width: 100%;
-  height: 100%;
-  background-image: url('/src/assets/cardtile.webp');
-  background-size: cover;
-  background-position: center;
-}
-
-.cc-card-body {
-  padding: 0.92rem 1.05rem 1.05rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.cc-card-name {
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 700;
-  color: var(--char);
-  margin: 0 0 0.35rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.cc-card-desc {
-  font-size: 0.82rem;
-  color: var(--olive);
-  line-height: 1.5;
-  margin: 0 0 0.7rem;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.cc-card-ft {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-}
-
-.cc-sc {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  background: var(--saffron-tint);
-  border-radius: 20px;
-  padding: 0.22rem 0.6rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--crust);
-}
-
-.cc-card-rev {
-  font-size: 0.73rem;
-  color: var(--olive);
-}
-
-/* ---------------------- */
-/* View all button row */
-/* ---------------------- */
-.cc-view-all {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
-}
-
-/* ---------------------- */
-/* Loading + empty states */
-/* ---------------------- */
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1rem;
-  color: var(--olive);
-}
-
-.loading-spinner {
-  border: 4px solid var(--saffron-tint);
-  border-radius: 50%;
-  border-top: 4px solid var(--saffron);
-  width: 40px;
-  height: 40px;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
-}
-
-.no-bakeries-message {
-  padding: 2rem 1rem;
-  text-align: center;
-  color: var(--olive);
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* ---------------------- */
-/* Responsive */
-/* ---------------------- */
-@media (max-width: 600px) {
-  .cc-grid {
-    grid-template-columns: 1fr;
-  }
-  .cc-hero-in {
-    text-align: left;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cc-card,
-  .cc-btn,
-  .cc-btn-outline,
-  .cc-reset {
-    transition-duration: 0.01ms;
-  }
-  .loading-spinner {
-    animation-duration: 0.01ms;
-  }
+@media (max-width: 760px) {
+  /* One row of neighbourhoods that scrolls sideways, so the first bakery is on the first screen */
+  .bakery-filters { grid-template-columns: minmax(0, 1fr); }
+  .bakery-filters .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: calc(-1 * var(--gutter)); padding: 4px var(--gutter); }
+  .bakery-filters .chip { flex: none; }
+  .bakery-browser--full .bakery-filters h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .bakery-browser .score:not(.score--none) { font-size: 2.6rem; }
+  .score-picks { display: grid; grid-template-columns: repeat(5, 52px); }
 }
