@@ -16,7 +16,7 @@ export const afterLogin = (user, state) => {
     const path = safePath(state.from) ?? '/';
     return {
       path: AUTH_PAGES.includes(path.split('?')[0]) ? '/' : path,
-      state: { reviewIntent: true, reviewType: state.reviewType, itemId: state.itemId },
+      state: { reviewIntent: true, reviewType: state.reviewType, itemId: state.itemId, score: state.score },
     };
   }
   return { path: user?.isAdmin ? '/admin-dashboard' : '/', state: null };

@@ -11,6 +11,10 @@ const PHOTOS = [
   { what: 'Rye bread', by: 'Diego Arenas de Rodrigo', url: `${UNSPLASH.at}acIFPzsqR3k`, cut: true },
   { what: 'Spandauer', by: 'goodiesfirst', url: 'https://www.flickr.com/photos/49215102@N00/9035397917', cut: true, licence: 'CC BY 2.0', licenceUrl: 'https://creativecommons.org/licenses/by/2.0/' },
   { what: 'Pastries and coffee by the window', by: 'Ezgi Deliklitas', url: `${UNSPLASH.at}JlkyB9VH-hU` },
+  { what: 'Cardamom knots', url: `${UNSPLASH.at}Iih409Y8RjY` },
+  { what: 'Bakery counter', url: `${UNSPLASH.at}sz6BMy4r4hc` },
+  { what: 'Tray of buns', url: `${UNSPLASH.at}3IZq0613Llw` },
+  { what: 'Pink shop front', url: `${UNSPLASH.at}KQZ2SV3J4ZQ` },
 ];
 
 const PhotoCredits = () => {
@@ -26,7 +30,7 @@ const PhotoCredits = () => {
             <li key={what} className="credit">
               <h2>{what}</h2>
               <p>
-                <a href={url} target="_blank" rel="noopener noreferrer">Photo by {by}</a>,{' '}
+                <a href={url} target="_blank" rel="noopener noreferrer">{by ? `Photo by ${by}` : 'Photo on Unsplash'}</a>,{' '}
                 <a href={licenceUrl} target="_blank" rel="noopener noreferrer">{licence}</a>
                 {cut && '. Background removed'}
               </p>

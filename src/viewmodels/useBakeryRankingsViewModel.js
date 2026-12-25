@@ -6,7 +6,7 @@ import { neighbourhoodBySlug } from '../seo/neighbourhoods';
 import { useBakeryParts } from './useBakeryParts';
 import { useCatalogue } from './useCatalogue';
 
-// /bakery-rankings. The filter and the sort live in the URL (?area=norrebro&sort=price&min=8),
+// /bakery-rankings and the homepage. The filter and the sort live in the URL (?area=norrebro&sort=price&min=8),
 // so a link shows the same list. Unknown values count as "not set".
 export const useBakeryRankingsViewModel = () => {
   const { status, catalogue, retry } = useCatalogue();
@@ -33,6 +33,9 @@ export const useBakeryRankingsViewModel = () => {
   return {
     status,
     retry,
+    catalogue,
+    parts,
+    query: params.size ? `?${params}` : '',
     bakeries,
     unrated: status === 'ready' && !catalogue.bakeries.some((b) => ratingOf(b).value),
     total: catalogue.bakeries.length,

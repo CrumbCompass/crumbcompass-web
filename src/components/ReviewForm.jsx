@@ -82,9 +82,9 @@ const Picker = ({ form }) => {
 Picker.propTypes = { form: PropTypes.object.isRequired };
 
 // Pick something, score it, say a line about it. Used in the dialog and on the two rating pages.
-const ReviewForm = ({ kind: initialKind = 'product', item: initialItem = null, itemId = null, onDone = null }) => {
+const ReviewForm = ({ kind: initialKind = 'product', item: initialItem = null, itemId = null, score = null, onDone = null }) => {
   const id = useId();
-  const form = useReviewForm({ initialKind, initialItem, initialItemId: itemId });
+  const form = useReviewForm({ initialKind, initialItem, initialItemId: itemId, initialScore: score });
   const formRef = useRef(null);
   const postedRef = useRef(null);
   const { kind, item, errors, comment, posted, hasChanged } = form;
@@ -192,6 +192,7 @@ ReviewForm.propTypes = {
   kind: PropTypes.oneOf(['product', 'bakery']),
   item: PropTypes.object,
   itemId: PropTypes.number,
+  score: PropTypes.number,
   onDone: PropTypes.func,
 };
 

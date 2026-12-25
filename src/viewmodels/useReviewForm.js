@@ -13,7 +13,7 @@ const SHOWN = 5; // before anything is typed
 
 // Reviewing needs an account. While `wanted`, a visitor who isn't logged in goes to
 // the login page, which sends them back with the same state (models/afterLogin.js).
-export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave }) => {
+export const useReviewLogin = ({ wanted, kind, itemId, score, replace = false, onLeave }) => {
   const { currentUser, isLoading } = useUser();
   const { pathname, search } = useLocation();
   const from = pathname + search;
@@ -24,9 +24,9 @@ export const useReviewLogin = ({ wanted, kind, itemId, replace = false, onLeave 
     onLeave?.();
     navigate('/login', {
       replace,
-      state: { from, reviewIntent: true, reviewType: kind, itemId },
+      state: { from, reviewIntent: true, reviewType: kind, itemId, score },
     });
-  }, [wanted, isLoading, currentUser, kind, itemId, from, replace, onLeave, navigate]);
+  }, [wanted, isLoading, currentUser, kind, itemId, score, from, replace, onLeave, navigate]);
 
   return Boolean(wanted && currentUser);
 };
@@ -38,12 +38,12 @@ export const useRatingPage = (kind) => {
   return { ready: useReviewLogin({ wanted: true, kind, itemId, replace: true }), itemId };
 };
 
-export const useReviewForm = ({ initialKind, initialItem = null, initialItemId = null }) => {
+export const useReviewForm = ({ initialKind, initialItem = null, initialItemId = null, initialScore = null }) => {
   const [chosenKind, setKind] = useState(null);
   const [query, setQuery] = useState('');
   // undefined until the visitor picks or changes something: then the initial item counts
   const [picked, setPicked] = useState(undefined);
-  const [score, setScore] = useState(null);
+  const [score, setScore] = useState(initialScore);
   const [subScores, setSubScores] = useState({});
   const [comment, setComment] = useState('');
   const [errors, setErrors] = useState({});

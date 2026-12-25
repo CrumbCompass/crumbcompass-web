@@ -1,7 +1,6 @@
 /* Motion shows state only. Entrances start at 0.97, nothing runs longer than 400 ms (UI.md). */
 @keyframes fadeIn { from { opacity: 0; } }
-@keyframes plate-turn { from { rotate: -24deg; } }
-@keyframes plate-drop { from { scale: 0.97; opacity: 0; } }
+@keyframes window-in { from { scale: 0.97; opacity: 0; } }
 @keyframes shimmer { to { background-position: -200% 0; } }
 @keyframes shake { 20% { translate: -10px; } 40% { translate: 10px; } 60% { translate: -6px; } 80% { translate: 3px; } }
 .shake { animation: shake 0.36s ease-out; }

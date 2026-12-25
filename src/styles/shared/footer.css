@@ -1,4 +1,4 @@
-.app-footer { background: var(--brand-ink); color: var(--on-band-soft); padding-block: 3.5rem 2rem; }
+.app-footer { background: var(--footer); color: var(--on-band-soft); padding-block: 3.5rem 2rem; }
 .cc-ft-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1fr; gap: 2.5rem; }
 .cc-ft-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
 .cc-ft-grid p { max-width: 32ch; }

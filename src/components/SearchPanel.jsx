@@ -9,7 +9,7 @@ import PastryArt from './PastryArt';
 import Score from './Score';
 
 // Finds pastries, bakeries, streets and neighbourhoods while you type.
-const SearchPanel = ({ onNavigate }) => {
+const SearchPanel = ({ onNavigate, label = null }) => {
   const id = useId();
   const [query, setQuery] = useState('');
   const { status, catalogue, retry } = useCatalogue();
@@ -29,7 +29,7 @@ const SearchPanel = ({ onNavigate }) => {
   return (
     <div className="search-panel">
       <form role="search" onSubmit={openFirst}>
-        <label htmlFor={id} className="visually-hidden">Search pastries, bakeries and streets</label>
+        <label htmlFor={id} className={label ? undefined : 'visually-hidden'}>{label ?? 'Search pastries, bakeries and streets'}</label>
         <div className="search-field">
           <Search size={22} aria-hidden="true" />
           <input
@@ -48,6 +48,8 @@ const SearchPanel = ({ onNavigate }) => {
         {typed && status === 'ready' ? `${total} results` : ''}
       </p>
 
+      {/* tabIndex: Safari doesn't focus a clicked link, and the homepage closes this when focus leaves */}
+      <div className="search-found" tabIndex={-1}>
       {typed && status === 'loading' && <p className="search-note">Getting the list…</p>}
       {status === 'error' && (
         <p className="search-note">
@@ -84,10 +86,11 @@ const SearchPanel = ({ onNavigate }) => {
           ))}
         </ul>
       )}
+      </div>
     </div>
   );
 };
 
-SearchPanel.propTypes = { onNavigate: PropTypes.func };
+SearchPanel.propTypes = { onNavigate: PropTypes.func, label: PropTypes.string };
 
 export default SearchPanel;

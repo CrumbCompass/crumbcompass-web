@@ -11,7 +11,7 @@ let resumedAt = null; // several of these dialogs are on a page; only one may re
 
 // Review dialog. Visitors who aren't logged in go to the login page; when they come
 // back with `reviewIntent` in the router state, the dialog opens again.
-const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSelectedItem = null }) => {
+const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSelectedItem = null, score = undefined }) => {
   const { currentUser, isLoading } = useUser();
   const { key, pathname, search, state } = useLocation();
   const navigate = useNavigate();
@@ -22,7 +22,7 @@ const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSel
   useEffect(() => {
     if (!currentUser || !state?.reviewIntent || resumedAt === key || RATING_PAGES.includes(pathname)) return;
     resumedAt = key;
-    setResumed({ pathname, review: { kind: state.reviewType === 'bakery' ? 'bakery' : 'product', itemId: state.itemId } });
+    setResumed({ pathname, review: { kind: state.reviewType === 'bakery' ? 'bakery' : 'product', itemId: state.itemId, score: state.score } });
     navigate(pathname + search, { replace: true, state: null }); // a reload must not open it again
   }, [currentUser, key, pathname, search, state, navigate]);
 
@@ -35,10 +35,11 @@ const ReviewModal = ({ isOpen, onClose, initialReviewType = 'bakery', initialSel
     wanted: isOpen,
     kind: initialReviewType,
     itemId: initialSelectedItem?.id,
+    score,
     onLeave: onClose,
   });
 
-  const review = resumed ?? { kind: initialReviewType, item: initialSelectedItem };
+  const review = resumed ?? { kind: initialReviewType, item: initialSelectedItem, score };
   const isChecking = isOpen && isLoading && !currentUser;
 
   return (
@@ -53,6 +54,7 @@ ReviewModal.propTypes = {
   onClose: PropTypes.func.isRequired,
   initialReviewType: PropTypes.oneOf(['bakery', 'product']),
   initialSelectedItem: PropTypes.object,
+  score: PropTypes.number,
 };
 
 export default ReviewModal;

@@ -8,7 +8,7 @@ const Footer = () => {
   const { currentUser } = useUser();
 
   return (
-    <footer className="app-footer on-band">
+    <footer className="app-footer on-band on-night">
       <div className="wrap cc-ft-grid">
         <div>
           <div className="cc-ft-brand" role="img" aria-label="CRUMB. COMPASS"><BrandSymbol /><BrandWordmark /></div>

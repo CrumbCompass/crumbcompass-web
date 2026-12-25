@@ -1,49 +1,52 @@
-# Design: Kaffebordet
+# Design: Open window
 
-The look of CRUMB. COMPASS on the web. Tokens live in `src/styles/core/variables.css`, shared classes in `src/styles/core/kit.css`.
+The look of CRUMB. COMPASS on the web, one of two alternatives (the other is Bakery counter, `feat/design-counter`). Tokens live in `src/styles/core/variables.css`, shared classes in `src/styles/core/kit.css`.
 
 ## Idea
 
-A Danish coffee table: blue-and-white porcelain with one pastry on it. The rim of the plate is a compass rose. The site answers one question, "who bakes the best one?", so the score belongs to the pastry first and the bakery second.
+You walk past bakery windows in the morning and stop at the one that has what you want. The homepage has a search field and five windows; one is always open and shows who does it best. The same windows return at the top of every inner page and as the street of pastries.
 
-The direction came from a round of three prototypes (blue plate, counter, street). The blue plate was the recommended one and is built here; the owner's final choice is still open.
+The colours, fonts and logo are the Morning Light brand guidelines (2026-12-10), unchanged.
 
 ## Colour
 
 | Token | Use |
 |---|---|
-| Cobalt | Header, page heads, links, scores on light surfaces |
-| Porcelain | Page background |
-| Custard | Buttons, and the answer in a cobalt page head |
-| Ink | Text, footer |
-| Tint | Quiet bands and summaries |
+| Wheat | Page, header and page heads |
+| Glow | Panels, fields and quiet bands |
+| Saffron | Buttons, the chosen filter, scores on photos |
+| Crust | Links and scores on wheat |
+| Olive | Muted text, a shade darker than the guideline so it also reads on Glow |
+| Char | Text and footer |
 
-Custard is never text on a light surface. The pastry photos bring all other warm colours. Dark mode swaps page, panel, ink and link colours; the cobalt bands stay the same.
+Saffron is never text on wheat, and nothing white stands on saffron. Dark mode is the espresso variant from the guidelines. Photo windows and the footer are dark in both themes (`.on-night`).
 
 ## Type
 
-Young Serif for headings and scores. It has one weight, so never ask for bold. Schibsted Grotesk for everything else. Scores use lining figures. An average has one decimal; the score one person gave is a whole number.
+Petrona 600 for headings and scores, with one italic phrase in the two homepage headings. Figtree for everything else. Scores use lining figures. An average has one decimal; the score one person gave is a whole number.
 
 ## Building blocks
 
-- **PageHead**: every inner page starts with it. A plate may be cropped by its right edge.
-- **Plate**: decoration. Its rim text must also exist as real text on the page. It never names a bakery, because the photo shows a kind of pastry and not that bakery's own.
+- **HomeWindows**: the image accordion from the UI guidelines. Pointing, tabbing or tapping opens a window. The order inside comes from real scores: pastry scores, or the bakery's score for atmosphere, price or location.
+- **PhotoWindow**: one photo in a frame with a dark lower part for text. Without a photo of that kind it shows the brand star, never some other pastry.
+- **PageHead**: title on the page, the open window and the next two beside it (above it on a phone).
+- **BakeryBrowser**: the bakery list with neighbourhood, lowest score and sort beside it. The filters live in the URL.
+- **ScorePicks**: ten buttons that open the review dialog with the score filled in.
 - **Score**: a number out of 10, or "Not rated yet". Never 0.0, never stars.
-- **Row list**: ruled rows for rankings, reviews and results. Use rows, not a grid of cards.
-- **PastryArt**: a cut-out when we have the right kind, otherwise the brand star.
+- **Row list**: ruled rows for rankings, reviews and results, not a grid of cards.
 
 ## Layout
 
-Full-width bands with a `.wrap` inside, 1240px wide. Headings are left aligned. On phones, a control sits directly above what it changes.
+A `.wrap` of 1340px. Headings are left aligned. On phones the windows stack and filters sit above what they change.
 
 ## Motion
 
-Buttons press to 0.97. The plate turns once when the pastry changes. Everything else is a state change under 300 ms, and nothing moves with reduced motion switched on.
+A window opens in 380 ms. Buttons press to 0.97. Everything else is a state change under 300 ms, and nothing moves with reduced motion switched on.
 
 ## Words
 
-Short, plain English. Say what happened and what to do next. An empty page invites someone to be the first.
+Short, plain English. Say what happened and what to do next. An empty window asks a question that only a visitor can answer.
 
 ## Not here
 
-Icon cards, gradients, glass, emoji, small capital labels above headings, side stripes, star ratings, invented text or reviews.
+Icon cards, gradient text, glass, emoji, small capital labels above headings, side stripes, star ratings, invented text or reviews.

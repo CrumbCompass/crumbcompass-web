@@ -18,7 +18,8 @@ export const BAKERY_PARTS = [
   { key: 'location', name: 'Location' },
 ];
 
-export const MIN_SCORES = [6, 7, 8, 9];
+// Steps of the minimum score filter
+export const MIN_SCORES = [6, 6.5, 7, 7.5, 8, 8.5, 9, 9.5];
 
 const COMPARE = {
   score: byScore,

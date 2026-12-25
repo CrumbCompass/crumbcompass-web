@@ -1,82 +1,87 @@
-/* CRUMB. COMPASS "Kaffebordet" palette (2026-12): Danish blue-and-white porcelain
-   with one warm accent. The pastry photos bring every other warm colour.
+/* CRUMB. COMPASS brand: Morning Light palette (brand guidelines, 2026-12-10)
+   Wheat #F4EAD7 page · Glow #FBF3E2 panels · Saffron #F2B632 buttons and highlights
+   Crust #8A4B22 links and scores · Olive #6B6A4B muted text · Char #33291C text
 
-   Porcelain  page and panels      Cobalt  brand surfaces, links, scores on light
-   Custard    buttons, active      Ink     text
-
-   Contrast (WCAG AA): white on Cobalt 9.2:1, Custard on Cobalt 6.4:1, Ink on
-   Custard 10.8:1, Cobalt on Porcelain 8.6:1, Muted on Porcelain 6.8:1.
-   Custard is never text on a light surface: use --action-text there.
+   Contrast (WCAG AA): Char on Saffron 7.8:1, Crust on Wheat 5.7:1, Olive on Wheat
+   4.7:1. Saffron is too light for text on Wheat and for white text on top of it.
 
    Every colour in the app comes from a token here. */
 
-/* Fixed: the same in both themes. Header, hero, page heads and footer use these. */
+/* Fixed: the same in both themes. Photo windows and the footer are always dark. */
 :root {
-  --brand-page: #F4F7FC;
-  --band-accent: #FFD257;
-  --band: #1B3EA3;
-  --band-deep: #122B78;
-  --brand-ink: #0E1F55;
-  --band-line: rgb(255 255 255 / 0.24);
-  --band-hover: rgb(255 255 255 / 0.15);
-  --on-band: #FFFFFF;
-  --on-band-soft: #DCE5FF;
+  --brand-wheat: #F4EAD7;
+  --brand-glow: #FBF3E2;
+  --brand-saffron: #F2B632;
+  --brand-crust: #8A4B22;
+  --brand-olive: #6B6A4B;
+  --brand-ink: #33291C;
+  --night: #1B1512;
 
   /* Buttons look the same in both themes */
-  --action: var(--band-accent);
-  --action-hover: #FFE08A;
-  --action-light: #FFE9B0;
+  --action: var(--brand-saffron);
+  --action-hover: #F7D27E;
+  --action-light: #F7D27E;
   --on-action: var(--brand-ink);
 }
 
 :root,
 :root[data-theme="light"] {
-  --page: var(--brand-page);
-  --panel: #FFFFFF;
-  --link: var(--band);
-  --muted: #44538A;
+  --page: var(--brand-wheat);
+  --panel: var(--brand-glow);
+  --link: var(--brand-crust);
+  --muted: #62613F;
   --ink: var(--brand-ink);
-  --tint: #DFE8FA;
-  --action-text: var(--band-deep);
+  --tint: var(--brand-glow);
+  --action-text: #8A5A00;
+  --footer: var(--brand-ink);
 
-  --error: #B3261E;
-  --success: #1F6B45;
-  --warning: #8A4B00;
-  --info: var(--band);
+  --error: #A83822;
+  --success: #4C6A31;
+  --warning: #8F3F0D;
+  --info: #35596D;
 }
 
 :root[data-theme="dark"] {
-  --page: #0A1539;
-  --panel: #142454;
-  --link: #AFC5FF;
-  --muted: #AAB7DF;
-  --ink: #F1F5FF;
-  --tint: #1B2F69;
-  --action-text: var(--band-accent);
+  --page: #1B1512;
+  --panel: #2A211C;
+  --link: #DD9468;
+  --muted: #B6A695;
+  --ink: #F3ECE2;
+  --tint: #241C18;
+  --action-text: var(--brand-saffron);
+  --footer: #120D0B;
 
-  --error: #FF9C92;
-  --success: #86D9AC;
-  --warning: #FFC46B;
-  --info: #AFC5FF;
+  --error: #F08A73;
+  --success: #9CC07C;
+  --warning: #F0A35E;
+  --info: #8DB8CC;
 }
 
 :root {
+  /* .on-band: the header and page heads stand on the page itself in this design */
+  --band: var(--page);
+  --on-band: var(--ink);
+  --on-band-soft: var(--muted);
+  --band-accent: var(--link);
+  --band-line: var(--line);
+  --band-hover: var(--action-tint);
+
   /* Lines and tints follow the theme */
-  --line: color-mix(in oklab, var(--link) 22%, transparent);
-  --line-strong: var(--link);
-  --action-tint: color-mix(in oklab, var(--link) 10%, transparent);
-  --action-track: color-mix(in oklab, var(--link) 16%, transparent);
-  --action-border: color-mix(in oklab, var(--link) 45%, transparent);
-  --action-glow: color-mix(in oklab, var(--link) 18%, transparent);
+  --line: color-mix(in oklab, var(--ink) 22%, transparent);
+  --line-strong: color-mix(in oklab, var(--ink) 38%, transparent);
+  --action-tint: color-mix(in oklab, var(--brand-saffron) 20%, transparent);
+  --action-track: color-mix(in oklab, var(--ink) 55%, transparent);
+  --action-border: color-mix(in oklab, var(--ink) 65%, transparent);
+  --action-glow: color-mix(in oklab, var(--brand-saffron) 30%, transparent);
   --focus-halo: 0 0 0 3px color-mix(in oklab, var(--link) 22%, transparent);
   --error-tint: color-mix(in oklab, var(--error) 10%, var(--panel));
   --error-border: color-mix(in oklab, var(--error) 40%, transparent);
   --success-tint: color-mix(in oklab, var(--success) 10%, var(--panel));
   --error-hover: color-mix(in oklab, var(--error), black 18%);
   --success-hover: color-mix(in oklab, var(--success), black 18%);
-  --ink-shadow: rgb(10 28 88 / 0.10);
-  --ink-shadow-strong: rgb(10 28 88 / 0.22);
-  --scrim: rgb(8 18 54 / 0.62);
+  --ink-shadow: rgb(51 41 28 / 0.12);
+  --ink-shadow-strong: rgb(51 41 28 / 0.26);
+  --scrim: rgb(27 21 18 / 0.62);
 
   /* Role names used across the app */
   --background: var(--page);
@@ -95,19 +100,28 @@
   --accent: var(--muted);
   --accent-light: var(--muted);
   --gold: var(--action);
-  --silver: #C3CCE0;
-  --bronze: #C98B5A;
+  --silver: #C0C0C0;
+  --bronze: #CD7F32;
 
-  /* Type: Young Serif has one weight, so headings never ask for bold */
-  --font-display: 'Young Serif', Georgia, serif;
-  --font-body: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  /* Type: Petrona for headings and scores, Figtree for everything else */
+  --font-display: 'Petrona', Georgia, serif;
+  --font-body: 'Figtree', system-ui, -apple-system, sans-serif;
 
   --border-radius: 14px;
   --radius-pill: 99px;
   --shadow: none;
-  --shadow-hover: 0 14px 34px var(--ink-shadow-strong);
-  --container-width: 1240px;
+  --shadow-hover: 0 18px 40px var(--ink-shadow-strong);
+  --container-width: 1340px;
   --gutter: clamp(1.25rem, 3.4vw, 3rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* Surfaces that are dark in both themes: photo windows and the footer */
+.on-night {
+  --on-band: #FBF3E2;
+  --on-band-soft: #E9DCC6;
+  --band-accent: var(--brand-saffron);
+  --band-line: rgb(255 255 255 / 0.3);
+  --band-hover: rgb(255 255 255 / 0.15);
 }
