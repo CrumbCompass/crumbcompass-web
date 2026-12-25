@@ -23,7 +23,7 @@ const BakeryProfile = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="Finding the bakery" back={BACK} />
+        <PageHead title="Finding the bakery" back={BACK} loading />
         <div className="wrap section--tight"><BakeryRowsLoading rows={3} /></div>
       </>
     );

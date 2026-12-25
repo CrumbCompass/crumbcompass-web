@@ -5,9 +5,10 @@ import RatingStar from './RatingStar';
 
 // Top of every inner page. A page about a pastry (`art`, a key of PASTRY_ART) wears that
 // pastry's colour and shows it big, or the brand star when we have no picture of it ('other').
-// Lists of bakeries pass a `photo` of a shop instead. Children sit under the title (intro, score, buttons).
-const PageHead = ({ title, back, art, photo, children }) => (
-  <header className="page-head on-band" data-pastry={photo ? 'shop' : art || undefined}>
+// Lists of bakeries pass a `photo` of a shop instead. `loading` keeps the
+// room a pastry's head will need. Children sit under the title (intro, score, buttons).
+const PageHead = ({ title, back, art, photo, loading = false, children }) => (
+  <header className="page-head on-band" data-pastry={photo ? 'shop' : art || undefined} data-loading={loading || undefined}>
     <div className="wrap">
       <div className="page-head-body">
         {back && <Link className="page-head-back" to={back.to}>{back.label}</Link>}
@@ -26,6 +27,7 @@ PageHead.propTypes = {
   back: PropTypes.shape({ to: PropTypes.string.isRequired, label: PropTypes.string.isRequired }),
   art: PropTypes.string,
   photo: PropTypes.string,
+  loading: PropTypes.bool,
   children: PropTypes.node,
 };
 

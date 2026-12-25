@@ -60,7 +60,7 @@
 @media (max-width: 900px) {
   .home-head { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
   .counter { flex-direction: column; height: auto; }
-  .counter-tray, .counter-tray[data-open] { flex: none; height: 74px; transition: height 0.38s var(--ease-out); }
+  .counter-tray, .counter-tray[data-open] { flex: none; height: 74px; scroll-margin-bottom: 12px; transition: height 0.38s var(--ease-out); }
   .counter-tray[data-open] { height: 480px; }
   .counter-tray > img { left: 82%; width: 230px; height: 230px; }
   .counter-tray[data-open] > img { left: 60%; top: 43%; width: 330px; height: 330px; }

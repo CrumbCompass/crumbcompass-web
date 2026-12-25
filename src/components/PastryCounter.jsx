@@ -32,17 +32,19 @@ const PastryCounter = ({ board, pastry, status, retry, hasProducts }) => {
             className="counter-tray on-band"
             data-pastry={key}
             data-open={isOpen || undefined}
+            // On a phone the tray above closes and pulls this one up, maybe off the screen
+            onTransitionEnd={(e) => isOpen && e.target === e.currentTarget && e.propertyName === 'height' && e.currentTarget.scrollIntoView({ block: 'nearest' })}
             onPointerEnter={(e) => e.pointerType === 'mouse' && setChosen(key)}
           >
             <img src={PASTRY_ART[key]} alt="" width={560} height={560} />
             <div className="counter-in">
               <h2>
-                <button type="button" aria-expanded={isOpen} aria-controls={`counter-${key}`} onClick={() => setChosen(key)} onFocus={(e) => e.target.matches(':focus-visible') && setChosen(key)}><span>{name}</span></button>
+                <button type="button" aria-expanded={isOpen} aria-disabled={isOpen || undefined} aria-controls={`counter-${key}`} onClick={() => setChosen(key)} onFocus={(e) => e.target.matches(':focus-visible') && setChosen(key)}><span>{name}</span></button>
               </h2>
               <div id={`counter-${key}`} className="counter-more" hidden={!isOpen}>
                 <p>{LINES[key]}</p>
                 <div className="counter-tag">
-                  {status === 'loading' && <div aria-label="Loading scores"><div className="skeleton" /><div className="skeleton" /></div>}
+                  {status === 'loading' && <div aria-hidden="true"><div className="skeleton" /><div className="skeleton" /></div>}
                   {status === 'error' && (
                     <>
                       <p>We couldn&apos;t reach the scores just now.</p>
@@ -75,6 +77,7 @@ const PastryCounter = ({ board, pastry, status, retry, hasProducts }) => {
           </div>
         );
       })}
+      <p className="visually-hidden" role="status">{{ loading: 'Loading scores', error: 'The scores didn\'t load' }[status]}</p>
     </section>
   );
 };

@@ -29,6 +29,7 @@ button, a { -webkit-tap-highlight-color: transparent; }
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 /* On a pastry's colour the ring is the text colour */
 .on-band :focus-visible { outline-color: var(--band-accent); }
+.on-band .counter-tag :focus-visible { outline-color: var(--cocoa); }
 
 h1, h2, h3, h4, h5 { color: var(--ink); text-wrap: balance; }
 h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }

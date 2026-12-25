@@ -78,7 +78,7 @@ const ProductRankings = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="Pastry scores" back={BACK}><p role="status">Getting the scores</p></PageHead>
+        <PageHead title="Pastry scores" back={BACK} loading><p role="status">Getting the scores</p></PageHead>
         <div className="wrap section--tight rank-loading" aria-hidden="true">
           {[1, 2, 3, 4].map((i) => <div key={i} className="skeleton" />)}
         </div>

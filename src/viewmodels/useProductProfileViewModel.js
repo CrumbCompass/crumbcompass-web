@@ -63,7 +63,7 @@ export const useProductProfileViewModel = (productId) => {
   // Extras from the shared catalogue; the page is complete without them
   const { category, kind } = findKind(catalogue.categories, product?.categoryId, product?.subcategoryId);
   const others = product ? catalogue.products.filter((p) => p.id !== product.id) : [];
-  const art = pastryKeyOf(product?.name, kind?.name);
+  const art = pastryKeyOf(kind?.name) ?? pastryKeyOf(product?.name);
 
   return {
     status,

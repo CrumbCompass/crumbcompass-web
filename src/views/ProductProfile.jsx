@@ -98,7 +98,7 @@ const ProductProfile = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="One moment" back={BACK}><p role="status">Getting this pastry</p></PageHead>
+        <PageHead title="One moment" back={BACK} loading><p role="status">Getting this pastry</p></PageHead>
         <div className="wrap section--tight pastry-loading" aria-hidden="true">
           {[1, 2, 3].map((i) => <div key={i} className="skeleton" />)}
         </div>

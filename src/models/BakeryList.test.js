@@ -33,7 +33,9 @@ describe('BakeryList', () => {
     const parts = new Map([[1, { price: 7 }], [2, { price: 8.5 }], [3, { price: 0 }]]);
     const list = listBakeries(catalogue, { sort: 'price', parts });
     expect(list.map((b) => [b.id, b.part?.value ?? null])).toEqual([[2, 8.5], [1, 7], [3, null], [4, null]]);
+    expect(list[2].part).toEqual({ name: 'price', value: null }); // never its overall score
     expect(names({ sort: 'price' })[0]).toBe('Juno the Bakery');
+    expect(listBakeries(catalogue, { sort: 'price' })[0].part).toBeNull();
   });
 
   it('adds the best rated product, or null', () => {

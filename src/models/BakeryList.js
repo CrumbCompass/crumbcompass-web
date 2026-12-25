@@ -28,14 +28,15 @@ const COMPARE = {
 
 // The bakeries of one neighbourhood (all of them without a slug), each with its best rated product.
 // `min` leaves out lower and missing scores. `sort` can also be one of BAKERY_PARTS; `parts` then
-// holds those scores by bakery id, and each bakery gets the score it was sorted by as `part`.
+// holds those scores by bakery id, and each bakery gets the score it was sorted by as `part`
+// (value null when it has none).
 export const listBakeries = ({ bakeries, products }, { area = null, sort = 'score', min = 0, parts = null } = {}) => {
   const part = BAKERY_PARTS.find((p) => p.key === sort);
   const partOf = (b) => parts?.get(b.id)?.[sort] || null;
   return bakeries
     .filter((b) => (!area || neighbourhoodOf(b.zipCode).slug === area) && (!min || (ratingOf(b).value ?? 0) >= min))
     .toSorted(part ? (a, b) => (partOf(b) ?? 0) - (partOf(a) ?? 0) || byScore(a, b) : COMPARE[sort])
-    .map((b) => ({ ...b, best: bestAt(b, products), part: part && partOf(b) ? { name: part.name, value: partOf(b) } : null }));
+    .map((b) => ({ ...b, best: bestAt(b, products), part: part && parts ? { name: part.name.toLowerCase(), value: partOf(b) } : null }));
 };
 
 // Neighbourhoods that have a bakery, with how many.
