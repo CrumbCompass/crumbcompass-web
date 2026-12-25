@@ -32,3 +32,11 @@ describe('ApiClient errors', () => {
     expect(error.message).toBe('Network or CORS error. Please verify the server is running.');
   });
 });
+
+describe('ApiClient answers', () => {
+  it('takes the empty answer to a delete as success', async () => {
+    vi.stubGlobal('fetch', async () => new Response(null, { status: 204, headers: { 'content-type': 'application/json' } }));
+
+    expect(await apiClient.delete('/reviews/bakery/1')).toBeNull();
+  });
+});
