@@ -16,6 +16,7 @@
 .kind-windows a:active { scale: 0.98; }
 .kind-windows .photo-window, .kind-windows .skeleton { height: clamp(260px, 26vw, 360px); border-radius: var(--border-radius); }
 .kind-windows .photo-window::after { content: ''; position: absolute; inset: 0; background: linear-gradient(to top, rgb(27 21 18 / 0.94), rgb(27 21 18 / 0.7) 30%, rgb(27 21 18 / 0.08) 68%); }
+.kind-windows .photo-window:not(.photo-window--cut) > img { object-position: 50% 72%; }
 .kind-windows .photo-window > svg { bottom: 34%; }
 .kind-windows .photo-window--cut > img { inset: 4% 8% 26%; height: 70%; }
 .kind-name { position: absolute; z-index: 1; inset: auto 1.25rem 1.1rem; }
@@ -29,7 +30,7 @@
   .kind-windows a:hover .photo-window > img { scale: 1.04; }
   .kind-windows a:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 }
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .kind-windows { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .kind-windows li { grid-column: span var(--phone); }
   .kind-windows .photo-window, .kind-windows .skeleton { height: 232px; }
