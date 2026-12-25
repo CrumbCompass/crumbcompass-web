@@ -54,6 +54,6 @@ export const useProductRankingsViewModel = () => {
     ranked,
     unrated: listed.filter((p) => p.position === null),
     leaders: ranked.filter((p) => p.position === 1),
-    art: kind ? pastryKeyOf(kind.name) : (winner ? winner.art : 'cardamom'),
+    art: kind ? pastryKeyOf(kind.name) : winner?.art,
   };
 };
