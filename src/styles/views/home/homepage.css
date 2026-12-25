@@ -17,7 +17,7 @@
 .counter-tray:not([data-open]) .counter-in { inset: 0; width: auto; }
 .counter-tray:not([data-open]) h2 { height: 100%; font-size: 1.35rem; line-height: 1; letter-spacing: -0.01em; }
 .counter-tray:not([data-open]) button { display: flex; align-items: center; width: 100%; height: 100%; padding: 1.1rem; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
-.counter-tray:not([data-open]) button span { padding: 0.75rem 0.3rem; border-radius: 8px; background: var(--band); }
+.counter-tray:not([data-open]) button span { padding: 0.75rem 0.3rem 0.75rem 0.5rem; border-radius: 8px; background: var(--band); }
 .counter-tray:not([data-open]) button:focus-visible { outline-offset: -6px; }
 .counter-more { display: flex; flex: 1; flex-direction: column; animation: fadeIn 0.24s 0.1s ease-out backwards; }
 .counter-more[hidden] { display: none; }
@@ -44,6 +44,10 @@
 .home-shops h2 { margin-bottom: 1.75rem; font-size: clamp(2rem, 4vw, 3.6rem); }
 .home-shops > div > img { width: 100%; margin-top: 1.75rem; aspect-ratio: 1; object-fit: cover; border-radius: var(--border-radius); }
 .home-all { margin-top: 1.5rem; }
+@media (min-width: 901px) {
+  .home-shops .row h3 { font-size: clamp(1.3rem, 2.3vw, 2rem); }
+  .home-shops .row .score:not(.score--none) { font-size: clamp(1.75rem, 3vw, 2.75rem); }
+}
 
 /* Closing band */
 .home-rate { background: var(--band); color: var(--on-band); overflow: clip; }

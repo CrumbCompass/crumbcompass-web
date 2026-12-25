@@ -1,7 +1,6 @@
 /* Pastries: the counter, one coloured tray per kind */
 .kind-rate { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.5rem; }
 .kind-counter { display: flex; flex-wrap: wrap; gap: clamp(3rem, 6vw, 5rem) clamp(1.5rem, 3vw, 2.5rem); padding-block: 0.5rem clamp(4rem, 8vw, 7rem); }
-.page-head[data-pastry] + .kind-counter { padding-top: clamp(2rem, 4vw, 3.5rem); }
 .kind-counter > :is(section, .empty, .kind-trays) { flex: 1 1 100%; }
 /* Small categories share a row */
 .kind-counter > section[data-few="1"] { flex: 1 1 300px; }
@@ -17,7 +16,7 @@
 .kind-tray { position: relative; display: flex; flex-direction: column; align-items: flex-start; justify-content: space-between; padding: 1.25rem; overflow: clip; background: var(--band); color: var(--on-band); text-decoration: none; transition: scale 0.15s ease-out; }
 .kind-tray:active { scale: 0.98; }
 .kind-tray h3 { position: relative; z-index: 1; color: var(--on-band); font-family: var(--font-display); font-size: clamp(1.25rem, 1.9vw, 1.75rem); font-weight: 400; line-height: 1.05; letter-spacing: -0.02em; }
-.kind-tray > img { position: absolute; left: 50%; top: 50%; width: min(88%, 420px); height: 72%; object-fit: contain; translate: -50% -50%; filter: drop-shadow(0 18px 13px rgb(42 18 12 / 0.28)); transition: rotate 0.25s var(--ease-out); }
+.kind-tray > img { position: absolute; left: 50%; top: 52%; width: min(88%, 420px); height: 62%; object-fit: contain; translate: -50% -50%; filter: drop-shadow(0 18px 13px rgb(42 18 12 / 0.28)); transition: rotate 0.25s var(--ease-out); }
 .kind-star { position: absolute; left: 50%; top: 50%; translate: -50% -50%; font-size: 6.5rem; color: var(--on-band); }
 .kind-tray .price-tag { position: relative; z-index: 1; }
 .kind-tray .score { font-size: 1.6rem; }

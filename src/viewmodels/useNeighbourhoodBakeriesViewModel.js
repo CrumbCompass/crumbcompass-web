@@ -30,7 +30,6 @@ export const useNeighbourhoodBakeriesViewModel = (slug) => {
     // "2200 København N", but not "Valby" twice
     postcode: area && [postcodeText(area), area.postal.startsWith('København') && area.postal].filter(Boolean).join(' '),
     bakeries,
-    top: bakeries[0]?.best ?? null,
     otherAreas,
     pageMeta,
   };

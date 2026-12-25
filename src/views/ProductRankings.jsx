@@ -34,16 +34,12 @@ const RankRow = ({ product, isKind, as: Heading = 'h2' }) => {
   return (
     <li>
       <Link className={`rank-row ${isKind ? '' : 'rank-row--art'}`} to={productPath(product.id)}>
-        {product.position && (
-          <>
-            <span className="rank-position"><span className="visually-hidden">Number </span>{product.position}</span>
-            <Score value={value} />
-          </>
-        )}
+        {product.position && <span className="rank-position"><span className="visually-hidden">Number </span>{product.position}</span>}
+        {!isKind && <PastryArt art={product.art} size={72} />}
         <Heading>{title}</Heading>
         <p className="rank-where">{[other, areaOf(product.bakery)].filter(Boolean).join(', ')}</p>
         {count > 0 && <p className="rank-count">{reviewText(count)}</p>}
-        {!isKind && <PastryArt art={product.art} size={72} />}
+        {product.position && <Score value={value} />}
       </Link>
     </li>
   );
@@ -136,7 +132,7 @@ const ProductRankings = () => {
         {total === 0 && (
           <div className="empty">
             <h2>{area ? `None listed in ${area.short}` : 'None listed yet'}</h2>
-            <p>{area ? 'Another neighbourhood may have one.' : 'We don\'t know a bakery that sells this yet. You can already rate the bakeries themselves.'}</p>
+            <p>{area ? 'Another neighbourhood may have one.' : `${isKind ? 'We don\'t know a bakery that sells this yet.' : 'No pastry is on the list yet.'} You can already rate the bakeries themselves.`}</p>
             {area
               ? <button type="button" className="btn" onClick={() => setArea('')}>Show all of Copenhagen</button>
               : <RateButton type="bakery">Rate a bakery</RateButton>}

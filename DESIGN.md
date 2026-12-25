@@ -13,7 +13,7 @@ You stand at the glass counter and point at what you want. The homepage is one s
 | Token | Use |
 |---|---|
 | White | Page, panels, price tags |
-| Cocoa | Text and buttons |
+| Cocoa | Text, buttons and the band behind a shop photo |
 | Raspberry | Scores, links, button hover, the closing band |
 | Butter | A list row under the pointer, button hover on dark colours |
 
@@ -36,7 +36,8 @@ Dela Gothic One for headings, names and scores. It has one weight, so never ask 
 ## Building blocks
 
 - **PastryCounter**: the image accordion from the UI guidelines. Pointing, tabbing or tapping opens a tray.
-- **PageHead**: with `art`, a full band in the pastry's colour with a big cut-out. Without it, a plain title on the page.
+- **PageHead**: with `art`, a full band in the pastry's colour with a big cut-out. Lists of bakeries get a shop photo on cocoa. A bakery or pastry without a picture is lilac with the brand star. Otherwise a plain title on the page.
+- **AuthPage**: title and form together, with a raspberry panel beside them on a wide screen.
 - **Price tag**: a white tag for a score on a colour.
 - **Row list**: picture, name, and the score at the end like a price. A row turns butter yellow under the pointer.
 - **Trays** (`/product-categories`): one coloured tray per kind. A kind without a picture shows the brand star, never some other pastry.

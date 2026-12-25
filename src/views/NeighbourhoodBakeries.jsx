@@ -1,7 +1,9 @@
 import { Link, useParams } from 'react-router-dom';
+import counterPhoto from '../assets/photos/counter.webp';
 import BakeryAreas from '../components/BakeryAreas';
 import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
 import PageHead from '../components/PageHead';
+import { ratingOf } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { useNeighbourhoodBakeriesViewModel } from '../viewmodels/useNeighbourhoodBakeriesViewModel';
 
@@ -11,7 +13,7 @@ const BACK = { to: '/bakery-rankings', label: 'All bakeries' };
 // engines and AI search by scripts/prerender.mjs; this is the in-app version.
 const NeighbourhoodBakeries = () => {
   const { slug } = useParams();
-  const { status, retry, area, postcode, bakeries, top, otherAreas, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
+  const { status, retry, area, postcode, bakeries, otherAreas, pageMeta } = useNeighbourhoodBakeriesViewModel(slug);
   useDocumentMeta(pageMeta);
 
   if (!area) {
@@ -26,9 +28,11 @@ const NeighbourhoodBakeries = () => {
     );
   }
 
+  const isUnrated = status === 'ready' && !bakeries.some((b) => ratingOf(b).value);
+
   return (
     <>
-      <PageHead title={`Best bakeries in ${area.short}`} back={BACK} art={top?.art ?? 'cardamom'}>
+      <PageHead title={`${isUnrated ? 'Bakeries' : 'Best bakeries'} in ${area.short}`} back={BACK} photo={counterPhoto}>
         <p>Postcode {postcode}, near {area.landmarks}.</p>
       </PageHead>
 

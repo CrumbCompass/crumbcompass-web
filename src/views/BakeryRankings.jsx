@@ -1,3 +1,4 @@
+import counterPhoto from '../assets/photos/counter.webp';
 import BakeryAreas from '../components/BakeryAreas';
 import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
 import PageHead from '../components/PageHead';
@@ -9,11 +10,11 @@ import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewM
 
 const BakeryRankings = () => {
   useDocumentMeta(staticPageMeta('/bakery-rankings'));
-  const { status, retry, bakeries, unrated, total, top, areas, area, sort, min, chooseArea, chooseSort, chooseMin, clearFilters } = useBakeryRankingsViewModel();
+  const { status, retry, bakeries, unrated, total, areas, area, sort, min, chooseArea, chooseSort, chooseMin, clearFilters } = useBakeryRankingsViewModel();
 
   return (
     <>
-      <PageHead title="Best bakeries in Copenhagen" art={top?.art ?? 'cardamom'}>
+      <PageHead title={`${unrated ? 'Bakeries' : 'Best bakeries'} in Copenhagen`} photo={counterPhoto}>
         <p>{unrated ? 'No scores yet. The first bakery you rate goes to the top.' : 'Scored from 1 to 10 by the people who eat there.'}</p>
       </PageHead>
 

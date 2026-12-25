@@ -16,7 +16,7 @@ const Login = () => {
   }, [error]);
 
   return (
-    <AuthPage title="Log in" art="sourdough" intro={isReviewing ? 'Log in and we take you back to your score.' : null}>
+    <AuthPage title="Log in" intro={isReviewing ? 'Log in and we take you back to your score.' : null}>
       <form ref={formRef} onSubmit={handleSubmit} className={error ? 'shake' : undefined}>
         <div className="form-group">
           <label htmlFor="email">Email:</label>

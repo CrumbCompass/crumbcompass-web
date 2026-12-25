@@ -26,7 +26,7 @@ const ProductCategorySelection = () => {
 
   return (
     <>
-      <PageHead title="Pick a pastry" art={isEmpty ? 'cardamom' : undefined}>
+      <PageHead title="Pick a pastry">
         <p>
           {isEmpty
             ? 'No pastry has a score yet. Until then, start with the bakery you know best.'

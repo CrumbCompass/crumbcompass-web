@@ -49,7 +49,7 @@ const BakeryReviews = ({ bakery, status, retry, reviews, more, showMore, subScor
         {status === 'ready' && reviews.length === 0 && (
           <div className="bakery-first">
             <p>Nobody has reviewed {bakery.name} yet. Been there? Your score is the first.</p>
-            <RateButton type="bakery" item={bakery}>Write the first review</RateButton>
+            <RateButton type="bakery" item={bakery} className="btn btn-secondary">Write the first review</RateButton>
           </div>
         )}
         {status === 'ready' && reviews.length > 0 && (

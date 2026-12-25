@@ -135,7 +135,8 @@
 [data-pastry="spandauer"] { --band: #CF3A20; }
 [data-pastry="rye"] { --band: #5A2D1C; }
 [data-pastry="raspberry"] { --band: var(--raspberry); }
-:is([data-pastry="spandauer"], [data-pastry="rye"], [data-pastry="raspberry"]) {
+[data-pastry="shop"] { --band: var(--cocoa); }
+:is([data-pastry="spandauer"], [data-pastry="rye"], [data-pastry="raspberry"], [data-pastry="shop"]) {
   --band-accent: #FFFFFF;
   --band-line: rgb(255 255 255 / 0.35);
   --band-hover: rgb(255 255 255 / 0.16);

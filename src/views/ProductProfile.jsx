@@ -115,7 +115,7 @@ const ProductProfile = () => {
       <PageHead
         title={<span className="pastry-name">{product.name}</span>}
         back={kind ? { to: kindPath, label: `${kind.name} ranking` } : BACK}
-        art={art}
+        art={art ?? 'other'}
       >
         {bakery && (
           <p><Link to={bakeryPath(bakery.name)}>{bakery.name}</Link>{areaOf(bakery) && `, ${areaOf(bakery)}`}</p>

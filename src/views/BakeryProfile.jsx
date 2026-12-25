@@ -53,7 +53,7 @@ const BakeryProfile = () => {
 
   return (
     <>
-      <PageHead title={bakery.name} back={BACK} art={best?.art}>
+      <PageHead title={bakery.name} back={BACK} art={best?.art ?? 'other'}>
         <p>
           {[addressOf(bakery), bakery.zipCode].filter(Boolean).join(', ')}
           {area && <> <Link className="bakery-head-area" to={area.path}>{area.name}</Link></>}
