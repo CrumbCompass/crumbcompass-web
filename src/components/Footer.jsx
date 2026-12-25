@@ -1,75 +1,36 @@
-import React from 'react';
 import { Link } from 'react-router-dom';
-import { Mail } from 'lucide-react';
 import BrandName from './BrandName';
-import { BrandWordmark } from './BrandLogo';
-
-// lucide-react 1.x dropped brand icons, so the Instagram glyph is inlined
-// (same geometry as lucide's old icon, ISC licence). Decorative: the link text names it.
-const InstagramIcon = (props) => (
-  <svg
-    xmlns="http://www.w3.org/2000/svg"
-    width="24"
-    height="24"
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke="currentColor"
-    strokeWidth="2"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    aria-hidden="true"
-    {...props}
-  >
-    <rect width="20" height="20" x="2" y="2" rx="5" ry="5" />
-    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
-    <line x1="17.5" x2="17.51" y1="6.5" y2="6.5" />
-  </svg>
-);
+import { BrandSymbol, BrandWordmark } from './BrandLogo';
+import ThemeToggle from './ThemeToggle';
+import { useUser } from '../store/UserContext';
 
 const Footer = () => {
-  const currentYear = new Date().getFullYear();
+  const { currentUser } = useUser();
 
   return (
-    <footer className="app-footer">
-      <div className="cc-ft-grid">
+    <footer className="app-footer on-band">
+      <div className="wrap cc-ft-grid">
         <div>
-          <div className="cc-ft-brand" role="img" aria-label="CRUMB. COMPASS"><BrandWordmark height={11} /></div>
-          <p className="cc-ft-tag">
-            Copenhagen's independent guide to bakeries and pastries. We rate on a
-            scale of 1 to 10, because every crumb deserves a fair verdict.
-          </p>
+          <div className="cc-ft-brand" role="img" aria-label="CRUMB. COMPASS"><BrandSymbol /><BrandWordmark /></div>
+          <p>Scores come from the people who use the site. We are not affiliated with any bakery.</p>
         </div>
-
-        <div>
-          <div className="cc-ft-h">Explore</div>
-          <ul className="cc-ft-ul">
-            <li><Link to="/bakery-rankings">Bakery Rankings</Link></li>
-            <li><Link to="/product-categories">Product Rankings</Link></li>
-          </ul>
-        </div>
-
-        <div>
-          <div className="cc-ft-h">Connect</div>
-          <ul className="cc-ft-ul">
-            <li>
-              <a href="mailto:crumbcompass@gmail.com">
-                <Mail className="cc-ft-icon" /> crumbcompass@gmail.com
-              </a>
-            </li>
-            <li>
-              <a href="https://instagram.com/crumbcompass" target="_blank" rel="noopener noreferrer">
-                <InstagramIcon className="cc-ft-icon" /> @crumbcompass
-              </a>
-            </li>
-            <li><Link to="/privacy-policy">Privacy Policy</Link></li>
-          </ul>
-        </div>
+        <ul>
+          <li><Link to="/bakery-rankings">Bakeries</Link></li>
+          <li><Link to="/product-categories">Pastries</Link></li>
+          <li>{currentUser ? <Link to="/profile">Your profile</Link> : <Link to="/signup">Create account</Link>}</li>
+        </ul>
+        <ul>
+          <li><a href="mailto:support@crumbcompass.dk">support@crumbcompass.dk</a></li>
+          <li><a href="https://instagram.com/crumbcompass" target="_blank" rel="noopener noreferrer">Instagram</a></li>
+          <li><a href="mailto:support@crumbcompass.dk?subject=[Bug Report]">Report a problem</a></li>
+        </ul>
+        <ul>
+          <li><Link to="/privacy-policy">Privacy policy</Link></li>
+          <li><Link to="/photo-credits">Photo credits</Link></li>
+          <li><ThemeToggle /></li>
+        </ul>
       </div>
-
-      <p className="cc-ft-bot">
-        &copy; {currentYear} <BrandName /> · Copenhagen's bakery guide · All scores
-        user-generated · Not affiliated with any bakery
-      </p>
+      <p className="wrap cc-ft-bot">&copy; {new Date().getFullYear()} <BrandName />, Copenhagen</p>
     </footer>
   );
 };

@@ -1,176 +1,70 @@
-/* Base Styles (Morning Light) */
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
-}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
 html {
-  font-size: 100%; /* 16px */
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: 90px;
+  interpolate-size: allow-keywords;
 }
 
 body {
   font-family: var(--font-body);
-  font-weight: 400;
-  /* While Figtree loads (or if it fails), scale the fallback to its x-height so text doesn't jump */
-  font-size-adjust: from-font;
-  background-color: var(--background);
-  color: var(--text-theme);
-  line-height: 1.6;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  accent-color: var(--link);
+  caret-color: var(--link);
+  font-synthesis-weight: none;
+  line-height: 1.5;
+  background-color: var(--page);
+  color: var(--ink);
+  overflow-x: clip;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Crust gives the focus ring at least 3:1 against every surface in both themes */
-:focus-visible {
-  outline: 2px solid var(--crust);
-  outline-offset: 3px;
-}
+img, svg, video { display: block; max-width: 100%; }
+img { height: auto; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+::selection { background: #F6B3C4; color: var(--cocoa); }
 
-/* Skip link: hidden until focused by keyboard */
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
+/* On a pastry's colour the ring is the text colour */
+.on-band :focus-visible { outline-color: var(--band-accent); }
+.on-band .counter-tag :focus-visible { outline-color: var(--cocoa); }
+
+h1, h2, h3, h4, h5 { color: var(--ink); text-wrap: balance; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
+h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
+h2 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
+h3, h4, h5 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }
+h3 { font-size: 1.35rem; }
+h4 { font-size: 1.1rem; }
+p { text-wrap: pretty; max-width: 68ch; }
+
+a { color: var(--link); text-underline-offset: 0.28em; text-decoration-thickness: 1.5px; }
+
 .skip-link {
-  position: absolute;
-  top: 0.5rem;
-  left: 0.5rem;
-  z-index: 2000;
-  padding: 0.6rem 1rem;
-  border-radius: 8px;
-  background: var(--saffron);
-  color: var(--on-saffron);
-  font-weight: 600;
+  position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2000;
+  padding: 0.7rem 1.1rem; border-radius: var(--radius-pill);
+  background: var(--action); color: var(--on-action); font-weight: 700;
   transform: translateY(-200%);
 }
+.skip-link:focus { transform: none; }
+#main-content:focus { outline: none; }
 
-.skip-link:focus {
-  transform: none;
+.visually-hidden {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
 }
 
-#main-content:focus {
-  outline: none;
-}
-
-/* Typography */
-h1, h2, h3, h4, h5 {
-  font-family: var(--font-display);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  margin-bottom: 0.5em;
-  color: var(--text-theme);
-}
-
-h1 {
-  font-size: clamp(2.5rem, 5vw, 3.9rem);
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-}
-
-h2 {
-  font-size: clamp(1.55rem, 2.6vw, 2rem);
-}
-
-h3 {
-  font-size: 1.35rem;
-}
-
-h4 {
-  font-size: 1.1rem;
-}
-
-h5 {
-  font-size: 1rem;
-}
-
-small {
-  font-size: 0.750rem; /* 12px */
-}
-
-p {
-  margin-bottom: 1rem;
-}
-
-a {
-  color: var(--primary-dark);
-  text-decoration: none;
-  transition: var(--transition);
-}
-
-a:hover {
-  color: var(--saffron-text);
-}
-
-/* Header and Navigation */
-.app-header {
-  background-color: transparent;
-  color: var(--text-theme);
-  padding: 1rem 0;
-}
-
-.header-content {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  max-width: var(--container-width);
-  margin: 0 auto;
-  padding: 0 20px;
-}
-
-.logo {
-  text-decoration: none;
-  color: var(--text-theme);
-}
-
-.logo h1 {
-  margin: 0;
-  font-size: 1.5rem;
-  font-weight: 500;
-}
-
-.main-nav ul {
-  list-style: none;
-  display: flex;
-  gap: 20px;
-}
-
-.main-nav a,
-.btn-link {
-  color: var(--text-theme);
-  text-decoration: none;
-  padding: 6px 12px;
-  border-radius: var(--border-radius);
-  transition: var(--transition);
-  background: none;
-  border: none;
-  font-size: 1rem;
-  cursor: pointer;
-}
-
-.main-nav a:hover,
-.btn-link:hover {
-  background-color: var(--saffron-tint);
-}
+/* BrandName.jsx: CRUMB. COMPASS letter-spaced in running text */
+.cc-name { font-weight: 500; letter-spacing: 0.18em; margin-inline-end: -0.18em; white-space: nowrap; }
+.cc-name-b { letter-spacing: 0; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
   }
-  html {
-    scroll-behavior: auto;
-  }
-}
-
-/* Brand name in running text (BrandName.jsx): CRUMB. COMPASS in letter-spaced capitals
-   in the wordmark face, period tight after the B. Inherits size and colour from the surrounding text. */
-.cc-name {
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-style: normal;
-  letter-spacing: 0.25em;
-  /* cancel the spacing after the last letter so punctuation that follows sits normally */
-  margin-inline-end: -0.25em;
-  white-space: nowrap;
-}
-
-/* letter-spacing adds space after each letter; none after the B so the period sits close */
-.cc-name-b {
-  letter-spacing: 0;
 }

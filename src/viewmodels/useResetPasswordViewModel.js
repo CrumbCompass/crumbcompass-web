@@ -30,7 +30,7 @@ export const useResetPasswordViewModel = () => {
 
   const handleSubmit = useCallback(async (e) => {
     e.preventDefault();
-    if (!link.accessToken) return;
+    if (!link.accessToken || status === 'saving') return;
     // The browser checks the pattern first; this covers any browser that doesn't.
     if (passwordProblem(password)) {
       setPasswordTouched(true);
@@ -54,7 +54,7 @@ export const useResetPasswordViewModel = () => {
       }
       setStatus('error');
     }
-  }, [link.accessToken, password, logout]);
+  }, [link.accessToken, password, status, logout]);
 
   return { link, password, setPassword, passwordError, handlePasswordBlur, status, message, handleSubmit };
 };

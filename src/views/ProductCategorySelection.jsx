@@ -1,124 +1,85 @@
-import { useState, useEffect } from 'react';
-import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
-import artCardamom from '../assets/cat-cardamom.webp';
-import artKanelsnegl from '../assets/cat-kanelsnegl.webp';
-import artTebirkes from '../assets/cat-tebirkes.webp';
-import artCroissant from '../assets/cat-croissant.webp';
-import artSourdough from '../assets/cat-sourdough.webp';
-import artCookie from '../assets/cat-cookie.webp';
-import artFlatlay from '../assets/flatlay.webp';
-import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { Link } from 'react-router-dom';
+import PageHead from '../components/PageHead';
+import RateButton from '../components/RateButton';
+import RatingStar from '../components/RatingStar';
+import Score from '../components/Score';
+import { PASTRY_ART } from '../components/pastryPhotos';
 import { staticPageMeta } from '../seo/meta';
+import { useDocumentMeta } from '../seo/useDocumentMeta';
+import { useProductCategoryViewModel } from '../viewmodels/useProductCategoryViewModel';
 
-// Map a category/product name to its Morning Light artwork by keyword
-const CATEGORY_ART = [
-  [/cardamom|kardemomme/i, artCardamom],
-  [/kanel|cinnamon|snegl|swirl/i, artKanelsnegl],
-  [/birkes|poppy|seed/i, artTebirkes],
-  [/croissant|vienn|lamin|pastr/i, artCroissant],
-  [/bread|brød|sourdough|surdej|loaf|rye|rug/i, artSourdough],
-  [/cookie|småkage|biscuit/i, artCookie],
-];
+const bakeryText = (count) => `${count} ${count === 1 ? 'bakery' : 'bakeries'}`;
 
-const categoryArt = (name = '') =>
-  (CATEGORY_ART.find(([re]) => re.test(name)) || [null, artFlatlay])[1];
+// Three or more: the first tray is a double one, and the last fills up its row (4 across,
+// 2 on a phone). One or two just share the width.
+const span = (index, total, across) => {
+  if (total < 3) return 1;
+  const rest = index === total - 1 ? (across - ((total + 1) % across)) % across : 0;
+  return (index === 0 ? 2 : 1) + rest;
+};
 
+// The counter seen from above: one tray per kind of pastry, in its own colour.
 const ProductCategorySelection = () => {
   useDocumentMeta(staticPageMeta('/product-categories'));
-  const {
-    categories,
-    activeCategory,
-    loading,
-    error,
-    handleMouseEnter,
-    handleMouseLeave,
-    navigateToSubcategory,
-    getCategorySubcategories
-  } = useProductCategoryViewModel();
-  
-  const [isMobile, setIsMobile] = useState(false);
-
-  // Check for mobile screen size
-  useEffect(() => {
-    const checkMobile = () => {
-      setIsMobile(window.innerWidth <= 768);
-    };
-    
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    
-    return () => {
-      window.removeEventListener('resize', checkMobile);
-    };
-  }, []);
-
-  const handleCategoryClick = (categoryId, e) => {
-    if (isMobile) {
-      e.preventDefault();
-      handleMouseEnter(categoryId === activeCategory ? null : categoryId);
-    }
-  };
-
-  const handleSubcategoryClick = (categoryId, subcategoryId, e) => {
-    e.preventDefault();
-    navigateToSubcategory(categoryId, subcategoryId);
-  };
+  const { status, retry, categories, hasProducts } = useProductCategoryViewModel();
+  const isEmpty = status === 'ready' && !hasProducts;
 
   return (
-    <div className="container">
-      <div className="category-selection-header">
-        <p className="category-selection-eyebrow">Pastry rankings</p>
-        <h1>Product Categories</h1>
-        <p>Browse our product categories and discover the best-rated Danish products</p>
-      </div>
+    <>
+      <PageHead title="Pick a pastry">
+        <p>
+          {isEmpty
+            ? 'No pastry has a score yet. Until then, start with the bakery you know best.'
+            : 'Every tray opens a ranking: who bakes it, and what people gave it out of 10.'}
+        </p>
+        {isEmpty && (
+          <div className="kind-rate">
+            <RateButton type="bakery">Rate a bakery</RateButton>
+            <Link className="btn btn-secondary" to="/bakery-rankings">See all bakeries</Link>
+          </div>
+        )}
+      </PageHead>
 
-      {loading ? (
-        <div className="loading-container">
-          <div className="loading-spinner"></div>
-          <p>Loading categories...</p>
-        </div>
-      ) : error ? (
-        <div className="error-message">{error}</div>
-      ) : (
-        <div className="category-grid">
-          {categories.map((category) => (
-            <div 
-              key={category.id}
-              className={`category-card ${activeCategory === category.id ? 'active' : ''}`}
-              onMouseEnter={!isMobile ? () => handleMouseEnter(category.id) : undefined}
-              onMouseLeave={!isMobile ? handleMouseLeave : undefined}
-              onClick={(e) => handleCategoryClick(category.id, e)}
-            >
-              <div
-                className="category-content"
-                style={{ backgroundImage: `url(${categoryArt(category.name)})` }}
-              >
-                <h2>{category.name}</h2>
-                <p>{category.description}</p>
-              </div>
-
-              {/* Subcategory overlay */}
-              <div className="subcategory-overlay" style={{ display: activeCategory === category.id ? undefined : 'none' }}>
-                <h3>Select a type</h3>
-                <ul className="subcategory-list">
-                  {getCategorySubcategories(category.id).map((subcategory) => (
-                    <li key={subcategory.id}>
-                      <a 
-                        href="#" 
-                        className="subcategory-link"
-                        onClick={(e) => handleSubcategoryClick(category.id, subcategory.id, e)}
-                      >
-                        {subcategory.name}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </div>
+      {!(isEmpty && categories.length === 0) && <div className="kind-counter wrap">
+        <p className="visually-hidden" role="status">{status === 'loading' ? 'Loading pastries' : ''}</p>
+        {status === 'loading' && (
+          <ul className="kind-trays" aria-hidden="true">
+            {[0, 1, 2, 3, 4, 5].map((i) => <li key={i} style={{ '--wide': span(i, 6, 4), '--phone': span(i, 6, 2) }}><div className="skeleton" /></li>)}
+          </ul>
+        )}
+        {status === 'error' && (
+          <div className="empty" role="alert">
+            <h2>The pastries didn&apos;t load</h2>
+            <p>We couldn&apos;t reach the list just now.</p>
+            <button type="button" className="btn" onClick={retry}>Try again</button>
+          </div>
+        )}
+        {categories.map((category) => (
+          <section key={category.id} aria-labelledby={`kind-${category.id}`} data-few={category.kinds.length && category.kinds.length < 3 ? category.kinds.length : undefined}>
+            <div className="kind-heading">
+              <h2 id={`kind-${category.id}`}>{category.name}</h2>
+              <Link to={category.path}>All {category.name.toLowerCase()}, ranked</Link>
             </div>
-          ))}
-        </div>
-      )}
-    </div>
+            {category.kinds.length > 0 && <ul className="kind-trays">
+              {category.kinds.map((kind, i) => (
+                <li key={kind.id} style={{ '--wide': span(i, category.kinds.length, 4), '--phone': span(i, category.kinds.length, 2) }}>
+                  <Link to={kind.path} className="kind-tray on-band" data-pastry={kind.art ?? 'other'}>
+                    <h3>{kind.name}</h3>
+                    {PASTRY_ART[kind.art]
+                      ? <img src={PASTRY_ART[kind.art]} alt="" width={420} height={420} loading="lazy" />
+                      : <span className="kind-star" aria-hidden="true"><RatingStar fill="full" /></span>}
+                    {kind.bakeryCount > 0 && (
+                      <p className="price-tag"><Score value={kind.top} /> {kind.top ? `${kind.bakeryCount > 1 ? 'best of' : 'at'} ${bakeryText(kind.bakeryCount)}` : `At ${bakeryText(kind.bakeryCount)}`}</p>
+                    )}
+                    {hasProducts && kind.bakeryCount === 0 && <p className="price-tag">No bakery listed yet</p>}
+                  </Link>
+                </li>
+              ))}
+            </ul>}
+          </section>
+        ))}
+      </div>}
+    </>
   );
 };
 

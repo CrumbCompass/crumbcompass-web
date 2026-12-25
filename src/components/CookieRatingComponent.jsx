@@ -1,124 +1,17 @@
-import { useState, useCallback, memo } from 'react';
 import PropTypes from 'prop-types';
 import RatingStar from './RatingStar';
 
-// Rating input (brand compass stars) with left/right click zones for half/full ratings
-const CookieRating = ({ 
-  rating = 0, 
-  onChange, 
-  max = 5,
-  disabled = false,
-  showValue = true
-}) => {
-  const [hoveredRating, setHoveredRating] = useState(0);
-  
-  // Convert backend rating (1-10) to display rating (0.5-5)
-  const displayRating = (rating / 2);
-  
-  // Handle mouse enter for a specific position
-  const handleMouseMove = useCallback((event, cookieIndex) => {
-    if (disabled) return;
-    
-    // Get the relative x position within the cookie
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const isLeftSide = x < rect.width / 2;
-    
-    // Calculate rating based on position (0.5 for left side, 1.0 for right side)
-    const newRating = isLeftSide 
-      ? cookieIndex + 0.5 
-      : cookieIndex + 1.0;
-    
-    setHoveredRating(newRating);
-  }, [disabled]);
-  
-  // Handle mouse leave
-  const handleMouseLeave = useCallback(() => {
-    setHoveredRating(0);
-  }, []);
-  
-  // Handle click to set rating
-  const handleClick = useCallback((event, cookieIndex) => {
-    if (disabled) return;
-    
-    // Get the relative x position within the cookie
-    const rect = event.currentTarget.getBoundingClientRect();
-    const x = event.clientX - rect.left;
-    const isLeftSide = x < rect.width / 2;
-    
-    // Calculate rating based on position (0.5 for left side, 1.0 for right side)
-    const newRating = isLeftSide 
-      ? cookieIndex + 0.5 
-      : cookieIndex + 1.0;
-    
-    // Convert to backend scale (1-10) and pass to handler
-    const backendRating = newRating * 2;
-    onChange?.(backendRating);
-  }, [onChange, disabled]);
+// Read-only row of brand stars. Scores are out of 10 and one star is worth two.
+// To let someone pick a score, use RatingComponent.jsx.
+const fillOf = (stars, index) => (stars >= index + 1 ? 'full' : stars >= index + 0.5 ? 'half' : 'empty');
 
-  return (
-    <div 
-      className={`cookie-rating-container ${disabled ? 'disabled' : ''}`}
-      onMouseLeave={handleMouseLeave}
-    >
-      <div className="cookie-rating">
-        {/* Render cookies for each whole number */}
-        {Array.from({ length: max }).map((_, index) => {
-          // Calculate if this cookie should be filled fully, half, or empty
-          const currentRating = hoveredRating || displayRating;
-          let fillClass = 'empty';
-          
-          if (currentRating >= index + 1) {
-            fillClass = 'full';
-          } else if (currentRating > index && currentRating < index + 1) {
-            fillClass = 'half';
-          }
-          
-          return (
-            <div
-              key={index}
-              className={`cookie-wrapper`}
-              onClick={(e) => handleClick(e, index)}
-              onMouseMove={(e) => handleMouseMove(e, index)}
-              role="button"
-              tabIndex={disabled ? -1 : 0}
-              aria-label={`Rate between ${index + 0.5} and ${index + 1} out of ${max}`}
-            >
-              {/* Left/right indicators to help users understand the interaction */}
-              <div className="click-zones">
-                <div className="left-zone"></div>
-                <div className="right-zone"></div>
-              </div>
-              
-              {/* The actual cookie with appropriate fill level */}
-              <div className="cookie">
-                <RatingStar fill={fillClass} />
-              </div>
-            </div>
-          );
-        })}
-      </div>
-      
-      {showValue && (
-        <div className="rating-value">
-            {(() => {
-              // Label shows the platform's 1-10 cookie scale; icons stay on the 5-cookie row
-              const tenScale = (hoveredRating || displayRating) * 2;
-              return `${tenScale.toFixed(tenScale % 1 === 0 ? 0 : 1)}/10`;
-            })()}
-     </div>
-    )}
-    </div>
-  );
-};
+const CookieRating = ({ rating = 0, max = 5, showValue = true }) => (
+  <div className="cookie-rating" role="img" aria-label={rating > 0 ? `${rating} out of 10` : 'Not rated yet'}>
+    {Array.from({ length: max }, (_, i) => <RatingStar key={i} fill={fillOf(rating / 2, i)} />)}
+    {showValue && rating > 0 && <span className="rating-value">{rating}/10</span>}
+  </div>
+);
 
-CookieRating.propTypes = {
-  rating: PropTypes.number,
-  onChange: PropTypes.func, // optional: read-only displays (e.g. bakery profile) pass disabled and no handler
-  max: PropTypes.number,
-  disabled: PropTypes.bool,
-  showValue: PropTypes.bool
-};
+CookieRating.propTypes = { rating: PropTypes.number, max: PropTypes.number, showValue: PropTypes.bool };
 
-// Memoize to prevent unnecessary re-renders
-export default memo(CookieRating);
+export default CookieRating;

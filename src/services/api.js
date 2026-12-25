@@ -24,6 +24,7 @@ class ApiClient {
     
     // Cache for common API calls
     this.cache = new Map();
+    this.cacheVersion = 0; // goes up when the cache is cleared
     this.cacheTTL = options.cacheTTL || 300000; // 5 minutes default cache TTL
     
     // Endpoints that should be cached by default
@@ -77,6 +78,7 @@ class ApiClient {
    * Clear cache for a specific endpoint or all cache if no endpoint provided
    */
   clearCache(endpoint) {
+    this.cacheVersion += 1;
     if (endpoint) {
       // Clear specific endpoint cache entries
       for (const key of this.cache.keys()) {
@@ -126,6 +128,7 @@ class ApiClient {
     }
     
     this._log(`API Request: ${options.method || 'GET'} ${url}`);
+    const { cacheVersion } = this;
 
     const headers = {
       ...options.headers,
@@ -227,8 +230,8 @@ class ApiClient {
         parsedResponse = { message: 'Received non-JSON response from server', content: text };
       }
       
-      // Store in cache if cacheable
-      if (useCache && cacheKey) {
+      // Store in cache if cacheable, unless the cache was cleared after this request started
+      if (useCache && cacheKey && cacheVersion === this.cacheVersion) {
         this._setCachedResponse(cacheKey, parsedResponse);
       }
       

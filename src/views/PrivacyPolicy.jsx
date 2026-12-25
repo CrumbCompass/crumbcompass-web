@@ -1,15 +1,15 @@
-import React from 'react';
 import '../styles/components/other/privacypolicy.css';
 import BrandName from '../components/BrandName';
+import PageHead from '../components/PageHead';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { staticPageMeta } from '../seo/meta';
 
 const PrivacyPolicy = () => {
   useDocumentMeta(staticPageMeta('/privacy-policy'));
   return (
-    <div className="container">
-      <div className="privacy-policy">
-        <h1>Data Usage and Privacy Policy</h1>
+    <>
+      <PageHead title="Data Usage and Privacy Policy" />
+      <div className="wrap section--tight privacy-policy">
         <p>
           At <strong><BrandName /></strong>, we are committed to protecting your personal data and ensuring your privacy.
           We strictly adhere to the guidelines set forth by the General Data Protection Regulation (GDPR) to safeguard your information and respect your rights.
@@ -36,7 +36,7 @@ const PrivacyPolicy = () => {
         <h2>Data Controller</h2>
         <p>
           <strong><BrandName /></strong> is not a juridical entity.
-          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:crumbcompass@gmail.com">crumbcompass@gmail.com</a>.
+          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>.
         </p>
 
         {/* Breach Notification */}
@@ -130,13 +130,13 @@ const PrivacyPolicy = () => {
           If you have any questions or concerns about our data usage policies or wish to exercise your rights under GDPR, please contact us at:
         </p>
         <p>
-          <strong>Email:</strong> <a href="crumbcompass@gmail.com">support@crumbcompass.com</a>
+          <strong>Email:</strong> <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>
         </p>
         <p>
           We are committed to addressing your concerns promptly and ensuring your data is handled responsibly.
         </p>
       </div>
-    </div>
+    </>
   );
 };
 
