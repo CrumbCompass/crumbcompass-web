@@ -1,49 +1,59 @@
-# Design: Kaffebordet
+# Design: Bakery counter
 
-The look of CRUMB. COMPASS on the web. Tokens live in `src/styles/core/variables.css`, shared classes in `src/styles/core/kit.css`.
+The look of CRUMB. COMPASS on the web, one of two alternatives (the other is Open window, `feat/design-window`). Tokens live in `src/styles/core/variables.css`, shared classes in `src/styles/core/kit.css`.
+
+**This design replaces the colours and fonts of the Morning Light brand guidelines (2026-12-10).** The logo and the name stay as they are; only the star in the symbol takes the raspberry. Choosing this design means changing the guidelines too.
 
 ## Idea
 
-A Danish coffee table: blue-and-white porcelain with one pastry on it. The rim of the plate is a compass rose. The site answers one question, "who bakes the best one?", so the score belongs to the pastry first and the bakery second.
-
-The direction came from a round of three prototypes (blue plate, counter, street). The blue plate was the recommended one and is built here; the owner's final choice is still open.
+You stand at the glass counter and point at what you want. The homepage is one sentence and six trays; the one you point at opens and says who bakes it best. A pastry has one flat colour, and every page about that pastry wears it.
 
 ## Colour
 
 | Token | Use |
 |---|---|
-| Cobalt | Header, page heads, links, scores on light surfaces |
-| Porcelain | Page background |
-| Custard | Buttons, and the answer in a cobalt page head |
-| Ink | Text, footer |
-| Tint | Quiet bands and summaries |
+| White | Page, panels, price tags |
+| Cocoa | Text and buttons |
+| Raspberry | Scores, links, button hover, the closing band |
+| Butter | A list row under the pointer, button hover on dark colours |
 
-Custard is never text on a light surface. The pastry photos bring all other warm colours. Dark mode swaps page, panel, ink and link colours; the cobalt bands stay the same.
+| Pastry (`data-pastry`) | Colour | Text on it |
+|---|---|---|
+| Cardamom bun | pink `#F6B3C4` | cocoa |
+| Kanelsnegl | butter `#FFD34F` | cocoa |
+| Croissant | blue `#A9C7E8` | cocoa |
+| Spandauer | red `#CF3A20` | white |
+| Sourdough | green `#B7CF86` | cocoa |
+| Rye bread | brown `#5A2D1C` | white |
+| No picture yet | lilac `#CDBDEA` | cocoa |
+
+A pastry's colour fills an area. It is never text, and never used for anything but that pastry. Dark mode turns the page to cocoa; the pastry colours stay the same.
 
 ## Type
 
-Young Serif for headings and scores. It has one weight, so never ask for bold. Schibsted Grotesk for everything else. Scores use lining figures. An average has one decimal; the score one person gave is a whole number.
+Dela Gothic One for headings, names and scores. It has one weight, so never ask for bold. Familjen Grotesk for everything else. An average has one decimal; the score one person gave is a whole number.
 
 ## Building blocks
 
-- **PageHead**: every inner page starts with it. A plate may be cropped by its right edge.
-- **Plate**: decoration. Its rim text must also exist as real text on the page. It never names a bakery, because the photo shows a kind of pastry and not that bakery's own.
+- **PastryCounter**: the image accordion from the UI guidelines. Pointing, tabbing or tapping opens a tray.
+- **PageHead**: with `art`, a full band in the pastry's colour with a big cut-out. Without it, a plain title on the page.
+- **Price tag**: a white tag for a score on a colour.
+- **Row list**: picture, name, and the score at the end like a price. A row turns butter yellow under the pointer.
+- **Trays** (`/product-categories`): one coloured tray per kind. A kind without a picture shows the brand star, never some other pastry.
 - **Score**: a number out of 10, or "Not rated yet". Never 0.0, never stars.
-- **Row list**: ruled rows for rankings, reviews and results. Use rows, not a grid of cards.
-- **PastryArt**: a cut-out when we have the right kind, otherwise the brand star.
 
 ## Layout
 
-Full-width bands with a `.wrap` inside, 1240px wide. Headings are left aligned. On phones, a control sits directly above what it changes.
+A `.wrap` of 1340px; the counter and the colour bands run the full width. Headings are left aligned. Corners are 10 to 14px. On phones the trays stack.
 
 ## Motion
 
-Buttons press to 0.97. The plate turns once when the pastry changes. Everything else is a state change under 300 ms, and nothing moves with reduced motion switched on.
+A tray opens in 380 ms and its pastry tilts. Buttons press to 0.97. Everything else is a state change under 300 ms, and nothing moves with reduced motion switched on.
 
 ## Words
 
-Short, plain English. Say what happened and what to do next. An empty page invites someone to be the first.
+Short and plain, with a bit of the queue in it. Say what happened and what to do next.
 
 ## Not here
 
-Icon cards, gradients, glass, emoji, small capital labels above headings, side stripes, star ratings, invented text or reviews.
+Icon cards, gradients, glass, emoji, small capital labels above headings, side stripes, star ratings, invented reviews.

@@ -1,41 +1,40 @@
 /* Shared building blocks. Views use these before writing their own CSS.
 
-   PageHead    cobalt band with title and a cropped plate   components/PageHead.jsx
-   Plate       the porcelain plate that is also a compass   components/Plate.jsx
+   PageHead    title on the pastry's colour, big cut-out    components/PageHead.jsx
+   .price-tag  white tag for a score on a colour            [data-pastry]  the colours (variables.css)
    Score       a score out of 10, or "Not rated yet"        components/Score.jsx
    .row-list   ruled ranking list                           .chips  filter buttons
    .tabs       tab bar                                      .panel  bordered block
    .empty      nothing here yet                             .skeleton  loading rows */
 
-/* Plate */
-.plate { position: relative; aspect-ratio: 1; width: 100%; }
-.plate svg { width: 100%; height: 100%; }
-.plate text { font-family: var(--font-display); font-variant-numeric: lining-nums; }
-.plate img { position: absolute; inset: 0; margin: auto; width: 56%; height: 56%; object-fit: contain; filter: drop-shadow(0 16px 14px rgb(20 35 82 / 0.34)); }
-.plate svg { animation: plate-turn 0.4s var(--ease-out); }
-.plate img { animation: plate-drop 0.3s var(--ease-out); }
-
 /* Page head */
 .page-head { background: var(--band); color: var(--on-band); overflow: clip; }
-.page-head .wrap { position: relative; padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.5rem, 5vw, 4.5rem); }
-.page-head h1 { color: var(--on-band); max-width: 16ch; }
-.page-head p { margin-top: 1rem; max-width: 46ch; font-size: 1.15rem; color: var(--on-band-soft); }
+.page-head .wrap { position: relative; padding-block: clamp(1.75rem, 3.4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.page-head h1 { color: var(--on-band); max-width: 15ch; }
+.page-head p { margin-top: 1rem; max-width: 44ch; font-size: 1.15rem; color: var(--on-band-soft); }
 .page-head a { color: var(--on-band); }
 .page-head a.btn:not(.btn-secondary) { color: var(--on-action); }
 .page-head-body { position: relative; z-index: 1; }
-.page-head--plate .page-head-body { padding-right: clamp(0rem, 34vw, 30rem); }
-.page-head .plate { position: absolute; width: clamp(300px, 40vw, 540px); right: calc(var(--gutter) * -0.5); top: 50%; translate: 0 -50%; }
 .page-head-back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.6rem 0.5rem; font-weight: 600; }
+.page-head[data-pastry] .wrap { display: grid; align-content: center; min-height: clamp(340px, 31vw, 460px); }
+.page-head[data-pastry] .page-head-body { padding-right: 44%; }
+.page-head .wrap > img { position: absolute; right: calc(var(--gutter) + 1vw); top: 50%; translate: 0 -50%; width: clamp(300px, 39vw, 560px); height: clamp(300px, 39vw, 560px); object-fit: contain; rotate: -6deg; filter: drop-shadow(0 26px 18px rgb(42 18 12 / 0.3)); animation: put-down 0.3s var(--ease-out); }
+/* The score is the price tag */
+.page-head .score:not(.score--none), .price-tag, .counter-tag { background: #FFFFFF; color: var(--cocoa); border-radius: 12px; }
+.page-head .score:not(.score--none) { padding: 0.16em 0.28em 0.2em; color: var(--raspberry); }
+.page-head:not([data-pastry]) .score:not(.score--none) { padding: 0; background: none; color: var(--link); }
+.price-tag { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding: 0.6rem 0.9rem 0.65rem; }
+.on-band :is(.price-tag, .counter-tag) .score { color: var(--raspberry); }
+.on-band :is(.price-tag, .counter-tag) .score--none { color: #6B4A40; }
 @media (max-width: 760px) {
-  /* Long names (Christianshavn, Charlottenlund) must stay clear of the plate */
-  .page-head--plate h1 { font-size: clamp(1.6rem, 8vw, 2.5rem); }
-  .page-head--plate .page-head-body { padding-right: 26vw; }
-  /* Half the plate, so half the pastry shows */
-  .page-head .plate { width: 54vw; right: -27vw; }
+  .page-head h1 { font-size: clamp(1.75rem, 8.6vw, 2.6rem); }
+  .page-head[data-pastry] .wrap { min-height: 0; padding-top: 1rem; }
+  .page-head[data-pastry] .page-head-body { padding-right: 0; }
+  .page-head .wrap > img { position: static; order: -1; justify-self: end; translate: none; width: 210px; height: 190px; margin: 0 -1.5rem -0.6rem 0; }
 }
 
 /* Score */
-.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2rem; line-height: 1; color: var(--link); white-space: nowrap; }
+.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2.1rem; line-height: 1; letter-spacing: -0.02em; color: var(--link); white-space: nowrap; }
 .score--lg { font-size: clamp(3.25rem, 6vw, 5rem); }
 .score--none { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: normal; }
 .on-band .score { color: var(--band-accent); }
@@ -43,20 +42,32 @@
 
 /* Ruled list: score or rank, then name and facts, then an optional picture */
 .row-list { list-style: none; }
-.row-list > li { border-top: 2px solid var(--line-strong); }
-.row-list > li:last-child { border-bottom: 2px solid var(--line-strong); }
-.row { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) auto; gap: 0.25rem 1.25rem; align-items: center; padding: 1.25rem 0; color: inherit; text-decoration: none; }
-.row h2, .row h3 { font-family: var(--font-body); font-size: 1.35rem; font-weight: 700; line-height: 1.2; letter-spacing: -0.015em; }
+.row-list > li + li { border-top: 1.5px solid var(--line); }
+/* Picture, name, and the score at the end like a price */
+.row { display: flex; gap: 1.25rem; align-items: center; min-height: 104px; margin-inline: -1rem; padding: 1rem; border-radius: var(--border-radius); color: inherit; text-decoration: none; transition: background-color 0.15s; }
+.row > div { flex: 1; min-width: 0; }
+.row > :is(img, .art-star) { order: -1; }
+.row .score { order: 1; }
+.row .score--none { max-width: 5.5rem; text-align: right; }
+.row h2, .row h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.row p { margin-top: 0.15rem; }
 .row p { color: var(--muted); }
-a.row:hover h2, a.row:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.25em; }
+/* Under the pointer a row turns butter yellow, in both themes */
+@media (hover: hover) and (pointer: fine) {
+  a:is(.row, .rank-row):hover { --muted: #5A3A30; --link: var(--cocoa); --ink: var(--cocoa); background: var(--butter); color: var(--cocoa); }
+  a:is(.row, .rank-row):hover :is(h2, h3) { color: var(--cocoa); }
+}
 .row img { width: 84px; height: 84px; object-fit: contain; transition: rotate 0.25s var(--ease-out); }
 a.row:hover img { rotate: 10deg; }
 .row-list--two { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
 .row-list--two > li:last-child { border-bottom: 0; }
 @media (max-width: 760px) {
-  .row { grid-template-columns: 4.5rem minmax(0, 1fr) auto; gap: 0.25rem 0.9rem; }
+  .row { gap: 0.9rem; margin-inline: -0.75rem; padding: 0.9rem 0.75rem; }
   .row h2, .row h3 { font-size: 1.2rem; }
+  .row .score { font-size: 1.75rem; }
+  .row .score--none { font-size: 0.9rem; }
   .row img { width: 60px; height: 60px; }
+  .row .art-star { width: 60px !important; height: 60px !important; } /* the size is inline */
   .row-list--two { grid-template-columns: 1fr; }
 }
 
@@ -65,7 +76,7 @@ a.row:hover img { rotate: 10deg; }
 .chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1.05rem; border: 1.5px solid var(--action-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
 .chip:hover { border-color: var(--link); background: var(--action-tint); }
 .chip:active { scale: 0.97; }
-.chip[aria-pressed="true"], .chip[aria-current] { background: var(--band); border-color: var(--band); color: var(--on-band); }
+.chip[aria-pressed="true"], .chip[aria-current] { background: var(--action); border-color: var(--action); color: var(--on-action); }
 
 /* Tabs. Use role="tab" and aria-selected. */
 .tabs { display: flex; gap: 1.75rem; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }

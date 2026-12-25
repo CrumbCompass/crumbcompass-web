@@ -1,18 +1,18 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
-import Plate from './Plate';
+import { PASTRY_ART } from './pastryPhotos';
 
-// Band at the top of every inner page. `art` is the pastry to picture (a key of
-// PASTRY_ART). Children sit under the title (intro, score, buttons).
+// Top of every inner page. A page about a pastry (`art`, a key of PASTRY_ART) wears that
+// pastry's colour and shows it big. Children sit under the title (intro, score, buttons).
 const PageHead = ({ title, back, art, children }) => (
-  <header className={`page-head on-band ${art ? 'page-head--plate' : ''}`}>
+  <header className="page-head on-band" data-pastry={art || undefined}>
     <div className="wrap">
       <div className="page-head-body">
         {back && <Link className="page-head-back" to={back.to}>{back.label}</Link>}
         <h1>{title}</h1>
         {children}
       </div>
-      {art && <Plate art={art} />}
+      {PASTRY_ART[art] && <img key={art} src={PASTRY_ART[art]} alt="" width={560} height={560} fetchPriority="high" />}
     </div>
   </header>
 );

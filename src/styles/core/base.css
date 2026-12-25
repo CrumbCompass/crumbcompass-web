@@ -9,7 +9,9 @@ html {
 body {
   font-family: var(--font-body);
   font-size: 1.0625rem;
-  font-weight: 450;
+  font-weight: 500;
+  accent-color: var(--link);
+  caret-color: var(--link);
   font-synthesis-weight: none;
   line-height: 1.5;
   background-color: var(--page);
@@ -22,14 +24,14 @@ img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--band-accent); color: var(--brand-ink); }
+::selection { background: #F6B3C4; color: var(--cocoa); }
 
 :focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
-/* On cobalt surfaces the ring is custard */
+/* On a pastry's colour the ring is the text colour */
 .on-band :focus-visible { outline-color: var(--band-accent); }
 
 h1, h2, h3, h4, h5 { color: var(--ink); text-wrap: balance; }
-h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
+h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.025em; line-height: 1.02; }
 h1 { font-size: clamp(2.5rem, 5vw, 4.5rem); }
 h2 { font-size: clamp(1.9rem, 3.6vw, 3.25rem); }
 h3, h4, h5 { font-weight: 700; line-height: 1.25; letter-spacing: -0.01em; }

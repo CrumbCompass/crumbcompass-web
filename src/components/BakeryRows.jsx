@@ -5,30 +5,34 @@ import { bakeryPath, ratingOf } from '../seo/meta';
 import PastryArt from './PastryArt';
 import Score from './Score';
 
-// Ruled list of bakeries: score, name, address and the best rated pastry there.
-const BakeryRows = ({ bakeries }) => (
-  <ol className="row-list bakery-rows">
-    {bakeries.map((bakery) => {
-      const { value, count } = ratingOf(bakery);
-      const facts = [bakery.part && `${bakery.part.name} ${bakery.part.value.toFixed(1)}`, bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean);
-      return (
-        <li key={bakery.id}>
-          <Link className="row" to={bakeryPath(bakery.name)}>
-            <Score value={value} />
-            <div>
-              <h2>{bakery.name}</h2>
-              <p>{[addressOf(bakery), areaOf(bakery)].filter(Boolean).join(', ')}</p>
-              {facts.length > 0 && <p>{facts.join('. ')}</p>}
-            </div>
-            {bakery.best?.art && <PastryArt art={bakery.best.art} />}
-          </Link>
-        </li>
-      );
-    })}
-  </ol>
-);
+// Ruled list of bakeries: score, name, address and the best rated pastry there. Sorted by price
+// (or another part), the big number is that score.
+const BakeryRows = ({ bakeries, as: Name = 'h2' }) => {
+  const hasArt = bakeries.some((b) => b.best?.art); // then every row has a picture or the star, so the names line up
+  return (
+    <ol className="row-list bakery-rows">
+      {bakeries.map((bakery) => {
+        const { value, count } = ratingOf(bakery);
+        const facts = [bakery.part && `Score for ${bakery.part.name.toLowerCase()}${value ? `, ${value.toFixed(1)} overall` : ''}`, bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean);
+        return (
+          <li key={bakery.id}>
+            <Link className="row" to={bakeryPath(bakery.name)}>
+              <Score value={bakery.part?.value ?? value} />
+              <div>
+                <Name>{bakery.name}</Name>
+                <p>{[addressOf(bakery), areaOf(bakery)].filter(Boolean).join(', ')}</p>
+                {facts.length > 0 && <p>{facts.join('. ')}</p>}
+              </div>
+              {hasArt && <PastryArt art={bakery.best?.art} />}
+            </Link>
+          </li>
+        );
+      })}
+    </ol>
+  );
+};
 
-BakeryRows.propTypes = { bakeries: PropTypes.arrayOf(PropTypes.object).isRequired };
+BakeryRows.propTypes = { bakeries: PropTypes.arrayOf(PropTypes.object).isRequired, as: PropTypes.oneOf(['h2', 'h3']) };
 
 // Same height as the rows, so the page doesn't jump when they arrive
 export const BakeryRowsLoading = ({ rows = 5 }) => (

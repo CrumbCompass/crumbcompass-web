@@ -6,8 +6,8 @@ import { NEIGHBOURHOODS, neighbourhoodOf, neighbourhoodPath } from '../seo/neigh
 
 // The six pastries we have pictures of, in the order the homepage shows them.
 export const PASTRIES = [
-  { key: 'snegle', name: 'Kanelsnegl', words: ['snegl', 'cinnamon', 'kanel', 'swirl'] },
   { key: 'cardamom', name: 'Cardamom bun', words: ['cardamom', 'kardemomme'] },
+  { key: 'snegle', name: 'Kanelsnegl', words: ['snegl', 'cinnamon', 'kanel', 'swirl'] },
   { key: 'croissant', name: 'Croissant', words: ['croissant'] },
   { key: 'spandauer', name: 'Spandauer', words: ['spandauer'] },
   { key: 'sourdough', name: 'Sourdough', words: ['sourdough', 'surdej'] },

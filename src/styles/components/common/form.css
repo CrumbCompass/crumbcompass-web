@@ -13,7 +13,7 @@ textarea { min-height: 120px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
 input:hover, textarea:hover, select:hover { border-color: var(--link); }
 input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
-input[type="checkbox"], input[type="radio"] { accent-color: var(--band); width: 1.2rem; height: 1.2rem; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--link); width: 1.2rem; height: 1.2rem; }
 
 input.error, select.error, textarea.error, [aria-invalid="true"] { border-color: var(--error) !important; background-color: var(--error-tint); }
 .error-text { margin-top: 0.35rem; color: var(--error); font-weight: 600; font-size: 0.95rem; }

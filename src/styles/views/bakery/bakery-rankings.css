@@ -1,5 +1,6 @@
 /* Bakery ranking: filter and sort right above the list they change */
-.bakery-tools { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 2.5rem; }
+.bakery-tools { display: flex; justify-content: space-between; align-items: flex-end; gap: 1rem 1.25rem; }
+.bakery-tools .chips { margin-right: auto; }
 .bakery-sort { flex: none; margin: 0; }
 .bakery-sort select { display: block; width: auto; min-width: 11rem; margin-top: 0.3rem; font-weight: 450; }
 .bakery-count { margin: 1.5rem 0 0.75rem; color: var(--muted); }

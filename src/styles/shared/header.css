@@ -3,7 +3,7 @@
 .cc-nav-brand { display: flex; align-items: center; gap: 0.8rem; margin-right: auto; }
 .cc-mark, .cc-wordmark { flex: none; }
 .cc-mark-line { fill: var(--ink); }
-.cc-mark-star { fill: var(--band-accent); }
+.cc-mark-star { fill: var(--link); }
 .on-band .cc-mark-line { fill: var(--on-band); }
 .cc-nav-links { display: flex; gap: 1.75rem; list-style: none; }
 .cc-nav-links a, .cc-nav-login { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-band); font-weight: 600; text-decoration: none; }

@@ -1,82 +1,85 @@
-/* CRUMB. COMPASS "Kaffebordet" palette (2026-12): Danish blue-and-white porcelain
-   with one warm accent. The pastry photos bring every other warm colour.
+/* CRUMB. COMPASS "Bakery counter" palette (2026-12): white tiles, dark cocoa text,
+   raspberry, and one flat colour per pastry.
 
-   Porcelain  page and panels      Cobalt  brand surfaces, links, scores on light
-   Custard    buttons, active      Ink     text
+   White      page and price tags    Cocoa  text and buttons    Raspberry  scores, links, hover
+   A pastry's colour fills the band behind it ([data-pastry], below). Never as text.
 
-   Contrast (WCAG AA): white on Cobalt 9.2:1, Custard on Cobalt 6.4:1, Ink on
-   Custard 10.8:1, Cobalt on Porcelain 8.6:1, Muted on Porcelain 6.8:1.
-   Custard is never text on a light surface: use --action-text there.
+   Contrast (WCAG AA): Cocoa on White 16.7:1, Raspberry on White 5.5:1, white on the
+   spandauer red 4.9:1, white on the rye brown 11.5:1. Cocoa on the other pastry colours
+   is 9:1 or more.
 
    Every colour in the app comes from a token here. */
 
-/* Fixed: the same in both themes. Header, hero, page heads and footer use these. */
 :root {
-  --brand-page: #F4F7FC;
-  --band-accent: #FFD257;
-  --band: #1B3EA3;
-  --band-deep: #122B78;
-  --brand-ink: #0E1F55;
-  --band-line: rgb(255 255 255 / 0.24);
-  --band-hover: rgb(255 255 255 / 0.15);
-  --on-band: #FFFFFF;
-  --on-band-soft: #DCE5FF;
-
-  /* Buttons look the same in both themes */
-  --action: var(--band-accent);
-  --action-hover: #FFE08A;
-  --action-light: #FFE9B0;
-  --on-action: var(--brand-ink);
+  --cocoa: #2A120C;
+  --raspberry: #C8264C;
+  --butter: #FFD34F;
 }
 
 :root,
 :root[data-theme="light"] {
-  --page: var(--brand-page);
+  --page: #FFFFFF;
   --panel: #FFFFFF;
-  --link: var(--band);
-  --muted: #44538A;
-  --ink: var(--brand-ink);
-  --tint: #DFE8FA;
-  --action-text: var(--band-deep);
+  --link: var(--raspberry);
+  --muted: #6B4A40;
+  --ink: var(--cocoa);
+  --tint: #FCE9ED;
+  --action: var(--cocoa);
+  --action-hover: var(--raspberry);
+  --action-light: #F3E4DF;
+  --on-action: #FFFFFF;
+  --action-text: var(--ink);
 
   --error: #B3261E;
   --success: #1F6B45;
   --warning: #8A4B00;
-  --info: var(--band);
+  --info: #1F5C96;
 }
 
 :root[data-theme="dark"] {
-  --page: #0A1539;
-  --panel: #142454;
-  --link: #AFC5FF;
-  --muted: #AAB7DF;
-  --ink: #F1F5FF;
-  --tint: #1B2F69;
-  --action-text: var(--band-accent);
+  --page: #1C0D09;
+  --panel: #2B1711;
+  --link: #FF8FA8;
+  --muted: #D9B9AE;
+  --ink: #FFF6F3;
+  --tint: #3A1C1E;
+  --action: #FFFFFF;
+  --action-hover: var(--butter);
+  --action-light: #F3E4DF;
+  --on-action: var(--cocoa);
+  --action-text: var(--ink);
 
   --error: #FF9C92;
   --success: #86D9AC;
   --warning: #FFC46B;
-  --info: #AFC5FF;
+  --info: #A9C7E8;
 }
 
 :root {
+  /* Header, footer and page heads without a pastry stand on the page */
+  --band: var(--page);
+  --band-accent: var(--ink);
+  --band-line: var(--line);
+  --band-hover: var(--action-tint);
+  --on-band: var(--ink);
+  --on-band-soft: var(--muted);
+
   /* Lines and tints follow the theme */
-  --line: color-mix(in oklab, var(--link) 22%, transparent);
-  --line-strong: var(--link);
-  --action-tint: color-mix(in oklab, var(--link) 10%, transparent);
-  --action-track: color-mix(in oklab, var(--link) 16%, transparent);
-  --action-border: color-mix(in oklab, var(--link) 45%, transparent);
-  --action-glow: color-mix(in oklab, var(--link) 18%, transparent);
-  --focus-halo: 0 0 0 3px color-mix(in oklab, var(--link) 22%, transparent);
+  --line: color-mix(in oklab, var(--ink) 18%, transparent);
+  --line-strong: var(--ink);
+  --action-tint: color-mix(in oklab, var(--ink) 8%, transparent);
+  --action-track: color-mix(in oklab, var(--ink) 16%, transparent);
+  --action-border: color-mix(in oklab, var(--ink) 55%, transparent);
+  --action-glow: color-mix(in oklab, var(--ink) 18%, transparent);
+  --focus-halo: 0 0 0 3px color-mix(in oklab, var(--ink) 22%, transparent);
   --error-tint: color-mix(in oklab, var(--error) 10%, var(--panel));
   --error-border: color-mix(in oklab, var(--error) 40%, transparent);
   --success-tint: color-mix(in oklab, var(--success) 10%, var(--panel));
   --error-hover: color-mix(in oklab, var(--error), black 18%);
   --success-hover: color-mix(in oklab, var(--success), black 18%);
-  --ink-shadow: rgb(10 28 88 / 0.10);
-  --ink-shadow-strong: rgb(10 28 88 / 0.22);
-  --scrim: rgb(8 18 54 / 0.62);
+  --ink-shadow: rgb(42 18 12 / 0.10);
+  --ink-shadow-strong: rgb(42 18 12 / 0.22);
+  --scrim: rgb(28 13 9 / 0.66);
 
   /* Role names used across the app */
   --background: var(--page);
@@ -94,20 +97,51 @@
   --secondary-dark: var(--tint);
   --accent: var(--muted);
   --accent-light: var(--muted);
-  --gold: var(--action);
-  --silver: #C3CCE0;
+  --gold: var(--butter);
+  --silver: #D3C9C4;
   --bronze: #C98B5A;
 
-  /* Type: Young Serif has one weight, so headings never ask for bold */
-  --font-display: 'Young Serif', Georgia, serif;
-  --font-body: 'Schibsted Grotesk', system-ui, -apple-system, sans-serif;
+  /* Type: Dela Gothic One has one weight, so headings never ask for bold */
+  --font-display: 'Dela Gothic One', 'Arial Black', sans-serif;
+  --font-body: 'Familjen Grotesk', system-ui, -apple-system, sans-serif;
 
   --border-radius: 14px;
-  --radius-pill: 99px;
+  --radius-pill: 10px;
   --shadow: none;
   --shadow-hover: 0 14px 34px var(--ink-shadow-strong);
-  --container-width: 1240px;
+  --container-width: 1340px;
   --gutter: clamp(1.25rem, 3.4vw, 3rem);
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --transition: color 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+/* A pastry's own colour, the same in both themes. Buttons and links on it stay cocoa, or
+   white on the two dark ones. Pastries without a picture share the lilac. */
+[data-pastry] {
+  --band: #CDBDEA;
+  --band-accent: var(--cocoa);
+  --band-line: rgb(42 18 12 / 0.22);
+  --band-hover: rgb(42 18 12 / 0.1);
+  --on-band: var(--cocoa);
+  --on-band-soft: #42231A;
+  --action: var(--cocoa);
+  --action-hover: var(--raspberry);
+  --on-action: #FFFFFF;
+}
+[data-pastry="cardamom"] { --band: #F6B3C4; }
+[data-pastry="snegle"] { --band: var(--butter); }
+[data-pastry="croissant"] { --band: #A9C7E8; }
+[data-pastry="sourdough"] { --band: #B7CF86; }
+[data-pastry="spandauer"] { --band: #CF3A20; }
+[data-pastry="rye"] { --band: #5A2D1C; }
+[data-pastry="raspberry"] { --band: var(--raspberry); }
+:is([data-pastry="spandauer"], [data-pastry="rye"], [data-pastry="raspberry"]) {
+  --band-accent: #FFFFFF;
+  --band-line: rgb(255 255 255 / 0.35);
+  --band-hover: rgb(255 255 255 / 0.16);
+  --on-band: #FFFFFF;
+  --on-band-soft: #FFFFFF;
+  --action: #FFFFFF;
+  --action-hover: var(--butter);
+  --on-action: var(--cocoa);
 }
