@@ -28,7 +28,7 @@ const HomePage = () => {
 
   return (
     <>
-      <section className="home-hero on-cobalt" aria-labelledby="home-title">
+      <section className="home-hero on-band" aria-labelledby="home-title">
         <div className="home-stage wrap">
           <div className="home-ask">
             <h1 id="home-title">Who bakes the best <span>{name}?</span></h1>

@@ -28,11 +28,11 @@
   }
 
   .dropdown-item:hover {
-    background-color: var(--custard-tint);
+    background-color: var(--action-tint);
   }
 
   .dropdown-item.selected {
-    background-color: var(--custard-tint);
-    color: var(--cobalt);
+    background-color: var(--action-tint);
+    color: var(--link);
     font-weight: 600;
   }

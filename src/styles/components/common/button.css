@@ -2,25 +2,25 @@
   display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
   min-height: 48px; padding: 0.7rem 1.45rem;
   border: 2px solid transparent; border-radius: var(--radius-pill);
-  background: var(--custard); color: var(--on-custard);
+  background: var(--action); color: var(--on-action);
   font-weight: 700; line-height: 1.2; text-align: center; text-decoration: none;
   cursor: pointer;
   transition: var(--transition), scale 0.15s ease-out;
 }
-.btn:hover, .login-button:hover, .search-results-button:hover { background: var(--custard-hover); color: var(--on-custard); }
+.btn:hover, .login-button:hover, .search-results-button:hover { background: var(--action-hover); color: var(--on-action); }
 .btn:active, .login-button:active, .search-results-button:active { scale: 0.97; }
 
-.btn-secondary { background: transparent; color: var(--cobalt); border-color: var(--cobalt); }
-.btn-secondary:hover { background: var(--custard-tint); color: var(--cobalt); }
-.on-cobalt .btn-secondary { color: #fff; border-color: #fff; }
-.on-cobalt .btn-secondary:hover { background: rgb(255 255 255 / 0.14); color: #fff; }
+.btn-secondary { background: transparent; color: var(--link); border-color: var(--link); }
+.btn-secondary:hover { background: var(--action-tint); color: var(--link); }
+.on-band .btn-secondary { color: var(--on-band); border-color: var(--on-band); }
+.on-band .btn-secondary:hover { background: var(--band-hover); color: var(--on-band); }
 
 .btn-danger { background: transparent; color: var(--error); border-color: var(--error); }
 .btn-danger:hover { background: var(--error-tint); color: var(--error); }
 .btn-success { background: var(--success); color: var(--panel); }
 .btn-success:hover { background: var(--success-hover); color: var(--panel); }
 
-.btn-link { min-height: 44px; padding: 0.4rem 0; border: 0; background: none; color: var(--cobalt); font-weight: 700; text-decoration: underline; cursor: pointer; }
+.btn-link { min-height: 44px; padding: 0.4rem 0; border: 0; background: none; color: var(--link); font-weight: 700; text-decoration: underline; cursor: pointer; }
 .btn-link:hover { background: none; color: var(--ink); }
 
 .btn-sm { min-height: 44px; padding: 0.4rem 1rem; font-size: 0.95rem; }

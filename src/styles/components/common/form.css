@@ -4,16 +4,16 @@ label { display: block; margin-bottom: 0.4rem; font-weight: 700; }
 
 input:not([type="checkbox"], [type="radio"], [type="range"], [type="file"]), textarea, select {
   width: 100%; min-height: 50px; padding: 0.7rem 1rem;
-  border: 1.5px solid var(--custard-border); border-radius: 10px;
+  border: 1.5px solid var(--action-border); border-radius: 10px;
   background-color: var(--panel); color: var(--ink);
   font-size: 1rem; /* 16px stops iOS zooming in on focus */
   transition: var(--transition);
 }
 textarea { min-height: 120px; resize: vertical; }
 input::placeholder, textarea::placeholder { color: var(--muted); opacity: 1; }
-input:hover, textarea:hover, select:hover { border-color: var(--cobalt); }
-input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 1px; }
-input[type="checkbox"], input[type="radio"] { accent-color: var(--brand-cobalt); width: 1.2rem; height: 1.2rem; }
+input:hover, textarea:hover, select:hover { border-color: var(--link); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: 3px solid var(--link); outline-offset: 1px; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--band); width: 1.2rem; height: 1.2rem; }
 
 input.error, select.error, textarea.error, [aria-invalid="true"] { border-color: var(--error) !important; background-color: var(--error-tint); }
 .error-text { margin-top: 0.35rem; color: var(--error); font-weight: 600; font-size: 0.95rem; }

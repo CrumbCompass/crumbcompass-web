@@ -2,18 +2,18 @@ import BakeryAreas from '../components/BakeryAreas';
 import BakeryRows, { BakeryRowsLoading } from '../components/BakeryRows';
 import PageHead from '../components/PageHead';
 import RateButton from '../components/RateButton';
-import { BAKERY_SORTS } from '../models/BakeryList';
+import { BAKERY_PARTS, BAKERY_SORTS, MIN_SCORES } from '../models/BakeryList';
 import { staticPageMeta } from '../seo/meta';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
 import { useBakeryRankingsViewModel } from '../viewmodels/useBakeryRankingsViewModel';
 
 const BakeryRankings = () => {
   useDocumentMeta(staticPageMeta('/bakery-rankings'));
-  const { status, retry, bakeries, unrated, total, top, areas, area, sort, chooseArea, chooseSort } = useBakeryRankingsViewModel();
+  const { status, retry, bakeries, unrated, total, top, areas, area, sort, min, chooseArea, chooseSort, chooseMin, clearFilters } = useBakeryRankingsViewModel();
 
   return (
     <>
-      <PageHead title="Best bakeries in Copenhagen" plate={{ art: top ? top.art : 'cardamom', rim: `${top?.name ?? 'Bakeries'}  ✦  Copenhagen` }}>
+      <PageHead title="Best bakeries in Copenhagen" art={top?.art ?? 'cardamom'}>
         <p>{unrated ? 'No scores yet. The first bakery you rate goes to the top.' : 'Scored from 1 to 10 by the people who eat there.'}</p>
       </PageHead>
 
@@ -43,23 +43,32 @@ const BakeryRankings = () => {
               </div>
               {!unrated && (
                 <label className="bakery-sort">
+                  Score
+                  <select value={min} onChange={(e) => chooseMin(Number(e.target.value))}>
+                    <option value={0}>Any score</option>
+                    {MIN_SCORES.map((score) => <option key={score} value={score}>{score} or higher</option>)}
+                  </select>
+                </label>
+              )}
+              {!unrated && (
+                <label className="bakery-sort">
                   Sort by
                   <select value={sort} onChange={(e) => chooseSort(e.target.value)}>
-                    {BAKERY_SORTS.map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
+                    {[...BAKERY_SORTS, ...BAKERY_PARTS].map(({ key, name }) => <option key={key} value={key}>{name}</option>)}
                   </select>
                 </label>
               )}
             </div>
             <p className="bakery-count" role="status">
-              {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}
+              {bakeries.length} {bakeries.length === 1 ? 'bakery' : 'bakeries'}{area && ` in ${area.name}`}{min > 0 && ` with ${min} or higher`}
             </p>
             {bakeries.length > 0 ? (
               <BakeryRows bakeries={bakeries} />
             ) : (
               <div className="empty">
-                <h2>Nothing in {area.name} yet</h2>
-                <p>Try another neighbourhood, or see them all.</p>
-                <button type="button" className="btn" onClick={() => chooseArea(null)}>Show all bakeries</button>
+                <h2>{min > 0 ? 'No bakery fits' : `Nothing in ${area.name} yet`}</h2>
+                <p>{min > 0 ? 'Lower the score, or pick another neighbourhood.' : 'Try another neighbourhood, or see them all.'}</p>
+                <button type="button" className="btn" onClick={clearFilters}>Show all bakeries</button>
               </div>
             )}
             <div className="bakery-after">

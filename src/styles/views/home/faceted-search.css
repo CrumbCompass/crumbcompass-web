@@ -8,15 +8,15 @@
   max-width: 720px;
   margin: 0 auto;
   background: var(--surface);
-  border: 1.5px solid var(--custard-border);
+  border: 1.5px solid var(--action-border);
   border-radius: 20px;
-  box-shadow: 0 4px 28px var(--custard-track), 0 1px 4px color-mix(in oklab, var(--brand-ink) 7%, transparent);
+  box-shadow: 0 4px 28px var(--action-track), 0 1px 4px color-mix(in oklab, var(--brand-ink) 7%, transparent);
   transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .faceted-search:focus-within {
-  border-color: var(--custard);
-  box-shadow: var(--focus-halo), 0 6px 30px var(--custard-glow);
+  border-color: var(--action);
+  box-shadow: var(--focus-halo), 0 6px 30px var(--action-glow);
 }
 
 .faceted-search-container {
@@ -52,7 +52,7 @@
 }
 
 .filter-icon {
-  color: var(--cobalt);
+  color: var(--link);
 }
 
 .select-wrapper {
@@ -80,13 +80,13 @@
 }
 
 .filter-group select:hover {
-  border-color: var(--custard);
+  border-color: var(--action);
 }
 
 .filter-group select:focus {
-  outline: 2px solid var(--cobalt);
+  outline: 2px solid var(--link);
   outline-offset: 1px;
-  border-color: var(--custard);
+  border-color: var(--action);
   box-shadow: var(--focus-halo);
 }
 
@@ -97,7 +97,7 @@
 
 .filter-group:hover label,
 .filter-group:hover .filter-label {
-  color: var(--cobalt);
+  color: var(--link);
 }
 
 /* Validation icons + messages */
@@ -138,8 +138,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  background: var(--custard);
-  color: var(--on-custard);
+  background: var(--action);
+  color: var(--on-action);
   font-weight: 700;
   border: none;
   border-radius: var(--radius-pill);
@@ -148,14 +148,14 @@
   cursor: pointer;
   min-width: 220px;
   text-align: center;
-  box-shadow: 0 4px 16px var(--custard-glow);
+  box-shadow: 0 4px 16px var(--action-glow);
   transition: transform 0.15s ease, box-shadow 0.2s ease, opacity 0.2s ease;
 }
 
 .search-results-button:hover {
-  background: var(--custard-hover);
+  background: var(--action-hover);
   transform: translateY(-2px);
-  box-shadow: 0 8px 22px var(--custard-glow);
+  box-shadow: 0 8px 22px var(--action-glow);
 }
 
 .search-results-button:active {
@@ -171,7 +171,7 @@
 
 /* Search active state */
 .search-active .faceted-search {
-  border-color: var(--custard);
+  border-color: var(--action);
 }
 
 @media (prefers-reduced-motion: reduce) {

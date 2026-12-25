@@ -10,7 +10,7 @@ const BakeryRows = ({ bakeries }) => (
   <ol className="row-list bakery-rows">
     {bakeries.map((bakery) => {
       const { value, count } = ratingOf(bakery);
-      const facts = [bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean);
+      const facts = [bakery.part && `${bakery.part.name} ${bakery.part.value.toFixed(1)}`, bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean);
       return (
         <li key={bakery.id}>
           <Link className="row" to={bakeryPath(bakery.name)}>

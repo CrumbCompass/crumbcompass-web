@@ -1,16 +1,16 @@
-.app-header { position: sticky; top: 0; z-index: 1000; background: var(--brand-cobalt); color: #fff; }
+.app-header { position: sticky; top: 0; z-index: 1000; background: var(--band); color: var(--on-band); }
 .cc-nav { display: flex; align-items: center; gap: 2rem; min-height: 84px; padding-inline: var(--gutter); max-width: calc(var(--container-width) + 2 * var(--gutter)); margin-inline: auto; }
 .cc-nav-brand { display: flex; align-items: center; gap: 0.8rem; margin-right: auto; }
 .cc-mark, .cc-wordmark { flex: none; }
 .cc-mark-line { fill: var(--ink); }
-.cc-mark-star { fill: var(--brand-custard); }
-.on-cobalt .cc-mark-line { fill: #fff; }
+.cc-mark-star { fill: var(--band-accent); }
+.on-band .cc-mark-line { fill: var(--on-band); }
 .cc-nav-links { display: flex; gap: 1.75rem; list-style: none; }
-.cc-nav-links a, .cc-nav-login { display: inline-flex; align-items: center; min-height: 44px; color: #fff; font-weight: 600; text-decoration: none; }
+.cc-nav-links a, .cc-nav-login { display: inline-flex; align-items: center; min-height: 44px; color: var(--on-band); font-weight: 600; text-decoration: none; }
 .cc-nav-links a:hover, .cc-nav-login:hover, .cc-nav-links a[aria-current="page"] { text-decoration: underline; text-decoration-thickness: 2px; }
 .cc-nav-r { display: flex; align-items: center; gap: 0.9rem; }
-.cc-nav-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: #fff; cursor: pointer; transition: var(--transition); }
-.cc-nav-icon:hover { background: rgb(255 255 255 / 0.16); }
+.cc-nav-icon { display: grid; place-items: center; width: 44px; height: 44px; border: 0; border-radius: 50%; background: none; color: var(--on-band); cursor: pointer; transition: var(--transition); }
+.cc-nav-icon:hover { background: var(--band-hover); }
 
 @media (max-width: 760px) {
   /* The logo row scrolls away, the menu row stays. Keyboard focus brings it back. */

@@ -23,7 +23,7 @@ const BakeryProfile = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="Finding the bakery" back={BACK} plate={{ rim: 'Copenhagen' }} />
+        <PageHead title="Finding the bakery" back={BACK} />
         <div className="wrap section--tight"><BakeryRowsLoading rows={3} /></div>
       </>
     );
@@ -40,7 +40,7 @@ const BakeryProfile = () => {
 
   if (status === 'missing') {
     return (
-      <PageHead title="We don't know that bakery" plate={{}}>
+      <PageHead title="We don't know that bakery">
         <p>The link may be old, or the bakery isn&apos;t listed yet.</p>
         <div className="bakery-head-actions"><Link className="btn" to={BACK.to}>See all bakeries</Link></div>
       </PageHead>
@@ -50,14 +50,10 @@ const BakeryProfile = () => {
   const { value, count } = ratingOf(bakery);
   const [first] = products;
   const best = first && ratingOf(first).value ? first : null;
-  // The photo shows the kind of pastry, so the rim never names the bakery
-  const plate = best
-    ? { art: best.art, rim: `${best.name}  ✦  ${ratingOf(best).value.toFixed(1)} out of 10  ✦  Copenhagen` }
-    : { rim: area ? `${area.name}  ✦  Copenhagen` : 'Copenhagen' };
 
   return (
     <>
-      <PageHead title={bakery.name} back={BACK} plate={plate}>
+      <PageHead title={bakery.name} back={BACK} art={best?.art}>
         <p>
           {[addressOf(bakery), bakery.zipCode].filter(Boolean).join(', ')}
           {area && <> <Link className="bakery-head-area" to={area.path}>{area.name}</Link></>}

@@ -1,17 +1,20 @@
 import { useMemo } from 'react';
 import { useSearchParams } from 'react-router-dom';
-import { BAKERY_SORTS, areasWithBakeries, listBakeries } from '../models/BakeryList';
+import { BAKERY_PARTS, BAKERY_SORTS, MIN_SCORES, areasWithBakeries, listBakeries } from '../models/BakeryList';
 import { ratingOf } from '../seo/meta';
 import { neighbourhoodBySlug } from '../seo/neighbourhoods';
+import { useBakeryParts } from './useBakeryParts';
 import { useCatalogue } from './useCatalogue';
 
-// /bakery-rankings. The filter and the sort live in the URL (?area=norrebro&sort=name),
+// /bakery-rankings. The filter and the sort live in the URL (?area=norrebro&sort=price&min=8),
 // so a link shows the same list. Unknown values count as "not set".
 export const useBakeryRankingsViewModel = () => {
   const { status, catalogue, retry } = useCatalogue();
   const [params, setParams] = useSearchParams();
   const area = neighbourhoodBySlug(params.get('area'));
-  const sort = BAKERY_SORTS.find((s) => s.key === params.get('sort'))?.key ?? 'score';
+  const sort = [...BAKERY_SORTS, ...BAKERY_PARTS].find((s) => s.key === params.get('sort'))?.key ?? 'score';
+  const min = MIN_SCORES.find((score) => String(score) === params.get('min')) ?? 0;
+  const parts = useBakeryParts(catalogue.bakeries);
 
   const setParam = (key, value) =>
     setParams(
@@ -25,7 +28,7 @@ export const useBakeryRankingsViewModel = () => {
     );
 
   const areas = useMemo(() => areasWithBakeries(catalogue.bakeries), [catalogue]);
-  const bakeries = useMemo(() => listBakeries(catalogue, { area: area?.slug, sort }), [catalogue, area, sort]);
+  const bakeries = useMemo(() => listBakeries(catalogue, { area: area?.slug, sort, min, parts }), [catalogue, area, sort, min, parts]);
 
   return {
     status,
@@ -37,6 +40,9 @@ export const useBakeryRankingsViewModel = () => {
     areas,
     area: area && { slug: area.slug, name: area.short },
     sort,
+    min,
+    clearFilters: () => setParams({}, { replace: true }),
+    chooseMin: (score) => setParam('min', score),
     chooseArea: (slug) => setParam('area', slug),
     chooseSort: (key) => setParam('sort', key === 'score' ? null : key),
   };

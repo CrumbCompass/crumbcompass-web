@@ -24,6 +24,18 @@ describe('BakeryList', () => {
     expect(names({ area: 'valby' })).toEqual([]);
   });
 
+  it('keeps bakeries at or above the minimum score, without the unrated ones', () => {
+    expect(names({ min: 9 })).toEqual(['Juno the Bakery', 'Andersen & Maillard']);
+    expect(names({ min: 9.5 })).toEqual(['Juno the Bakery']);
+  });
+
+  it('sorts by a part score and puts bakeries without one last', () => {
+    const parts = new Map([[1, { price: 7 }], [2, { price: 8.5 }], [3, { price: 0 }]]);
+    const list = listBakeries(catalogue, { sort: 'price', parts });
+    expect(list.map((b) => [b.id, b.part?.value ?? null])).toEqual([[2, 8.5], [1, 7], [3, null], [4, null]]);
+    expect(names({ sort: 'price' })[0]).toBe('Juno the Bakery');
+  });
+
   it('adds the best rated product, or null', () => {
     expect(listBakeries(catalogue).map((b) => b.best?.name ?? null)).toEqual([null, 'Croissant', null, null]);
   });

@@ -15,7 +15,7 @@ const NavBar = () => {
     : { to: '/profile', label: 'View Profile' };
 
   return (
-    <header className="app-header on-cobalt">
+    <header className="app-header on-band">
       <nav className="cc-nav" aria-label="Main navigation">
         <Link to="/" className="cc-nav-brand" aria-label="CRUMB. COMPASS home">
           <BrandSymbol />

@@ -76,8 +76,7 @@ export const useProductProfileViewModel = (productId) => {
     formatDate,
     category,
     kind,
-    // The photo shows the kind of pastry, so the rim never names the bakery
-    plate: { art, rim: product ? [product.name, value && `${value.toFixed(1)} out of 10`, 'Copenhagen'].filter(Boolean).join('  ✦  ') : '' },
+    art,
     sameBakery: others.filter((p) => product.bakeryId && p.bakeryId === product.bakeryId).slice(0, RELATED),
     sameKind: kind ? filterProducts(others, { kindId: kind.id }).filter((p) => p.bakeryId !== product.bakeryId).slice(0, RELATED) : [],
   };

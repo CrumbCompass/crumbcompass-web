@@ -13,7 +13,7 @@ const META = {
 const NotFound = () => {
   useDocumentMeta(META);
   return (
-    <PageHead title="This page doesn't exist" plate={{ rim: 'Copenhagen' }}>
+    <PageHead title="This page doesn't exist">
       <p>The link may be old, or there is a typo in the address.</p>
       <div className="form-actions"><Link className="btn" to="/">Go to the front page</Link></div>
     </PageHead>

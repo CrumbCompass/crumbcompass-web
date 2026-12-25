@@ -16,12 +16,12 @@
 .plate img { animation: plate-drop 0.3s var(--ease-out); }
 
 /* Page head */
-.page-head { background: var(--brand-cobalt); color: #fff; overflow: clip; }
+.page-head { background: var(--band); color: var(--on-band); overflow: clip; }
 .page-head .wrap { position: relative; padding-block: clamp(2rem, 4.5vw, 4rem) clamp(2.5rem, 5vw, 4.5rem); }
-.page-head h1 { color: #fff; max-width: 16ch; }
-.page-head p { margin-top: 1rem; max-width: 46ch; font-size: 1.15rem; color: #E4EBFF; }
-.page-head a { color: #fff; }
-.page-head a.btn:not(.btn-secondary) { color: var(--on-custard); }
+.page-head h1 { color: var(--on-band); max-width: 16ch; }
+.page-head p { margin-top: 1rem; max-width: 46ch; font-size: 1.15rem; color: var(--on-band-soft); }
+.page-head a { color: var(--on-band); }
+.page-head a.btn:not(.btn-secondary) { color: var(--on-action); }
 .page-head-body { position: relative; z-index: 1; }
 .page-head--plate .page-head-body { padding-right: clamp(0rem, 34vw, 30rem); }
 .page-head .plate { position: absolute; width: clamp(300px, 40vw, 540px); right: calc(var(--gutter) * -0.5); top: 50%; translate: 0 -50%; }
@@ -35,11 +35,11 @@
 }
 
 /* Score */
-.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2rem; line-height: 1; color: var(--cobalt); white-space: nowrap; }
+.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2rem; line-height: 1; color: var(--link); white-space: nowrap; }
 .score--lg { font-size: clamp(3.25rem, 6vw, 5rem); }
 .score--none { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: normal; }
-.on-cobalt .score { color: var(--brand-custard); }
-.on-cobalt .score--none { color: #D3DEFF; }
+.on-band .score { color: var(--band-accent); }
+.on-band .score--none { color: var(--on-band-soft); }
 
 /* Ruled list: score or rank, then name and facts, then an optional picture */
 .row-list { list-style: none; }
@@ -62,16 +62,16 @@ a.row:hover img { rotate: 10deg; }
 
 /* Chips: single-choice filters. Use aria-pressed. */
 .chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
-.chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1.05rem; border: 1.5px solid var(--custard-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
-.chip:hover { border-color: var(--cobalt); background: var(--custard-tint); }
+.chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1.05rem; border: 1.5px solid var(--action-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
+.chip:hover { border-color: var(--link); background: var(--action-tint); }
 .chip:active { scale: 0.97; }
-.chip[aria-pressed="true"], .chip[aria-current] { background: var(--brand-cobalt); border-color: var(--brand-cobalt); color: #fff; }
+.chip[aria-pressed="true"], .chip[aria-current] { background: var(--band); border-color: var(--band); color: var(--on-band); }
 
 /* Tabs. Use role="tab" and aria-selected. */
 .tabs { display: flex; gap: 1.75rem; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
 .tabs button { flex: none; min-height: 48px; padding: 0.5rem 0; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
 .tabs button:hover { color: var(--ink); }
-.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--cobalt); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--link); }
 
 .panel { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--border-radius); padding: clamp(1.25rem, 2.5vw, 2rem); }
 
@@ -81,7 +81,7 @@ a.row:hover img { rotate: 10deg; }
 
 .skeleton { border-radius: 8px; background: linear-gradient(90deg, var(--tint) 30%, color-mix(in oklab, var(--tint), var(--panel) 60%) 50%, var(--tint) 70%) 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
 .loading-container { display: grid; place-items: center; gap: 1rem; min-height: 60dvh; color: var(--muted); }
-.loading-spinner { width: 44px; aspect-ratio: 1; border-radius: 50%; border: 4px dashed var(--cobalt); animation: spin 2.4s linear infinite; }
+.loading-spinner { width: 44px; aspect-ratio: 1; border-radius: 50%; border: 4px dashed var(--link); animation: spin 2.4s linear infinite; }
 @keyframes spin { to { rotate: 1turn; } }
 
 .credit { padding: 1.1rem 0; }

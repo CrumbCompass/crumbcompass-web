@@ -2,15 +2,15 @@
 .score-pick { min-width: 0; border: 0; }
 .score-pick legend { padding: 0; font-weight: 700; }
 .score-pick-head { display: flex; align-items: center; gap: 1rem; margin-block: 0.35rem 0.75rem; }
-.score-pick-value { min-width: 1.15em; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 4rem; line-height: 1; color: var(--cobalt); transition: scale 0.18s var(--ease-out); @starting-style { scale: 0.9; } }
+.score-pick-value { min-width: 1.15em; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 4rem; line-height: 1; color: var(--link); transition: scale 0.18s var(--ease-out); @starting-style { scale: 0.9; } }
 .score-pick-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.4rem; }
 .score-pick-row label { position: relative; margin: 0; }
 .score-pick-row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
-.score-pick-row span { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--custard-border); border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; transition: var(--transition), scale 0.15s ease-out; }
-.score-pick-row input:hover + span { border-color: var(--cobalt); background: var(--custard-tint); }
+.score-pick-row span { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--action-border); border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; transition: var(--transition), scale 0.15s ease-out; }
+.score-pick-row input:hover + span { border-color: var(--link); background: var(--action-tint); }
 .score-pick-row input:active + span { scale: 0.97; }
-.score-pick-row input:checked + span { border-color: var(--custard); background: var(--custard); color: var(--on-custard); }
-.score-pick-row input:focus-visible + span { outline: 3px solid var(--cobalt); outline-offset: 2px; }
+.score-pick-row input:checked + span { border-color: var(--action); background: var(--action); color: var(--on-action); }
+.score-pick-row input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
 .score-pick-row input[aria-invalid="true"] + span { border-color: var(--error); }
 @media (max-width: 560px) { .score-pick-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
 @media (forced-colors: active) { .score-pick-row input:checked + span { outline: 3px solid Highlight; } }

@@ -10,7 +10,7 @@
 .admin-nav ul { display: flex; gap: 1.5rem; list-style: none; }
 .admin-nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 3px solid transparent; color: var(--muted); font-weight: 600; text-decoration: none; white-space: nowrap; }
 .admin-nav a:hover { color: var(--ink); }
-.admin-nav a[aria-current="page"] { border-color: var(--cobalt); color: var(--ink); }
+.admin-nav a[aria-current="page"] { border-color: var(--link); color: var(--ink); }
 .admin-nav a:focus-visible { outline-offset: -3px; }
 
 .admin-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem 1.5rem; margin-bottom: 1rem; }
@@ -37,7 +37,7 @@
 .admin-table .admin-text { min-width: 15rem; white-space: normal; overflow-wrap: anywhere; }
 .admin-table td:has(> .admin-actions) { padding-block: 0.15rem; }
 .admin-actions { display: flex; gap: 1rem; }
-.admin-actions button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--cobalt); font-weight: 700; text-align: left; cursor: pointer; }
+.admin-actions button { min-width: 44px; min-height: 44px; border: 0; background: none; color: var(--link); font-weight: 700; text-align: left; cursor: pointer; }
 .admin-actions button:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .admin-actions .admin-delete { color: var(--error); }
 /* Wide tables keep their buttons in view while the rest scrolls */

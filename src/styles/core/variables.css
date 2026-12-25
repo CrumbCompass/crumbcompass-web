@@ -6,50 +6,53 @@
 
    Contrast (WCAG AA): white on Cobalt 9.2:1, Custard on Cobalt 6.4:1, Ink on
    Custard 10.8:1, Cobalt on Porcelain 8.6:1, Muted on Porcelain 6.8:1.
-   Custard is never text on a light surface: use --custard-text there.
+   Custard is never text on a light surface: use --action-text there.
 
    Every colour in the app comes from a token here. */
 
 /* Fixed: the same in both themes. Header, hero, page heads and footer use these. */
 :root {
-  --brand-porcelain: #F4F7FC;
-  --brand-custard: #FFD257;
-  --brand-cobalt: #1B3EA3;
-  --brand-cobalt-deep: #122B78;
+  --brand-page: #F4F7FC;
+  --band-accent: #FFD257;
+  --band: #1B3EA3;
+  --band-deep: #122B78;
   --brand-ink: #0E1F55;
-  --brand-line: rgb(255 255 255 / 0.24);
+  --band-line: rgb(255 255 255 / 0.24);
+  --band-hover: rgb(255 255 255 / 0.15);
+  --on-band: #FFFFFF;
+  --on-band-soft: #DCE5FF;
 
   /* Buttons look the same in both themes */
-  --custard: var(--brand-custard);
-  --custard-hover: #FFE08A;
-  --custard-light: #FFE9B0;
-  --on-custard: var(--brand-ink);
+  --action: var(--band-accent);
+  --action-hover: #FFE08A;
+  --action-light: #FFE9B0;
+  --on-action: var(--brand-ink);
 }
 
 :root,
 :root[data-theme="light"] {
-  --page: var(--brand-porcelain);
+  --page: var(--brand-page);
   --panel: #FFFFFF;
-  --cobalt: var(--brand-cobalt);
+  --link: var(--band);
   --muted: #44538A;
   --ink: var(--brand-ink);
   --tint: #DFE8FA;
-  --custard-text: var(--brand-cobalt-deep);
+  --action-text: var(--band-deep);
 
   --error: #B3261E;
   --success: #1F6B45;
   --warning: #8A4B00;
-  --info: var(--brand-cobalt);
+  --info: var(--band);
 }
 
 :root[data-theme="dark"] {
   --page: #0A1539;
   --panel: #142454;
-  --cobalt: #AFC5FF;
+  --link: #AFC5FF;
   --muted: #AAB7DF;
   --ink: #F1F5FF;
   --tint: #1B2F69;
-  --custard-text: var(--brand-custard);
+  --action-text: var(--band-accent);
 
   --error: #FF9C92;
   --success: #86D9AC;
@@ -59,13 +62,13 @@
 
 :root {
   /* Lines and tints follow the theme */
-  --line: color-mix(in oklab, var(--cobalt) 22%, transparent);
-  --line-strong: var(--cobalt);
-  --custard-tint: color-mix(in oklab, var(--cobalt) 10%, transparent);
-  --custard-track: color-mix(in oklab, var(--cobalt) 16%, transparent);
-  --custard-border: color-mix(in oklab, var(--cobalt) 45%, transparent);
-  --custard-glow: color-mix(in oklab, var(--cobalt) 18%, transparent);
-  --focus-halo: 0 0 0 3px color-mix(in oklab, var(--cobalt) 22%, transparent);
+  --line: color-mix(in oklab, var(--link) 22%, transparent);
+  --line-strong: var(--link);
+  --action-tint: color-mix(in oklab, var(--link) 10%, transparent);
+  --action-track: color-mix(in oklab, var(--link) 16%, transparent);
+  --action-border: color-mix(in oklab, var(--link) 45%, transparent);
+  --action-glow: color-mix(in oklab, var(--link) 18%, transparent);
+  --focus-halo: 0 0 0 3px color-mix(in oklab, var(--link) 22%, transparent);
   --error-tint: color-mix(in oklab, var(--error) 10%, var(--panel));
   --error-border: color-mix(in oklab, var(--error) 40%, transparent);
   --success-tint: color-mix(in oklab, var(--success) 10%, var(--panel));
@@ -83,15 +86,15 @@
   --text-dark: var(--ink);
   --text-theme: var(--ink);
   --text-muted: var(--muted);
-  --primary: var(--custard);
-  --primary-light: var(--custard-light);
-  --primary-dark: var(--cobalt);
+  --primary: var(--action);
+  --primary-light: var(--action-light);
+  --primary-dark: var(--link);
   --secondary: var(--panel);
   --secondary-light: var(--panel);
   --secondary-dark: var(--tint);
   --accent: var(--muted);
   --accent-light: var(--muted);
-  --gold: var(--custard);
+  --gold: var(--action);
   --silver: #C3CCE0;
   --bronze: #C98B5A;
 

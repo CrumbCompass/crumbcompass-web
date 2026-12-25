@@ -11,7 +11,7 @@ import { useProductRankingsViewModel } from '../viewmodels/useProductRankingsVie
 
 const BACK = { to: '/product-categories', label: 'All kinds of pastry' };
 
-// Who leads, in words: the plate only shows the kind and the score.
+// Who leads, in words: the picture only shows the kind.
 const Lead = ({ leaders, ranked, isKind }) => {
   if (!leaders.length) return <p>Nobody has scored one here yet.</p>;
   const [first] = leaders;
@@ -52,7 +52,7 @@ const RankRow = ({ product, isKind, as: Heading = 'h2' }) => {
 const ProductRankings = () => {
   const { pathname } = useLocation();
   useDocumentMeta(staticPageMeta('/product-rankings', pathname));
-  const { status, retry, name, place, kind, area, areas, setArea, chips, ranked, unrated, leaders, plate } = useProductRankingsViewModel();
+  const { status, retry, name, place, kind, area, areas, setArea, chips, ranked, unrated, leaders, art } = useProductRankingsViewModel();
   const areaId = useId();
   const chipsRef = useRef(null);
   const isKind = Boolean(kind);
@@ -66,14 +66,14 @@ const ProductRankings = () => {
 
   if (status === 'missing') {
     return (
-      <PageHead title="We don't have that ranking" back={BACK} plate={{}}>
+      <PageHead title="We don't have that ranking" back={BACK}>
         <p>The link may be old, or the kind was renamed.</p>
       </PageHead>
     );
   }
   if (status === 'error') {
     return (
-      <PageHead title="Pastry scores" back={BACK} plate={{}}>
+      <PageHead title="Pastry scores" back={BACK}>
         <p role="alert">We couldn&apos;t reach the scores just now.</p>
         <button type="button" className="btn rank-action" onClick={retry}>Try again</button>
       </PageHead>
@@ -82,7 +82,7 @@ const ProductRankings = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="Pastry scores" back={BACK} plate={{}}><p role="status">Getting the scores</p></PageHead>
+        <PageHead title="Pastry scores" back={BACK}><p role="status">Getting the scores</p></PageHead>
         <div className="wrap section--tight rank-loading" aria-hidden="true">
           {[1, 2, 3, 4].map((i) => <div key={i} className="skeleton" />)}
         </div>
@@ -93,7 +93,7 @@ const ProductRankings = () => {
   const total = ranked.length + unrated.length;
   return (
     <>
-      <PageHead title={ranked.length ? `The best ${name.toLowerCase()} in ${place}` : `${name} in ${place}`} back={BACK} plate={plate}>
+      <PageHead title={ranked.length ? `The best ${name.toLowerCase()} in ${place}` : `${name} in ${place}`} back={BACK} art={art}>
         <Lead leaders={leaders} ranked={ranked} isKind={isKind} />
       </PageHead>
 

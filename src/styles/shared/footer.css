@@ -1,9 +1,9 @@
-.app-footer { background: var(--brand-ink); color: #D3DEFF; padding-block: 3.5rem 2rem; }
+.app-footer { background: var(--brand-ink); color: var(--on-band-soft); padding-block: 3.5rem 2rem; }
 .cc-ft-grid { display: grid; grid-template-columns: 2fr 1fr 1.4fr 1fr; gap: 2.5rem; }
 .cc-ft-brand { display: flex; align-items: center; gap: 0.8rem; margin-bottom: 1.1rem; }
 .cc-ft-grid p { max-width: 32ch; }
 .cc-ft-grid ul { list-style: none; }
-.app-footer a, .cc-ft-theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; border: 0; background: none; color: #fff; text-decoration: none; cursor: pointer; }
+.app-footer a, .cc-ft-theme { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0; border: 0; background: none; color: var(--on-band); text-decoration: none; cursor: pointer; }
 .app-footer a:hover, .cc-ft-theme:hover { text-decoration: underline; }
 .app-footer .cc-ft-bot { margin-top: 2.5rem; max-width: calc(var(--container-width) + 2 * var(--gutter)); font-size: 0.95rem; }
 @media (max-width: 900px) { .cc-ft-grid { grid-template-columns: 1fr 1fr; gap: 1.25rem 1rem; } .cc-ft-grid > div { grid-column: 1 / -1; } }

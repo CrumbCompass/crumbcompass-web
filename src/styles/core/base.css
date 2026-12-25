@@ -22,11 +22,11 @@ img, svg, video { display: block; max-width: 100%; }
 img { height: auto; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button, a { -webkit-tap-highlight-color: transparent; }
-::selection { background: var(--brand-custard); color: var(--brand-ink); }
+::selection { background: var(--band-accent); color: var(--brand-ink); }
 
-:focus-visible { outline: 3px solid var(--cobalt); outline-offset: 3px; }
+:focus-visible { outline: 3px solid var(--link); outline-offset: 3px; }
 /* On cobalt surfaces the ring is custard */
-.on-cobalt :focus-visible { outline-color: var(--brand-custard); }
+.on-band :focus-visible { outline-color: var(--band-accent); }
 
 h1, h2, h3, h4, h5 { color: var(--ink); text-wrap: balance; }
 h1, h2 { font-family: var(--font-display); font-weight: 400; letter-spacing: -0.02em; line-height: 1.04; }
@@ -37,12 +37,12 @@ h3 { font-size: 1.35rem; }
 h4 { font-size: 1.1rem; }
 p { text-wrap: pretty; max-width: 68ch; }
 
-a { color: var(--cobalt); text-underline-offset: 0.28em; text-decoration-thickness: 1.5px; }
+a { color: var(--link); text-underline-offset: 0.28em; text-decoration-thickness: 1.5px; }
 
 .skip-link {
   position: absolute; top: 0.5rem; left: 0.5rem; z-index: 2000;
   padding: 0.7rem 1.1rem; border-radius: var(--radius-pill);
-  background: var(--custard); color: var(--on-custard); font-weight: 700;
+  background: var(--action); color: var(--on-action); font-weight: 700;
   transform: translateY(-200%);
 }
 .skip-link:focus { transform: none; }

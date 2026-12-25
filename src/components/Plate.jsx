@@ -19,22 +19,22 @@ const Plate = ({ art = null, rim = '', className = '', priority = true }) => {
     <div className={`plate ${className}`} key={`${art}${rim}`}>
       <svg viewBox="0 0 800 800" aria-hidden="true" focusable="false">
         <circle cx="400" cy="400" r="392" fill="#fff" />
-        <g stroke="var(--brand-cobalt)" strokeLinecap="round">
+        <g stroke="var(--band)" strokeLinecap="round">
           {TICKS.map((i) => (
             <path key={i} transform={`rotate(${i * 5} 400 400)`} d={i % 2 ? 'M400 17V34' : 'M400 12V44'} strokeWidth={i % 2 ? 2.4 : 5} />
           ))}
         </g>
-        <circle cx="400" cy="400" r="268" fill="#F6F9FF" stroke="var(--brand-cobalt)" strokeWidth="5" />
-        <circle cx="400" cy="400" r="255" fill="none" stroke="var(--brand-cobalt)" strokeWidth="1.6" />
+        <circle cx="400" cy="400" r="268" fill="#F6F9FF" stroke="var(--band)" strokeWidth="5" />
+        <circle cx="400" cy="400" r="255" fill="none" stroke="var(--band)" strokeWidth="1.6" />
         {times > 0 && (
           <>
             <path id={rimId} d="M400 82a318 318 0 1 1-.1 0" fill="none" />
-            <text fill="var(--brand-cobalt)" fontSize="37">
+            <text fill="var(--band)" fontSize="37">
               <textPath href={`#${rimId}`} textLength={RIM_LENGTH}>{unit.repeat(times)}</textPath>
             </text>
           </>
         )}
-        {!PASTRY_ART[art] && <path d={STAR} fill="var(--brand-custard)" />}
+        {!PASTRY_ART[art] && <path d={STAR} fill="var(--band-accent)" />}
       </svg>
       {PASTRY_ART[art] && <img src={PASTRY_ART[art]} alt="" width={480} height={480} {...(priority ? { fetchPriority: 'high' } : { loading: 'lazy' })} />}
     </div>

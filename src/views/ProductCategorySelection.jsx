@@ -17,7 +17,7 @@ const ProductCategorySelection = () => {
 
   return (
     <>
-      <PageHead title="Pick a pastry" plate={isEmpty ? { art: 'cardamom', rim: 'Cardamom bun  ✦  Copenhagen' } : undefined}>
+      <PageHead title="Pick a pastry" art={isEmpty ? 'cardamom' : undefined}>
         <p>
           {isEmpty
             ? 'No pastry has a score yet. Until then, start with the bakery you know best.'
@@ -31,7 +31,7 @@ const ProductCategorySelection = () => {
         )}
       </PageHead>
 
-      {!(isEmpty && categories.length === 0) && <div className="kind-table on-cobalt">
+      {!(isEmpty && categories.length === 0) && <div className="kind-table on-band">
         <div className="wrap">
           <p className="visually-hidden" role="status">{status === 'loading' ? 'Loading pastries' : ''}</p>
           {status === 'loading' && (

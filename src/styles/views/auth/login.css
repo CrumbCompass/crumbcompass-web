@@ -7,6 +7,6 @@
 
 .password-field { position: relative; }
 .password-field input { padding-right: 5rem; }
-.password-field button { position: absolute; inset: 3px 3px 3px auto; min-width: 68px; border: 0; border-radius: 8px; background: none; color: var(--cobalt); font-weight: 700; cursor: pointer; }
-.password-field button:hover { background: var(--custard-tint); }
+.password-field button { position: absolute; inset: 3px 3px 3px auto; min-width: 68px; border: 0; border-radius: 8px; background: none; color: var(--link); font-weight: 700; cursor: pointer; }
+.password-field button:hover { background: var(--action-tint); }
 .password-rules { margin: 0 0 0.6rem 1.1rem; color: var(--muted); font-size: 0.95rem; }

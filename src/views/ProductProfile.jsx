@@ -75,13 +75,13 @@ const Related = ({ id, title, products, more, byBakery = false }) => (
 
 const ProductProfile = () => {
   const { productId } = useParams();
-  const { status, retry, product, reviews, summary, scores, pageMeta, formatDate, category, kind, plate, sameBakery, sameKind } =
+  const { status, retry, product, reviews, summary, scores, pageMeta, formatDate, category, kind, art, sameBakery, sameKind } =
     useProductProfileViewModel(productId);
   useDocumentMeta(pageMeta);
 
   if (status === 'missing') {
     return (
-      <PageHead title="We don't have that pastry" plate={{}}>
+      <PageHead title="We don't have that pastry">
         <p>It may have left the menu, or the link is wrong.</p>
         <div className="pastry-actions"><Link className="btn" to={BACK.to}>See all pastries</Link></div>
       </PageHead>
@@ -89,7 +89,7 @@ const ProductProfile = () => {
   }
   if (status === 'error') {
     return (
-      <PageHead title="This pastry didn't load" back={BACK} plate={{}}>
+      <PageHead title="This pastry didn't load" back={BACK}>
         <p role="alert">We couldn&apos;t reach the scores just now.</p>
         <div className="pastry-actions"><button type="button" className="btn" onClick={retry}>Try again</button></div>
       </PageHead>
@@ -98,7 +98,7 @@ const ProductProfile = () => {
   if (status === 'loading') {
     return (
       <>
-        <PageHead title="One moment" back={BACK} plate={{}}><p role="status">Getting this pastry</p></PageHead>
+        <PageHead title="One moment" back={BACK}><p role="status">Getting this pastry</p></PageHead>
         <div className="wrap section--tight pastry-loading" aria-hidden="true">
           {[1, 2, 3].map((i) => <div key={i} className="skeleton" />)}
         </div>
@@ -115,7 +115,7 @@ const ProductProfile = () => {
       <PageHead
         title={<span className="pastry-name">{product.name}</span>}
         back={kind ? { to: kindPath, label: `${kind.name} ranking` } : BACK}
-        plate={plate}
+        art={art}
       >
         {bakery && (
           <p><Link to={bakeryPath(bakery.name)}>{bakery.name}</Link>{areaOf(bakery) && `, ${areaOf(bakery)}`}</p>

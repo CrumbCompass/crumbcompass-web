@@ -2,7 +2,6 @@ import { useMemo } from 'react';
 import { useParams, useSearchParams } from 'react-router-dom';
 import { pastryKeyOf } from '../models/catalogue';
 import { areasOf, filterProducts, findKind, rankingPath, withPositions } from '../models/ProductRanking';
-import { ratingOf } from '../seo/meta';
 import { neighbourhoodBySlug } from '../seo/neighbourhoods';
 import { useCatalogue } from './useCatalogue';
 
@@ -55,12 +54,6 @@ export const useProductRankingsViewModel = () => {
     ranked,
     unrated: listed.filter((p) => p.position === null),
     leaders: ranked.filter((p) => p.position === 1),
-    // The photo shows the kind of pastry, so the rim never names a bakery
-    plate: {
-      art: kind ? pastryKeyOf(kind.name) : (winner ? winner.art : 'cardamom'),
-      rim: winner
-        ? `${kind?.name ?? winner.name}  ✦  ${ratingOf(winner).value.toFixed(1)} out of 10  ✦  ${place}`
-        : `${name}  ✦  ${place}`,
-    },
+    art: kind ? pastryKeyOf(kind.name) : (winner ? winner.art : 'cardamom'),
   };
 };

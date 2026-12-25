@@ -10,6 +10,16 @@ export const BAKERY_SORTS = [
   { key: 'name', name: 'Name' },
 ];
 
+// The four things a bakery review can score besides the bakery as a whole
+export const BAKERY_PARTS = [
+  { key: 'price', name: 'Price' },
+  { key: 'service', name: 'Service' },
+  { key: 'atmosphere', name: 'Atmosphere' },
+  { key: 'location', name: 'Location' },
+];
+
+export const MIN_SCORES = [6, 7, 8, 9];
+
 const COMPARE = {
   score: byScore,
   reviews: (a, b) => ratingOf(b).count - ratingOf(a).count || byScore(a, b),
@@ -17,11 +27,16 @@ const COMPARE = {
 };
 
 // The bakeries of one neighbourhood (all of them without a slug), each with its best rated product.
-export const listBakeries = ({ bakeries, products }, { area = null, sort = 'score' } = {}) =>
-  bakeries
-    .filter((b) => !area || neighbourhoodOf(b.zipCode).slug === area)
-    .toSorted(COMPARE[sort])
-    .map((b) => ({ ...b, best: bestAt(b, products) }));
+// `min` leaves out lower and missing scores. `sort` can also be one of BAKERY_PARTS; `parts` then
+// holds those scores by bakery id, and each bakery gets the score it was sorted by as `part`.
+export const listBakeries = ({ bakeries, products }, { area = null, sort = 'score', min = 0, parts = null } = {}) => {
+  const part = BAKERY_PARTS.find((p) => p.key === sort);
+  const partOf = (b) => parts?.get(b.id)?.[sort] || null;
+  return bakeries
+    .filter((b) => (!area || neighbourhoodOf(b.zipCode).slug === area) && (!min || (ratingOf(b).value ?? 0) >= min))
+    .toSorted(part ? (a, b) => (partOf(b) ?? 0) - (partOf(a) ?? 0) || byScore(a, b) : COMPARE[sort])
+    .map((b) => ({ ...b, best: bestAt(b, products), part: part && partOf(b) ? { name: part.name, value: partOf(b) } : null }));
+};
 
 // Neighbourhoods that have a bakery, with how many.
 export const areasWithBakeries = (bakeries) =>
