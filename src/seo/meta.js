@@ -19,7 +19,22 @@ export const DEFAULT_DESCRIPTION =
 
 // Same slug the app's links use: lower case, whitespace to hyphens.
 export const bakerySlug = (name = '') => name.toLowerCase().replace(/\s+/g, '-');
-export const bakeryPath = (name) => `/bakery/${encodeURIComponent(bakerySlug(name))}`;
+export const bakeryPath = (bakery) => `/bakery/${encodeURIComponent(bakery.slug ?? bakerySlug(bakery.name))}`;
+
+// Two shops can have the same name. The first one added keeps /bakery/<name>, so links that
+// exist stay right; a later one gets its street in the address too.
+export const withBakerySlugs = (bakeries) => {
+  const slugs = new Map();
+  const taken = new Set();
+  for (const { id, name, streetName, streetNumber } of bakeries.toSorted((a, b) => a.id - b.id)) {
+    const plain = bakerySlug(name);
+    const withStreet = bakerySlug([name, streetName, streetNumber].filter(Boolean).join(' '));
+    const slug = [plain, withStreet].find((s) => !taken.has(s)) ?? `${withStreet}-${id}`;
+    taken.add(slug);
+    slugs.set(id, slug);
+  }
+  return bakeries.map((bakery) => ({ ...bakery, slug: slugs.get(bakery.id) }));
+};
 export const productPath = (id) => `/product/${encodeURIComponent(id)}`;
 
 export const absoluteUrl = (pathOrUrl) => {
@@ -232,7 +247,7 @@ export const neighbourhoodMeta = (area, bakeries = [], updated) => {
               '@type': 'ListItem',
               position: index + 1,
               name: bakery.name,
-              url: absoluteUrl(bakeryPath(bakery.name)),
+              url: absoluteUrl(bakeryPath(bakery)),
             })),
           },
         },
@@ -249,7 +264,7 @@ export const neighbourhoodMeta = (area, bakeries = [], updated) => {
 // products: optional list of this bakery's products, for the menu in JSON-LD.
 export const bakeryMeta = (bakery, products = []) => {
   const name = pick(bakery, 'name') || 'Bakery';
-  const path = bakeryPath(name);
+  const path = bakeryPath({ ...bakery, name });
   const rating = ratingOf(bakery);
   const address = bakeryAddress(bakery);
   const image = pick(bakery, 'imageUrl', 'image_url');
@@ -342,7 +357,7 @@ export const productMeta = (product, bakery) => {
     brand: bakeryName ? { '@type': 'Brand', name: bakeryName } : undefined,
     aggregateRating: aggregateRating(rating),
     isRelatedTo: bakeryName
-      ? { '@type': 'Bakery', name: bakeryName, url: absoluteUrl(bakeryPath(bakeryName)) }
+      ? { '@type': 'Bakery', name: bakeryName, url: absoluteUrl(bakeryPath(bakery)) }
       : undefined,
   };
 

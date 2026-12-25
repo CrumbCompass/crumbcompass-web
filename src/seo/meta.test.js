@@ -21,11 +21,11 @@ const tagContent = (tags, key, value) =>
 
 describe('paths and URLs', () => {
   it('slugs bakery names the same way the app links do', () => {
-    expect(bakeryPath('Juno the Bakery')).toBe('/bakery/juno-the-bakery');
+    expect(bakeryPath({ name: 'Juno the Bakery' })).toBe('/bakery/juno-the-bakery');
   });
 
   it('encodes characters that would break the path', () => {
-    expect(bakeryPath('Brød & Co?')).toBe('/bakery/br%C3%B8d-%26-co%3F');
+    expect(bakeryPath({ name: 'Brød & Co?' })).toBe('/bakery/br%C3%B8d-%26-co%3F');
   });
 
   it('makes relative paths absolute and leaves full URLs alone', () => {

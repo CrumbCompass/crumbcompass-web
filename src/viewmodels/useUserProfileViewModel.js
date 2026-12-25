@@ -5,6 +5,8 @@ import reviewService from '../services/reviewService';
 import { useNotification } from '../store/NotificationContext';
 import { useUser } from '../store/UserContext';
 import { User } from '../models/User';
+import { bakeryPath, productPath } from '../seo/meta';
+import { useCatalogue } from './useCatalogue';
 import { useLatest } from './useLatest';
 import { scoresChanged, useScoresVersion } from './scoresVersion';
 
@@ -38,6 +40,11 @@ export const useUserProfileViewModel = () => {
   useEffect(() => {
     if (!isLoading && !currentUser && !isLeaving.current) navigate('/login', { replace: true });
   }, [isLoading, currentUser, navigate]);
+
+  // The page of the reviewed item. Two shops can have the same name: the id tells which one.
+  const { catalogue } = useCatalogue();
+  const pathOf = ({ type, itemId, itemName }) =>
+    type === 'product' ? productPath(itemId) : bakeryPath(catalogue.bakeries.find((b) => b.id === itemId) ?? { name: itemName });
 
   const version = useScoresVersion();
   const start = useLatest();
@@ -121,7 +128,8 @@ export const useUserProfileViewModel = () => {
     currentUser,
     memberSince: currentUser?.createdAt?.toLocaleDateString('en-GB', { month: 'long', year: 'numeric' }),
     pendingEmail,
-    status, reviews, stats, formatDate,
+    status, reviews, stats, pathOf,
+    formatDate,
     retry: () => { setStatus('loading'); load(); },
     showMore: () => setLimit((old) => old + PAGE),
     form, openEdit, formError, isSaving, handleSave,

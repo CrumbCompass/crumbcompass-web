@@ -52,7 +52,7 @@ export const areasWithBakeries = (bakeries) =>
 export const findBakery = (bakeries, slug) => {
   const wanted = bakerySlug(slug);
   return (
-    bakeries.find((b) => bakerySlug(b.name) === wanted) ??
+    bakeries.find((b) => (b.slug ?? bakerySlug(b.name)) === wanted) ??
     bakeries.find((b) => bakerySlug(b.name).includes(wanted)) ??
     null
   );

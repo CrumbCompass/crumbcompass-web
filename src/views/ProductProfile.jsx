@@ -118,7 +118,7 @@ const ProductProfile = () => {
         art={art ?? 'other'}
       >
         {bakery && (
-          <p><Link to={bakeryPath(bakery.name)}>{bakery.name}</Link>{areaOf(bakery) && `, ${areaOf(bakery)}`}</p>
+          <p><Link to={bakeryPath(bakery)}>{bakery.name}</Link>{areaOf(bakery) && `, ${areaOf(bakery)}`}</p>
         )}
         <p className="pastry-score">
           <Score value={scores.value} large />
@@ -172,7 +172,7 @@ const ProductProfile = () => {
                 id="pastry-bakery"
                 title={`More from ${bakery.name}`}
                 products={sameBakery}
-                more={{ to: bakeryPath(bakery.name), label: 'Go to the bakery' }}
+                more={{ to: bakeryPath(bakery), label: 'Go to the bakery' }}
               />
             )}
           </div>

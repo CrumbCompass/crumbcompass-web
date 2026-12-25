@@ -45,7 +45,7 @@ const bakeryLine = (bakery) => {
   const area = neighbourhoodOf(bakeryAddress(bakery).zip);
   const address = bakeryAddress(bakery).text;
   const where = [address, area === OTHER_AREA ? '' : area.name].filter(Boolean).join(', ');
-  return `- [${clean(bakery.name)}](${absoluteUrl(bakeryPath(bakery.name))}): ${ratingText(bakery)}${where ? `. ${clean(where)}` : ''}`;
+  return `- [${clean(bakery.name)}](${absoluteUrl(bakeryPath(bakery))}): ${ratingText(bakery)}${where ? `. ${clean(where)}` : ''}`;
 };
 
 const productLine = (product, bakery) => {

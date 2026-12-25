@@ -92,6 +92,7 @@ const UserProfile = () => {
                 <ReviewCard
                   key={`${review.type}-${review.id}`}
                   review={review}
+                  path={vm.pathOf(review)}
                   date={vm.formatDate(review.date)}
                   onDelete={() => vm.askDelete(review)}
                 />

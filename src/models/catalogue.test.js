@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { bestAt, buildCatalogue, fold, pastryBoard, pastryKeyOf, searchCatalogue } from './catalogue.js';
+import { findBakery } from './BakeryList.js';
 
 const raw = {
   bakeries: [
@@ -51,6 +52,23 @@ describe('catalogue', () => {
     const two = board([{ id: 8, name: 'Butter croissant' }, { id: 9, name: 'Almond croissant' }], []);
     expect(two.find((p) => p.key === 'croissant')).toMatchObject({ path: '/product-rankings/1', pathName: 'All pastries, ranked' });
     expect(one.find((p) => p.key === 'croissant').pathName).toBe('All croissant scores');
+  });
+
+  it('gives two shops of the same name their own address', () => {
+    const { bakeries } = buildCatalogue({
+      bakeries: [
+        { id: 9, name: 'Hart Bageri', streetName: 'Istedgade', streetNumber: '61' },
+        { id: 2, name: 'Hart Bageri', streetName: 'Gammel Kongevej', streetNumber: '109' },
+        { id: 11, name: 'Hart Bageri', streetName: 'Istedgade', streetNumber: '61' },
+        { id: 12, name: 'Hart  bageri' },
+        { id: 1, name: 'Juno the Bakery' },
+      ],
+    });
+    const slugOf = (id) => bakeries.find((b) => b.id === id).slug;
+    expect([1, 2, 9, 11, 12].map(slugOf)).toEqual([
+      'juno-the-bakery', 'hart-bageri', 'hart-bageri-istedgade-61', 'hart-bageri-istedgade-61-11', 'hart-bageri-12',
+    ]);
+    for (const { id, slug } of bakeries) expect(findBakery(bakeries, slug).id).toBe(id);
   });
 
   it('works with an empty site', () => {

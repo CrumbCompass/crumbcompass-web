@@ -16,7 +16,7 @@ const BakeryRows = ({ bakeries, as: Name = 'h2' }) => {
         const facts = [bakery.part && `${bakery.part.value ? `Score for ${bakery.part.name}` : `No score for ${bakery.part.name}`}${value ? `, ${value.toFixed(1)} overall` : ''}`, bakery.best && `Best rated: ${bakery.best.name.toLowerCase()}`, count > 0 && reviewText(count)].filter(Boolean);
         return (
           <li key={bakery.id}>
-            <Link className="row" to={bakeryPath(bakery.name)}>
+            <Link className="row" to={bakeryPath(bakery)}>
               <Score value={bakery.part ? bakery.part.value : value} />
               <div>
                 <Name>{bakery.name}</Name>

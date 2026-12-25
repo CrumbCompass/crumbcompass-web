@@ -1,7 +1,6 @@
 import PropTypes from 'prop-types';
 import { Link } from 'react-router-dom';
 import ReviewItem from './ReviewItem';
-import { bakeryPath, productPath } from '../seo/meta';
 import { SUB_SCORES } from '../models/reviewForm';
 
 const HELD = {
@@ -10,12 +9,12 @@ const HELD = {
 };
 
 // One of your own reviews on the profile page
-const ReviewCard = ({ review, date, onDelete }) => {
-  const { type, itemId, itemName, bakeryName, rating, comment, rawReview } = review;
+const ReviewCard = ({ review, path, date, onDelete }) => {
+  const { type, itemName, bakeryName, rating, comment, rawReview } = review;
   return (
     <ReviewItem
       rating={rating}
-      title={<Link to={type === 'bakery' ? bakeryPath(itemName) : productPath(itemId)}>{itemName}</Link>}
+      title={<Link to={path}>{itemName}</Link>}
       text={comment?.trim()}
       details={SUB_SCORES[type].map(([field, label]) => [label, rawReview[field]])}
       meta={[type === 'bakery' ? 'Bakery' : bakeryName || 'Pastry', date].filter(Boolean).join(', ')}
@@ -30,6 +29,7 @@ const ReviewCard = ({ review, date, onDelete }) => {
 
 ReviewCard.propTypes = {
   review: PropTypes.object.isRequired,
+  path: PropTypes.string.isRequired,
   date: PropTypes.string,
   onDelete: PropTypes.func.isRequired,
 };

@@ -1,7 +1,7 @@
 // Everything the site can be searched and ranked by, as plain functions.
 // The API returns flat lists; these join them.
 
-import { bakeryPath, productPath, ratingOf } from '../seo/meta.js';
+import { bakeryPath, productPath, ratingOf, withBakerySlugs } from '../seo/meta.js';
 import { NEIGHBOURHOODS, neighbourhoodOf, neighbourhoodPath } from '../seo/neighbourhoods.js';
 
 // The six pastries we have pictures of, in the order the homepage shows them.
@@ -37,7 +37,8 @@ export const byScore = (a, b) => {
   return (y.value ?? 0) - (x.value ?? 0) || y.count - x.count || String(a.name).localeCompare(String(b.name), 'da');
 };
 
-export const buildCatalogue = ({ bakeries = [], products = [], categories = [] }) => {
+export const buildCatalogue = ({ bakeries: shops = [], products = [], categories = [] }) => {
+  const bakeries = withBakerySlugs(shops);
   const bakeryById = new Map(bakeries.map((b) => [b.id, b]));
   const subById = new Map(categories.flatMap((c) => (c.subcategories ?? []).map((s) => [s.id, s])));
   const joined = products
@@ -95,7 +96,7 @@ export const searchCatalogue = (query, { bakeries, products }, limit = 5) => {
     bakeries: bakeries
       .filter((b) => has(b.name, addressOf(b), b.zipCode, areaOf(b)))
       .slice(0, limit)
-      .map((b) => ({ ...b, path: bakeryPath(b.name) })),
+      .map((b) => ({ ...b, path: bakeryPath(b) })),
     areas: NEIGHBOURHOODS.filter((n) => has(n.name, n.postal) && bakeries.some((b) => neighbourhoodOf(b.zipCode) === n))
       .slice(0, 3)
       .map((n) => ({ ...n, path: neighbourhoodPath(n) })),

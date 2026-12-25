@@ -25,7 +25,7 @@ import {
   bakeryAddress,
   bakeryMeta,
   bakeryPath,
-  bakerySlug,
+  withBakerySlugs,
   headTags,
   httpUrl,
   neighbourhoodMeta,
@@ -127,7 +127,7 @@ const loadData = async () => {
   }
   try {
     log(`Fetching bakeries and products from ${API_URL}`);
-    const bakeries = await getAll('/bakeries');
+    const bakeries = withBakerySlugs(await getAll('/bakeries'));
     const products = await getAll('/products');
     return { bakeries, products };
   } catch (err) {
@@ -139,7 +139,7 @@ const loadData = async () => {
 // ---------- page bodies (plain HTML for crawlers) ----------
 
 const bakeryListItem = (bakery) =>
-  `<li><a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>: ` +
+  `<li><a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a>: ` +
   `${escapeHtml(ratingText(bakery))}${bakeryAddress(bakery).text ? `, ${escapeHtml(bakeryAddress(bakery).text)}` : ''}</li>`;
 
 const productListItem = (product, bakery) =>
@@ -202,7 +202,7 @@ const neighbourhoodBody = (area, meta, bakeries, productsByBakery) =>
       const address = bakeryAddress(bakery).text;
       const order = orderText(productsByBakery.get(bakery.id) || []);
       return (
-        `<li><h2><a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a></h2>` +
+        `<li><h2><a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a></h2>` +
         `<p>${address ? `${escapeHtml(address)}. ` : ''}Rating: ${escapeHtml(ratingText(bakery))}.</p>` +
         `${order ? `<p>${order}</p>` : ''}</li>`
       );
@@ -216,7 +216,7 @@ const productBody = (product, bakery) =>
     '<main>',
     `<h1>${escapeHtml(product.name)}</h1>`,
     bakery
-      ? `<p>From <a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
+      ? `<p>From <a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
       : '',
     `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(product))}.</p>`,
     product.description ? `<p>${escapeHtml(product.description)}</p>` : '',
@@ -262,17 +262,14 @@ const main = async () => {
     productsByBakery.get(product.bakeryId).push(product);
   }
 
-  const seenSlugs = new Set();
   let bakeryPages = 0;
   for (const bakery of data.bakeries) {
-    const slug = bakerySlug(bakery.name);
-    // The app resolves a slug to the first bakery with that name; skip unsafe
-    // or duplicate slugs rather than write outside dist or overwrite a page.
-    if (!slug || slug.includes('/') || slug.startsWith('.') || seenSlugs.has(slug)) {
-      log(`Skipping bakery ${bakery.id} (${bakery.name}): slug "${slug}" is unsafe or duplicate`);
+    const { slug } = bakery;
+    // Skip an unsafe slug rather than write outside dist.
+    if (!slug || slug.includes('/') || slug.startsWith('.')) {
+      log(`Skipping bakery ${bakery.id} (${bakery.name}): slug "${slug}" is unsafe`);
       continue;
     }
-    seenSlugs.add(slug);
     const products = productsByBakery.get(bakery.id) || [];
     const meta = bakeryMeta(bakery, products);
     await write(meta.path, renderPage(template, meta, bakeryBody(bakery, products)));
