@@ -283,7 +283,7 @@ This creates an optimized production build in the `dist/` directory.
 
 ### Deployment
 
-After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/CI.md).
+After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. `.github/workflows/daily-rebuild.yml` rebuilds the live commit once a day so those pages keep up with the ratings. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/CI.md).
 
 ---
 
