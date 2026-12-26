@@ -44,8 +44,7 @@ const PrivacyPolicy = () => {
 
         <h2>Services that handle your data for us</h2>
         <p>
-          <BrandName /> started as a student project at the Technical University of Denmark (DTU). It does not run on DTU's servers.
-          These companies run it for us and handle personal data on our behalf:
+          These companies run <BrandName /> for us and handle personal data on our behalf:
         </p>
         <ul>
           <li><strong>Supabase:</strong> the database and the login. Holds your account, logins and reviews, in the EU.</li>
@@ -73,8 +72,8 @@ const PrivacyPolicy = () => {
         {/* Entity and Data Responsibility */}
         <h2>Data Controller</h2>
         <p>
-          <strong><BrandName /></strong> is not a juridical entity.
-          Our designated data responsible person is <strong>Rachid Moutiq</strong>, who can be contacted regarding data matters at <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>.
+          The team behind <strong><BrandName /></strong> is responsible for your data. <BrandName /> is not a company.
+          Write to us about anything that concerns your data at <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>.
         </p>
 
         {/* Breach Notification */}
