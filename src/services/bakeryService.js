@@ -16,6 +16,15 @@ class BakeryService extends BaseService {
     return response;
   }
 
+  // [{ bakery_id, ratings: { service, price, atmosphere, location } }, ...]; the API takes 50 ids per call
+  async getStatsOf(ids) {
+    const calls = [];
+    for (let i = 0; i < ids.length; i += 50) {
+      calls.push(apiClient.get(`${this.endpoint}/stats?ids=${ids.slice(i, i + 50).join(',')}`, true));
+    }
+    return (await Promise.all(calls)).flatMap(({ stats }) => stats);
+  }
+
   async searchBakeries(query) {
     const response = await apiClient.get(`${this.endpoint}?search=${encodeURIComponent(query)}`, true);
     return response;

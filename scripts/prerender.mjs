@@ -4,7 +4,8 @@
 // Open Graph tags, JSON-LD and a plain-HTML summary without running JavaScript.
 // React replaces the summary when the app loads; nothing is hydrated.
 //
-// Also writes dist/sitemap.xml and dist/llms.txt.
+// Also writes one page per Copenhagen neighbourhood that has a bakery
+// (/bakeries-in/<slug>, "best bakeries in Nørrebro"), dist/sitemap.xml and dist/llms.txt.
 //
 // Bakery and product pages need the API: set PRERENDER_API_URL to the backend's
 // /api/v1 root (e.g. https://crumbcompass-api-staging.onrender.com/api/v1).
@@ -14,6 +15,7 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { byScore } from '../src/models/catalogue.js';
 import {
   INDEXABLE_STATIC_PATHS,
   STATIC_PATHS,
@@ -23,15 +25,18 @@ import {
   bakeryAddress,
   bakeryMeta,
   bakeryPath,
-  bakerySlug,
+  withBakerySlugs,
   headTags,
   httpUrl,
+  neighbourhoodMeta,
   productMeta,
   productPath,
   ratingOf,
   serializeJsonLd,
   staticPageMeta,
+  whatToOrder,
 } from '../src/seo/meta.js';
+import { NEIGHBOURHOODS, OTHER_AREA, neighbourhoodOf, neighbourhoodPath } from '../src/seo/neighbourhoods.js';
 import { buildLlmsTxt } from '../src/seo/llms.js';
 
 const DIST = resolve(dirname(fileURLToPath(import.meta.url)), '..', 'dist');
@@ -89,8 +94,6 @@ const ratingText = (item) => {
   return value && count > 0 ? `${value}/10 (${count} review${count === 1 ? '' : 's'})` : 'not rated yet';
 };
 
-const byRating = (a, b) => (ratingOf(b).value || 0) - (ratingOf(a).value || 0);
-
 // ---------- API ----------
 
 const getJson = async (path) => {
@@ -124,7 +127,7 @@ const loadData = async () => {
   }
   try {
     log(`Fetching bakeries and products from ${API_URL}`);
-    const bakeries = await getAll('/bakeries');
+    const bakeries = withBakerySlugs(await getAll('/bakeries'));
     const products = await getAll('/products');
     return { bakeries, products };
   } catch (err) {
@@ -136,7 +139,7 @@ const loadData = async () => {
 // ---------- page bodies (plain HTML for crawlers) ----------
 
 const bakeryListItem = (bakery) =>
-  `<li><a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>: ` +
+  `<li><a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a>: ` +
   `${escapeHtml(ratingText(bakery))}${bakeryAddress(bakery).text ? `, ${escapeHtml(bakeryAddress(bakery).text)}` : ''}</li>`;
 
 const productListItem = (product, bakery) =>
@@ -146,37 +149,74 @@ const productListItem = (product, bakery) =>
 const staticBody = (path, meta, { bakeries, products, bakeryById }) => {
   const heading = `<h1>${escapeHtml(meta.title.replace(` | ${SITE_NAME}`, ''))}</h1><p>${escapeHtml(meta.description)}</p>`;
   if (path === '/bakery-rankings' && bakeries.length) {
-    return `<main>${heading}<ol>${[...bakeries].sort(byRating).map(bakeryListItem).join('')}</ol></main>`;
+    return `<main>${heading}<ol>${[...bakeries].sort(byScore).map(bakeryListItem).join('')}</ol></main>`;
   }
   if (path === '/product-rankings' && products.length) {
-    const top = [...products].sort(byRating).slice(0, 100);
+    const top = [...products].sort(byScore).slice(0, 100);
     return `<main>${heading}<ol>${top.map((p) => productListItem(p, bakeryById.get(p.bakeryId))).join('')}</ol></main>`;
   }
   return '';
 };
 
+const TODAY = new Date().toISOString().slice(0, 10);
+
+const areaLink = (area) =>
+  area === OTHER_AREA ? 'Copenhagen' : `<a href="${escapeHtml(neighbourhoodPath(area))}">${escapeHtml(area.short)}</a>, Copenhagen`;
+
+const orderText = (products) => {
+  const order = whatToOrder(products);
+  return order.length
+    ? `What to order: ${order.map((p) => `<a href="${escapeHtml(productPath(p.id))}">${escapeHtml(p.name)}</a> (${escapeHtml(ratingText(p))})`).join(', ')}.`
+    : '';
+};
+
 const bakeryBody = (bakery, products) => {
   const address = bakeryAddress(bakery).text;
+  const area = neighbourhoodOf(bakeryAddress(bakery).zip);
   const website = httpUrl(bakery.websiteUrl || bakery.website_url);
+  const order = orderText(products);
   return [
     '<main>',
     `<h1>${escapeHtml(bakery.name)}</h1>`,
-    `<p>Independent bakery in Copenhagen${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
+    `<p>Independent bakery in ${areaLink(area)}${address ? `, ${escapeHtml(address)}` : ''}.</p>`,
     `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(bakery))}.</p>`,
+    order ? `<p>${order}</p>` : '',
     website ? `<p><a href="${escapeHtml(website)}" rel="noopener">Bakery website</a></p>` : '',
     products.length
-      ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byRating).map((p) => productListItem(p)).join('')}</ul>`
+      ? `<h2>Rated pastries and bread</h2><ul>${[...products].sort(byScore).map((p) => productListItem(p)).join('')}</ul>`
       : '',
     '</main>',
   ].join('');
 };
+
+// The bakeries of one neighbourhood, each with its address, rating and what to order.
+const neighbourhoodBody = (area, meta, bakeries, productsByBakery) =>
+  [
+    '<main>',
+    `<nav aria-label="Breadcrumbs"><ol><li><a href="/">${escapeHtml(SITE_NAME)}</a></li><li><a href="/bakery-rankings">Best bakeries in Copenhagen</a></li><li><a href="${escapeHtml(meta.path)}" aria-current="page">${escapeHtml(area.short)}</a></li></ol></nav>`,
+    `<h1>${escapeHtml(meta.title.replace(` | ${SITE_NAME}`, ''))}</h1>`,
+    `<p>${escapeHtml(meta.description)}</p>`,
+    `<p>Updated ${TODAY}. Ratings come from CRUMB. COMPASS reviewers; each bakery's page has the latest reviews. Check opening hours on the bakery's own website before you go.</p>`,
+    '<ol>',
+    ...[...bakeries].sort(byScore).map((bakery) => {
+      const address = bakeryAddress(bakery).text;
+      const order = orderText(productsByBakery.get(bakery.id) || []);
+      return (
+        `<li><h2><a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a></h2>` +
+        `<p>${address ? `${escapeHtml(address)}. ` : ''}Rating: ${escapeHtml(ratingText(bakery))}.</p>` +
+        `${order ? `<p>${order}</p>` : ''}</li>`
+      );
+    }),
+    '</ol>',
+    '</main>',
+  ].join('');
 
 const productBody = (product, bakery) =>
   [
     '<main>',
     `<h1>${escapeHtml(product.name)}</h1>`,
     bakery
-      ? `<p>From <a href="${escapeHtml(bakeryPath(bakery.name))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
+      ? `<p>From <a href="${escapeHtml(bakeryPath(bakery))}">${escapeHtml(bakery.name)}</a>, Copenhagen.</p>`
       : '',
     `<p>CRUMB. COMPASS rating: ${escapeHtml(ratingText(product))}.</p>`,
     product.description ? `<p>${escapeHtml(product.description)}</p>` : '',
@@ -222,22 +262,30 @@ const main = async () => {
     productsByBakery.get(product.bakeryId).push(product);
   }
 
-  const seenSlugs = new Set();
   let bakeryPages = 0;
   for (const bakery of data.bakeries) {
-    const slug = bakerySlug(bakery.name);
-    // The app resolves a slug to the first bakery with that name; skip unsafe
-    // or duplicate slugs rather than write outside dist or overwrite a page.
-    if (!slug || slug.includes('/') || slug.startsWith('.') || seenSlugs.has(slug)) {
-      log(`Skipping bakery ${bakery.id} (${bakery.name}): slug "${slug}" is unsafe or duplicate`);
+    const { slug } = bakery;
+    // Skip an unsafe slug rather than write outside dist.
+    if (!slug || slug.includes('/') || slug.startsWith('.')) {
+      log(`Skipping bakery ${bakery.id} (${bakery.name}): slug "${slug}" is unsafe`);
       continue;
     }
-    seenSlugs.add(slug);
     const products = productsByBakery.get(bakery.id) || [];
     const meta = bakeryMeta(bakery, products);
     await write(meta.path, renderPage(template, meta, bakeryBody(bakery, products)));
     sitemapEntries.push({ path: meta.path, lastmod: bakery.updatedAt || bakery.updated_at });
     bakeryPages += 1;
+  }
+
+  // Only neighbourhoods with at least one bakery get a page: an empty list helps nobody.
+  let areaPages = 0;
+  for (const area of NEIGHBOURHOODS) {
+    const bakeries = data.bakeries.filter((b) => neighbourhoodOf(bakeryAddress(b).zip) === area);
+    if (!bakeries.length) continue;
+    const meta = neighbourhoodMeta(area, bakeries, TODAY);
+    await write(meta.path, renderPage(template, meta, neighbourhoodBody(area, meta, bakeries, productsByBakery)));
+    sitemapEntries.push({ path: meta.path, lastmod: TODAY });
+    areaPages += 1;
   }
 
   for (const product of data.products) {
@@ -250,7 +298,8 @@ const main = async () => {
   await writeFile(join(DIST, 'sitemap.xml'), sitemap(sitemapEntries));
   await writeFile(join(DIST, 'llms.txt'), buildLlmsTxt(ctx));
   log(
-    `Wrote ${STATIC_PATHS.length} static pages, ${bakeryPages} bakery pages, ${data.products.length} product pages, ` +
+    `Wrote ${STATIC_PATHS.length} static pages, ${bakeryPages} bakery pages, ${areaPages} neighbourhood pages, ` +
+      `${data.products.length} product pages, ` +
       `sitemap.xml (${sitemapEntries.length} URLs) and llms.txt for ${SITE_URL}`
   );
 };

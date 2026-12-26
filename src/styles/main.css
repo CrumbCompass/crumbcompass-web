@@ -4,6 +4,7 @@
 @import 'core/base.css';
 @import 'core/layout.css';
 @import 'core/animations.css';
+@import 'core/kit.css';
 
 /* Component styles - common */
 @import 'components/common/button.css';
@@ -21,7 +22,8 @@
 @import 'components/ratings/rating-bar.css';
 
 /* Component styles - other */
-@import 'components/other/book-tab.css';
+@import 'components/other/cookie-banner.css';
+@import 'components/other/search-panel.css';
 @import 'components/other/progress-bar.css';
 @import 'components/other/review-summary.css';
 
@@ -33,11 +35,11 @@
 /* View styles - home */
 @import 'views/home/homepage.css';
 @import 'views/home/search-dropdown.css';
-@import 'views/home/faceted-search.css';
 
 /* View styles - bakery */
 @import 'views/bakery/bakery-profile.css';
 @import 'views/bakery/bakery-rankings.css';
+@import 'views/bakery/neighbourhood.css';
 @import 'views/bakery/bakery-rating.css';
 @import 'views/bakery/bakery-menu-tab.css';
 
@@ -60,5 +62,3 @@
 @import 'shared/footer.css';
 @import 'shared/header.css';
 
-/* Responsive styles */
-@import 'responsive/responsive.css';

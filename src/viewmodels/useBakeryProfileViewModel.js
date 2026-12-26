@@ -1,183 +1,100 @@
-import { useState, useEffect, useCallback, useMemo } from 'react';
-import apiClient from '../services/api';
-import { Bakery } from '../models/Bakery';
-import { Product } from '../models/Product';
-import { BakeryReview, ReviewSummary } from '../models/Review';
+import { useEffect, useMemo, useState } from 'react';
+import bakeryService from '../services/bakeryService';
 import reviewService from '../services/reviewService';
-import { bakeryMeta } from '../seo/meta';
+import { BakeryReview, ReviewSummary } from '../models/Review';
+import { findBakery, mapUrl, subScoresOf } from '../models/BakeryList';
+import { SITE_NAME, bakeryMeta, httpUrl, staticPageMeta } from '../seo/meta';
+import { neighbourhoodOf, neighbourhoodPath } from '../seo/neighbourhoods';
+import { useCatalogue } from './useCatalogue';
+import { keepReady, useScoresVersion } from './scoresVersion';
 
+const FIRST_REVIEWS = 4;
+const MORE_REVIEWS = 10;
+
+const NOT_FOUND_META = {
+  ...staticPageMeta('/bakery-rankings', null),
+  title: `Bakery not found | ${SITE_NAME}`,
+  description: `This bakery is not on ${SITE_NAME}.`,
+  noindex: true,
+};
+
+const formatDate = (value) =>
+  value ? new Date(value).toLocaleDateString('en-GB', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+
+// The bakery and its products, with scores, come from the catalogue; reviews and
+// sub-scores load on their own, so a failure there leaves the rest of the page up.
+// status: 'loading' | 'error' | 'missing' | 'ready'. reviewStatus: 'loading' | 'error' | 'ready'.
 export const useBakeryProfileViewModel = (bakeryName) => {
-  const [bakery, setBakery] = useState(null);
-  const [bakeryProducts, setBakeryProducts] = useState([]);
-  const [bakeryReviews, setBakeryReviews] = useState([]);
-  const [bakeryStats, setBakeryStats] = useState(null);
-  const [reviewSummary, setReviewSummary] = useState(null);
-  const [loading, setLoading] = useState(false);
-  const [error, setError] = useState(null);
-  const [activeTab, setActiveTab] = useState('about');
+  const { status, catalogue, retry } = useCatalogue();
+  const bakery = useMemo(() => findBakery(catalogue.bakeries, bakeryName), [catalogue, bakeryName]);
+  const products = useMemo(() => catalogue.products.filter((p) => p.bakeryId === bakery?.id), [catalogue, bakery]);
+  const id = bakery?.id;
+
+  const [loaded, setLoaded] = useState({ id: null });
+  const [attempt, setAttempt] = useState(0);
+  const version = useScoresVersion();
+  const [shown, setShown] = useState({ id: null, count: FIRST_REVIEWS });
 
   useEffect(() => {
-    if (!bakeryName) return;
+    if (!id) return undefined;
     let cancelled = false;
-
-    const fetchBakeryData = async () => {
-      setLoading(true);
-      setError(null);
-
-      try {
-        let bakeryId;
-
-        // Resolve the bakery id dynamically from the API by slug
-        {
-          // Get all bakeries for slug or partial match
-          const allResp = await apiClient.get('/bakeries', true);
-          const allBakeries = Array.isArray(allResp) ? allResp : (allResp?.bakeries || []);
-
-          // Try exact slug match
-          const slug = bakeryName.toLowerCase();
-          let match = allBakeries.find(b => b.name.toLowerCase().replace(/\s+/g, '-') === slug);
-
-          // Fallback to partial name
-          if (!match) {
-            const formatted = bakeryName.replace(/-/g, ' ').toLowerCase();
-            match = allBakeries.find(b => b.name.toLowerCase().includes(formatted));
-          }
-
-          // Use search endpoint as last resort
-          if (!match) {
-            const searchResp = await apiClient.get(
-              `/bakeries?search=${encodeURIComponent(bakeryName.replace(/-/g, ' '))}`,
-              true
-            );
-            match = (Array.isArray(searchResp) ? searchResp : (searchResp?.bakeries || []))[0];
-          }
-
-          bakeryId = match?.id;
-        }
-
-        if (!bakeryId) throw new Error('Bakery not found');
-
-        // Fetch bakery data, stats, and reviews
-        const [bakeryData, statsData, productsData, reviewsData, summaryData] = await Promise.all([
-          apiClient.get(`/bakeries/${bakeryId}`, true),
-          apiClient.get(`/bakeries/${bakeryId}/stats`, true),
-          apiClient.get(`/bakeries/${bakeryId}/products`, true),
-          apiClient.get(`/reviews/bakery/bakery/${bakeryId}`, true),
-          // Optional: the page works without the AI summary.
-          reviewService.getBakeryReviewSummary(bakeryId).catch(() => null)
-        ]);
-
+    Promise.all([
+      reviewService.getBakeryReviewsByBakery(id),
+      // Optional: the reviews are worth showing without these two
+      bakeryService.getBakeryStats(id).catch(() => null),
+      reviewService.getBakeryReviewSummary(id).catch(() => null),
+    ])
+      .then(([reviews, stats, summary]) => {
         if (cancelled) return;
-
-        setReviewSummary(ReviewSummary.fromApiResponse(summaryData));
-
-        // Process bakery and reviews data
-        setBakery(Bakery.fromApiResponse(bakeryData));
-        setBakeryStats(statsData);
-        setBakeryReviews((Array.isArray(reviewsData) ? reviewsData : (reviewsData?.bakeryReviews || [])).map(BakeryReview.fromApiResponse));
-
-        // Get product data
-        const products = (Array.isArray(productsData) ? productsData : (productsData?.products || [])).map(Product.fromApiResponse);
-        
-        // Fetch product reviews to extract ratings
-        const enhancedProducts = await Promise.all(
-          products.map(async (product) => {
-            try {
-              // Fetch product reviews
-              const reviewsResponse = await apiClient.get(`/reviews/product/product/${product.id}`, true);
-              const reviews = Array.isArray(reviewsResponse) ? reviewsResponse : (reviewsResponse?.productReviews || []);
-              
-              // Calculate average rating if there are reviews
-              let totalRating = 0;
-              let reviewCount = 0;
-              
-              reviews.forEach(review => {
-                if (review.overallRating) {
-                  totalRating += review.overallRating;
-                  reviewCount++;
-                }
-              });
-              
-              const avgRating = reviewCount > 0 ? totalRating / reviewCount : 0;
-              
-              // Return enhanced product with rating
-              return {
-                ...product,
-                rating: avgRating,
-                average_rating: avgRating,
-                review_count: reviewCount
-              };
-            } catch (error) {
-              console.error('Error fetching reviews for product %s:', product.id, error);
-              return product; // Return original product if fetch fails
-            }
-          })
-        );
-        
-        // Set products with ratings
-        setBakeryProducts(enhancedProducts);
-      } catch (err) {
-        if (!cancelled) {
-          console.error('Error fetching bakery data:', err);
-          setError('Failed to load bakery information');
-        }
-      } finally {
-        if (!cancelled) setLoading(false);
-      }
-    };
-
-    fetchBakeryData();
-    return () => { cancelled = true; };
-  }, [bakeryName]);
-
-  // Get top rated products (already sorted by rating)
-  const getTopRatedProducts = useCallback(() => {
-    if (!bakeryProducts || bakeryProducts.length === 0) {
-      return [];
-    }
-
-    return bakeryProducts
-      .toSorted((a, b) => {
-        const ratingA = a.rating || a.average_rating || 0;
-        const ratingB = b.rating || b.average_rating || 0;
-        return ratingB - ratingA;
+        setLoaded({
+          id,
+          status: 'ready',
+          reviews: reviews.map((r) => new BakeryReview(r)),
+          subScores: subScoresOf(stats),
+          summary: ReviewSummary.fromApiResponse(summary),
+        });
       })
-      .slice(0, 5);
-  }, [bakeryProducts]);
+      .catch(() => {
+        const failed = { id, status: 'error' };
+        if (!cancelled) setLoaded((old) => (old.id === id ? keepReady(failed)(old) : failed));
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [id, attempt, version]);
 
-  const formatDate = useCallback((dateString) => {
-    if (!dateString) return '';
-    return new Date(dateString).toLocaleDateString('en-US', {
-      year: 'numeric', month: 'long', day: 'numeric'
-    });
-  }, []);
+  // Results of the previous bakery never show on the next one
+  const details = loaded.id === id ? loaded : { status: 'loading' };
+  const reviews = details.reviews ?? [];
+  const count = shown.id === id ? shown.count : FIRST_REVIEWS;
 
-  // Title, description and JSON-LD for this page (see src/seo). The rating
-  // comes from /stats, which is what the page itself shows.
   const pageMeta = useMemo(() => {
-    if (!bakery) return null;
-    return bakeryMeta(
-      {
-        ...bakery,
-        averageRating: bakeryStats?.average_rating,
-        reviewCount: bakeryStats?.review_count,
-      },
-      bakeryProducts
-    );
-  }, [bakery, bakeryStats, bakeryProducts]);
+    if (status !== 'ready') return null;
+    return bakery ? bakeryMeta(bakery, products) : NOT_FOUND_META;
+  }, [status, bakery, products]);
+
+  const area = neighbourhoodOf(bakery?.zipCode);
+  const website = httpUrl(bakery?.websiteUrl);
 
   return {
-    bakery,
+    status: status === 'ready' && !bakery ? 'missing' : status,
+    retry,
     pageMeta,
-    bakeryProducts,
-    bakeryReviews,
-    bakeryStats,
-    reviewSummary,
-    loading,
-    error,
-    activeTab,
-    setActiveTab,
-    getTopRatedProducts,
-    formatDate
+    bakery,
+    products,
+    area: area.slug ? { name: area.short, path: neighbourhoodPath(area) } : null,
+    website: website && { url: website, label: new URL(website).hostname.replace(/^www\./, '') },
+    map: bakery && mapUrl(bakery),
+    reviewStatus: details.status,
+    retryReviews: () => {
+      setLoaded({ id: null });
+      setAttempt((n) => n + 1);
+    },
+    reviews: reviews.slice(0, count),
+    moreReviews: Math.min(MORE_REVIEWS, Math.max(0, reviews.length - count)),
+    showMoreReviews: () => setShown({ id, count: count + MORE_REVIEWS }),
+    subScores: details.subScores ?? [],
+    summary: details.summary,
+    formatDate,
   };
 };

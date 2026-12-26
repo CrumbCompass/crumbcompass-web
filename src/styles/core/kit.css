@@ -1,0 +1,117 @@
+/* Shared building blocks. Views use these before writing their own CSS.
+
+   PageHead    title on the pastry's colour, big cut-out    components/PageHead.jsx
+   .price-tag  white tag for a score on a colour            [data-pastry]  the colours (variables.css)
+   Score       a score out of 10, or "Not rated yet"        components/Score.jsx
+   .row-list   ruled ranking list                           .chips  filter buttons
+   .tabs       tab bar                                      .panel  bordered block
+   .empty      nothing here yet                             .skeleton  loading rows */
+
+/* Page head */
+.page-head { background: var(--band); color: var(--on-band); overflow: clip; }
+.page-head .wrap { position: relative; padding-block: clamp(1.75rem, 3.4vw, 3rem) clamp(1.5rem, 3vw, 2.5rem); }
+.page-head h1 { color: var(--on-band); max-width: 15ch; }
+.page-head p { margin-top: 1rem; max-width: 44ch; font-size: 1.15rem; color: var(--on-band-soft); }
+.page-head a { color: var(--on-band); }
+.page-head a.btn:not(.btn-secondary) { color: var(--on-action); }
+.page-head-body { position: relative; z-index: 1; }
+.page-head-back { display: inline-flex; align-items: center; min-height: 44px; margin-block: -0.6rem 0.5rem; font-weight: 600; }
+.page-head:is([data-pastry], [data-loading]) .wrap { display: grid; align-content: center; min-height: clamp(340px, 31vw, 460px); }
+.page-head[data-pastry] .page-head-body { padding-right: 44%; }
+.page-head .wrap > img { position: absolute; right: calc(var(--gutter) + 1vw); top: 50%; translate: 0 -50%; width: clamp(300px, 39vw, 560px); height: clamp(300px, 39vw, 560px); object-fit: contain; rotate: -6deg; filter: drop-shadow(0 26px 18px rgb(42 18 12 / 0.3)); animation: put-down 0.3s var(--ease-out); }
+/* A shop photo fills the right side to the edge of the screen */
+.page-head[data-pastry="shop"] .wrap { min-height: clamp(260px, 24vw, 340px); }
+.page-head .wrap > .page-head-photo { inset: 0 calc((100% - 100vw) / 2) auto auto; translate: none; rotate: none; width: 44vw; height: 100%; object-fit: cover; filter: none; animation: none; }
+.page-head-star { position: absolute; right: calc(var(--gutter) + 5vw); top: 50%; translate: 0 -50%; font-size: clamp(9rem, 17vw, 15rem); line-height: 0; color: var(--on-band); }
+/* The score is the price tag */
+.page-head .score:not(.score--none), .price-tag, .counter-tag { background: #FFFFFF; color: var(--cocoa); border-radius: 12px; }
+.page-head .score:not(.score--none) { padding: 0.16em 0.28em 0.2em; color: var(--raspberry); }
+.page-head[data-pastry] .score--none { display: inline-block; padding: 0.5rem 0.8rem; border-radius: 12px; background: #FFFFFF; color: var(--cocoa); font-size: 1.25rem; }
+.page-head:not([data-pastry]) .score:not(.score--none) { padding: 0; background: none; color: var(--link); }
+.price-tag { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 0.1rem 0.6rem; padding: 0.6rem 0.9rem 0.65rem; }
+.on-band :is(.price-tag, .counter-tag) .score { color: var(--raspberry); }
+.on-band :is(.price-tag, .counter-tag) .score--none { color: #6B4A40; }
+@media (max-width: 760px) {
+  .page-head h1 { font-size: clamp(1.75rem, 8.6vw, 2.6rem); }
+  .page-head[data-pastry] .wrap { min-height: 0; padding-top: 0.5rem; }
+  .page-head[data-loading] .wrap { min-height: 26rem; align-content: end; }
+  .page-head[data-pastry] .page-head-body { padding-right: 0; }
+  .page-head .wrap > img { position: static; order: -1; justify-self: end; translate: none; width: 160px; height: 145px; margin: 0 -1.25rem 0.5rem 0; }
+  .page-head .wrap > .page-head-photo { justify-self: stretch; width: auto; min-width: calc(100% + 2 * var(--gutter)); height: 150px; margin: -0.5rem calc(-1 * var(--gutter)) 1.25rem; }
+  .page-head-star { position: static; order: -1; justify-self: end; translate: none; margin: 0.75rem 0 0.5rem; font-size: 6rem; }
+}
+
+/* Score */
+.score { font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 2.1rem; line-height: 1; letter-spacing: -0.02em; color: var(--link); white-space: nowrap; }
+.score--lg { font-size: clamp(3.25rem, 6vw, 5rem); }
+.score--none { font-family: var(--font-body); font-size: 0.95rem; font-weight: 600; line-height: 1.2; color: var(--muted); white-space: normal; }
+.on-band .score { color: var(--band-accent); }
+.on-band .score--none { color: var(--on-band-soft); }
+
+/* Ruled list: score or rank, then name and facts, then an optional picture */
+.row-list { list-style: none; }
+.row-list > li + li { border-top: 1.5px solid var(--line); }
+/* Picture, name, and the score at the end like a price */
+.row { display: flex; gap: 1.25rem; align-items: center; min-height: 104px; margin-inline: -1rem; padding: 1rem; border-radius: var(--border-radius); color: inherit; text-decoration: none; transition: background-color 0.15s; }
+.row > div { flex: 1; min-width: 0; }
+.row > :is(img, .art-star) { order: -1; }
+.row .score { order: 1; }
+.row .score--none { max-width: 5.5rem; text-align: right; }
+.row h2, .row h3 { font-family: var(--font-display); font-size: 1.55rem; font-weight: 400; line-height: 1.15; letter-spacing: -0.015em; overflow-wrap: anywhere; }
+.row p { margin-top: 0.15rem; }
+.row p { color: var(--muted); }
+/* Under the pointer a row turns butter yellow, in both themes */
+@media (hover: hover) and (pointer: fine) {
+  a:is(.row, .rank-row):hover { --muted: #5A3A30; --link: var(--cocoa); --ink: var(--cocoa); background: var(--butter); color: var(--cocoa); }
+  a:is(.row, .rank-row):hover :is(h2, h3) { color: var(--cocoa); }
+}
+.row img { width: 84px; height: 84px; object-fit: contain; transition: rotate 0.25s var(--ease-out); }
+a.row:hover img { rotate: 10deg; }
+.row-list--two { display: grid; grid-template-columns: 1fr 1fr; column-gap: clamp(2rem, 5vw, 4.5rem); }
+.row-list--two > li:last-child { border-bottom: 0; }
+@media (max-width: 760px) {
+  .row { gap: 0.9rem; margin-inline: -0.75rem; padding: 0.9rem 0.75rem; }
+  .row h2, .row h3 { font-size: 1.2rem; }
+  .row .score { font-size: 1.75rem; }
+  .row .score--none { font-size: 0.9rem; }
+  .row img { width: 60px; height: 60px; }
+  .row .art-star { width: 60px !important; height: 60px !important; } /* the size is inline */
+  .row-list--two { grid-template-columns: 1fr; }
+}
+
+/* Chips: single-choice filters. Use aria-pressed. */
+.chips { display: flex; flex-wrap: wrap; gap: 0.5rem; list-style: none; }
+.chip { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; padding: 0.45rem 1.05rem; border: 1.5px solid var(--action-border); border-radius: var(--radius-pill); background: transparent; color: var(--ink); font-weight: 600; text-decoration: none; cursor: pointer; transition: var(--transition), scale 0.15s ease-out; }
+.chip:hover { border-color: var(--link); background: var(--action-tint); }
+.chip:active { scale: 0.97; }
+.chip[aria-pressed="true"], .chip[aria-current] { background: var(--action); border-color: var(--action); color: var(--on-action); }
+
+/* Tabs. Use role="tab" and aria-selected. */
+.tabs { display: flex; gap: 1.75rem; border-bottom: 2px solid var(--line); overflow-x: auto; scrollbar-width: none; }
+.tabs button { flex: none; min-height: 48px; padding: 0.5rem 0; margin-bottom: -2px; border: 0; border-bottom: 4px solid transparent; background: none; color: var(--muted); font-weight: 700; cursor: pointer; }
+.tabs button:hover { color: var(--ink); }
+.tabs button[aria-selected="true"] { color: var(--ink); border-color: var(--link); }
+
+.panel { background: var(--panel); border: 1.5px solid var(--line); border-radius: var(--border-radius); padding: clamp(1.25rem, 2.5vw, 2rem); }
+
+.empty { padding: clamp(2rem, 5vw, 3.5rem) 0; max-width: 34rem; }
+.empty h2, .empty h3 { font-family: var(--font-display); font-weight: 400; font-size: 1.75rem; letter-spacing: -0.015em; }
+.empty p { margin: 0.6rem 0 1.4rem; color: var(--muted); }
+
+.skeleton { border-radius: 8px; background: linear-gradient(90deg, var(--tint) 30%, color-mix(in oklab, var(--tint), var(--panel) 60%) 50%, var(--tint) 70%) 0 / 200% 100%; animation: shimmer 1.4s linear infinite; }
+.loading-container { display: grid; place-items: center; gap: 1rem; min-height: 60dvh; color: var(--muted); }
+.loading-spinner { width: 44px; aspect-ratio: 1; border-radius: 50%; border: 4px dashed var(--link); animation: spin 2.4s linear infinite; }
+@keyframes spin { to { rotate: 1turn; } }
+
+.credit { padding: 1.1rem 0; }
+.credit h2 { font-family: var(--font-body); font-size: 1.25rem; font-weight: 700; letter-spacing: -0.01em; }
+
+/* Reviews: <ul class="row-list"> of components/ReviewItem.jsx */
+.review-item { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.25rem 1.25rem; padding: 1.4rem 0; }
+.review-item h3 { font-family: var(--font-body); font-size: 1.2rem; font-weight: 700; letter-spacing: -0.01em; }
+.review-item-text { max-width: 65ch; overflow-wrap: anywhere; }
+.review-item-meta { margin-top: 0.4rem; color: var(--muted); font-size: 0.97rem; }
+.review-item dl { display: flex; flex-wrap: wrap; gap: 0.2rem 1.25rem; margin-top: 0.5rem; color: var(--muted); font-size: 0.97rem; }
+.review-item dl div { display: flex; gap: 0.4rem; }
+.review-item dd { color: var(--ink); font-weight: 700; }
+@media (max-width: 760px) { .review-item { grid-template-columns: 4.5rem minmax(0, 1fr); gap: 0.25rem 0.9rem; } }

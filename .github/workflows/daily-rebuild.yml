@@ -1,0 +1,69 @@
+name: Daily rebuild
+
+# Rebuilds the sites once a day from the commit that is already live, so the
+# prerendered pages (ratings, AggregateRating JSON-LD, sitemap.xml) follow the API.
+# No new code goes out.
+#
+#   staging     the last commit on main that passed CI (deploy-staging.yml)
+#   production  the tip of the production branch (deploy-production.yml)
+#
+# Each job first asks the API for its bakeries. The prerender skips the bakery pages
+# when the API doesn't answer and the build still passes, so a rebuild at a bad
+# moment would replace good pages with none. No bakeries: the job fails, nothing is
+# deployed, and the site keeps yesterday's pages.
+#
+# Production is on only while the repository variable DAILY_REBUILD_PRODUCTION is
+# "on". Set it to anything else after an Instant Rollback, or the next run deploys
+# the production branch again.
+#
+# It starts the deploy workflows instead of deploying itself: a scheduled run belongs
+# to main, and the "production" Environment only accepts runs of the production branch.
+#
+# 02:55 UTC is just after the backend's daily AI job (ai-jobs.yml, 02:47) has woken
+# the free Render instances. GitHub often starts scheduled runs late; then this costs
+# one extra wake-up (15 minutes) per backend.
+# shortcut: a failed deploy shows only in the Actions tab, add an ntfy alert if stale
+# pages go unnoticed.
+
+on:
+  schedule:
+    - cron: "55 2 * * *"
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  staging:
+    name: rebuild staging
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write # start the deploy workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: the API has bakeries
+        run: |
+          curl -fsS --retry 5 --retry-delay 15 --retry-all-errors --max-time 90 \
+            https://crumbcompass-api-staging.onrender.com/api/v1/bakeries -o bakeries.json
+          jq -e 'type == "array" and length > 0' bakeries.json
+      - run: gh workflow run deploy-staging.yml --ref main
+
+  production:
+    name: rebuild production
+    if: vars.DAILY_REBUILD_PRODUCTION == 'on'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      actions: write # start the deploy workflow
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: the API has bakeries
+        run: |
+          curl -fsS --retry 5 --retry-delay 15 --retry-all-errors --max-time 90 \
+            https://crumbcompass.dk/api/v1/bakeries -o bakeries.json
+          jq -e 'type == "array" and length > 0' bakeries.json
+      - run: gh workflow run deploy-production.yml --ref production -f ref=production

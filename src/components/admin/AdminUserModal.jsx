@@ -55,7 +55,7 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
     }
 
     setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
+    return Object.keys(newErrors)[0];
   };
 
   const handleChange = (e) => {
@@ -68,7 +68,11 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!validateForm()) return;
+    const firstWrong = validateForm();
+    if (firstWrong) {
+      e.currentTarget.elements[firstWrong].focus();
+      return;
+    }
 
     const userData = {
       username: formData.username.trim(),
@@ -181,8 +185,8 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       </div>
 
       {!isEditing && (
-        <div className="form-group checkbox-group">
-          <label htmlFor="isAdmin" className="checkbox-label">
+        <div className="form-group">
+          <label htmlFor="isAdmin" className="admin-check">
             <input
               type="checkbox"
               id="isAdmin"
@@ -197,15 +201,15 @@ const UserForm = ({ existingUser = null, onSave, onCancel }) => {
       )}
 
       {errors.form && (
-        <div className="error-text form-error" role="alert">{errors.form}</div>
+        <div className="error-message" role="alert">{errors.form}</div>
       )}
 
       <div className="form-actions">
+        <Button type="submit" variant="primary" disabled={isSubmitting}>
+          {isSubmitting ? "Saving…" : isEditing ? "Save changes" : "Create user"}
+        </Button>
         <Button type="button" variant="secondary" onClick={onCancel} disabled={isSubmitting}>
           Cancel
-        </Button>
-        <Button type="submit" variant="primary" disabled={isSubmitting}>
-          {isSubmitting ? "Saving..." : isEditing ? "Save changes" : "Create user"}
         </Button>
       </div>
     </form>

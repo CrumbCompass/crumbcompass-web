@@ -1,107 +1,22 @@
-/* Auth Layout & Forms (Morning Light) */
-.auth-error {
-  margin: 1rem 0;
-  padding: 0.6rem 0.8rem;
-  background-color: var(--error-tint);
-  border: 1px solid var(--error-border);
-  border-radius: var(--border-radius);
-  color: var(--error);
-  font-size: 0.875rem;
-  text-align: center;
+/* Log in, sign up and the password pages (components/AuthPage.jsx) */
+.auth { display: grid; grid-template-columns: 30rem minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3rem, 6vw, 5rem); }
+.auth h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 4.2vw, 3.4rem); }
+.auth-intro { margin: -0.5rem 0 1.5rem; font-size: 1.15rem; }
+.auth-notice { padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; border-radius: 10px; background: var(--tint); color: var(--ink); font-weight: 600; }
+.auth-picture { display: grid; place-items: center; min-height: 460px; border-radius: var(--border-radius); overflow: clip; background: var(--band); }
+.auth-picture img { width: min(80%, 400px); height: auto; rotate: 14deg; }
+@media (max-width: 900px) {
+  .auth { grid-template-columns: minmax(0, 1fr); }
+  .auth-picture { display: none; }
 }
+.auth-submit { width: 100%; }
+.auth-links { margin-top: 1rem; }
+.auth-links + .auth-links { margin-top: 0; }
+.auth-links a { display: inline-flex; align-items: center; min-height: 44px; }
+.auth-note { margin-bottom: 1.25rem; color: var(--muted); font-size: 0.95rem; }
 
-.login-form {
-  display: flex;
-  flex-direction: column;
-  gap: 1.15rem;
-  width: 100%;
-  max-width: 350px;
-  margin: 0 auto;
-}
-
-.login-form .form-group {
-  display: flex;
-  flex-direction: column;
-}
-
-.login-form .form-group label {
-  display: block;
-  margin-bottom: 0.45rem;
-  font-family: var(--font-body);
-  font-weight: 500;
-  font-size: 0.85rem;
-  color: var(--text-theme);
-}
-
-.login-form .form-group input {
-  width: 100%;
-  padding: 0.75rem 0.85rem;
-  font-family: var(--font-body);
-  font-size: 1rem;
-  color: var(--text-theme);
-  background-color: var(--secondary-light);
-  border: 1px solid var(--line);
-  border-radius: var(--border-radius);
-  transition: border-color 0.18s ease, box-shadow 0.18s ease;
-}
-
-.login-form .form-group input::placeholder {
-  color: var(--text-muted);
-  opacity: 0.7;
-}
-
-.login-form .form-group input:focus {
-  outline: 2px solid var(--crust);
-  outline-offset: 1px;
-  border-color: var(--saffron);
-  box-shadow: var(--focus-halo);
-}
-
-.login-form .form-group input:disabled {
-  background-color: var(--background-like);
-  cursor: not-allowed;
-  opacity: 0.7;
-}
-
-.help-text {
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  margin-top: 4px;
-}
-
-.auth-links {
-  margin: 0.25rem 0 0;
-  text-align: center;
-  font-size: 0.875rem;
-}
-
-/* Reset password page: hint above the input, "Show password" toggle below it */
-.login-form .field-hint {
-  margin-bottom: 0.45rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-}
-
-.login-form .form-group label.show-password {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-  margin: 0.5rem 0 0;
-  font-weight: 400;
-  cursor: pointer;
-}
-
-.login-form .form-group .show-password input {
-  width: auto;
-  padding: 0;
-  accent-color: var(--saffron);
-}
-
-/* Password rules list above a new-password field (sign-up, reset, admin create) */
-.password-rules {
-  margin: 0 0 0.45rem;
-  padding-left: 1.2rem;
-  font-size: 0.8rem;
-  color: var(--text-muted);
-  text-align: left;
-}
+.password-field { position: relative; }
+.password-field input { padding-right: 5rem; }
+.password-field button { position: absolute; inset: 3px 3px 3px auto; min-width: 68px; border: 0; border-radius: 8px; background: none; color: var(--link); font-weight: 700; cursor: pointer; }
+.password-field button:hover { background: var(--action-tint); }
+.password-rules { margin: 0 0 0.6rem 1.1rem; color: var(--muted); font-size: 0.95rem; }

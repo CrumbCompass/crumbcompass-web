@@ -1,414 +1,80 @@
-/* ============================================================= */
-/* Morning Light homepage (final-morning-light.html) */
-/* ============================================================= */
+/* First view: one sentence, then the counter */
+.home-head { display: grid; grid-template-columns: minmax(0, 1fr) 21rem; gap: 1rem 2.5rem; align-items: end; padding-block: clamp(0.5rem, 1.8vw, 1.5rem) clamp(1.25rem, 2.2vw, 1.9rem); }
+.home-head h1 { font-size: clamp(2.4rem, 5.9vw, 5.6rem); line-height: 1; letter-spacing: -0.035em; }
+.home-head p { padding-bottom: 0.4rem; font-size: 1.15rem; }
 
-/* ---------------------- */
-/* Hero with golden light-wash */
-/* ---------------------- */
-.cc-hero {
-  position: relative;
-  overflow: hidden;
-  border-radius: 22px;
-  margin: 1.5rem 0 2.75rem;
-  padding: clamp(2.75rem, 6vw, 4.75rem) clamp(1.25rem, 5vw, 3.5rem);
-  /* Real golden-morning bakery photo under a soft wheat veil so the char text stays readable */
-  background:
-    radial-gradient(ellipse 74% 88% at 50% 42%, color-mix(in oklab, var(--glow) 82%, transparent) 0%, color-mix(in oklab, var(--glow) 42%, transparent) 55%, color-mix(in oklab, var(--glow) 8%, transparent) 78%, transparent 100%),
-    linear-gradient(180deg, color-mix(in oklab, var(--wheat) 35%, transparent) 0%, transparent 30%, transparent 72%, color-mix(in oklab, var(--wheat) 55%, transparent) 100%),
-    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
-    linear-gradient(155deg, var(--glow) 0%, var(--wheat) 42%, var(--hero-end) 100%);
+/* components/PastryCounter.jsx: six trays, one open */
+.counter { display: flex; height: clamp(480px, calc(100svh - 312px), 700px); }
+.counter-tray { position: relative; flex: 1 1 0; min-width: 0; overflow: clip; background: var(--band); color: var(--on-band); transition: flex-grow 0.38s var(--ease-out); }
+.counter-tray[data-open] { flex-grow: 5.2; }
+.counter-tray > img { position: absolute; left: 50%; top: 50%; width: 540px; max-width: none; height: 540px; object-fit: contain; translate: -50% -50%; filter: drop-shadow(0 26px 18px rgb(42 18 12 / 0.3)); transition: left 0.38s var(--ease-out), rotate 0.38s var(--ease-out); }
+.counter-tray[data-open] > img { left: 70%; rotate: -6deg; }
+.counter-in { position: absolute; z-index: 1; inset: 1.9rem auto 1.9rem max(var(--gutter), 2rem); display: flex; flex-direction: column; width: min(22.5rem, calc(100% - 4rem)); }
+.counter-tray + .counter-tray .counter-in { left: 2rem; }
+.counter-tray h2 { color: var(--on-band); font-size: clamp(2.1rem, 3.7vw, 3.4rem); }
+.counter-tray button[aria-expanded] { border: 0; padding: 0; background: none; color: inherit; text-align: left; letter-spacing: inherit; line-height: inherit; cursor: pointer; }
+/* Closed: the whole tray is the button, its name runs up the side */
+.counter-tray:not([data-open]) .counter-in { inset: 0; width: auto; }
+.counter-tray:not([data-open]) h2 { height: 100%; font-size: 1.35rem; line-height: 1; letter-spacing: -0.01em; }
+.counter-tray:not([data-open]) button { display: flex; align-items: center; width: 100%; height: 100%; padding: 1.1rem; writing-mode: vertical-rl; rotate: 180deg; white-space: nowrap; }
+.counter-tray:not([data-open]) button span { padding: 0.75rem 0.3rem 0.75rem 0.5rem; border-radius: 8px; background: var(--band); }
+.counter-tray:not([data-open]) button:focus-visible { outline-offset: -6px; }
+.counter-more { display: flex; flex: 1; flex-direction: column; animation: fadeIn 0.24s 0.1s ease-out backwards; }
+.counter-more[hidden] { display: none; }
+.counter-more > p { margin-top: 0.75rem; max-width: 24ch; font-size: 1.15rem; }
+.counter-tag { margin-top: auto; padding: 0.6rem 1.15rem 0.5rem; }
+.counter-tag ol { list-style: none; }
+.counter-tag li a { display: grid; grid-template-columns: 5rem minmax(0, 1fr) auto; gap: 0.6rem; align-items: center; min-height: 48px; color: var(--cocoa); text-decoration: none; }
+.counter-tag li a:hover strong { text-decoration: underline; text-underline-offset: 0.25em; }
+.counter-tag li + li { border-top: 1px solid rgb(42 18 12 / 0.16); }
+.counter-tag li:first-child a { min-height: 64px; }
+.counter-tag .score { font-size: 1.35rem; }
+.counter-tag li:first-child .score { font-size: 2.4rem; }
+.counter-tag li + li .score { color: var(--cocoa); }
+.counter-tag strong { line-height: 1.2; }
+.counter-tag li span:last-child { font-size: 0.95rem; }
+.counter-all { display: inline-flex; align-items: center; min-height: 44px; color: var(--cocoa); font-weight: 600; }
+.counter-tag > p { margin-block: 0.5rem 0.9rem; }
+.counter-tag .btn { margin-bottom: 0.6rem; background: var(--cocoa); color: #FFFFFF; }
+.counter-tag .btn:hover { background: var(--raspberry); }
+.counter-tag .skeleton { height: 40px; margin-block: 0.6rem; }
+
+/* Bakeries */
+.home-shops { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2.5rem, 5vw, 5rem); align-items: start; }
+.home-shops h2 { margin-bottom: 1.75rem; font-size: clamp(2rem, 4vw, 3.6rem); }
+.home-shops > div > img { width: 100%; margin-top: 1.75rem; aspect-ratio: 1; max-height: 640px; object-fit: cover; border-radius: var(--border-radius); }
+.home-all { margin-top: 1.5rem; }
+@media (min-width: 901px) {
+  .home-shops .row h3 { font-size: clamp(1.3rem, 2.3vw, 2rem); }
+  .home-shops .row .score:not(.score--none) { font-size: clamp(1.75rem, 3vw, 2.75rem); }
 }
 
-/* Dark theme: an espresso veil over the photo so the light text stays readable */
-:root[data-theme="dark"] .cc-hero {
-  background:
-    radial-gradient(ellipse 74% 88% at 50% 42%, color-mix(in oklab, var(--wheat) 86%, transparent) 0%, color-mix(in oklab, var(--wheat) 62%, transparent) 55%, color-mix(in oklab, var(--wheat) 30%, transparent) 78%, color-mix(in oklab, var(--wheat) 15%, transparent) 100%),
-    url('/src/assets/hero-morning.webp') center 62% / cover no-repeat,
-    var(--wheat);
-}
+/* Closing band */
+.home-rate { background: var(--band); color: var(--on-band); overflow: clip; }
+.home-rate .wrap { display: grid; grid-template-columns: 1.1fr 1fr; gap: 2rem; align-items: center; }
+.home-rate .wrap > div { padding-block: clamp(3.5rem, 7vw, 6rem); }
+.home-rate h2 { color: var(--on-band); font-size: clamp(2rem, 4.4vw, 4rem); }
+.home-rate p { margin: 1.1rem 0 1.75rem; max-width: 36ch; font-size: 1.2rem; }
+.home-rate img { justify-self: end; width: min(44vw, 620px); max-width: none; margin-block: -2.5rem -7rem; rotate: 14deg; }
 
-.cc-hero::before {
-  content: '';
-  position: absolute;
-  inset: 0;
-  pointer-events: none;
-  background-image:
-    radial-gradient(ellipse 2px 1px at 11% 29%, color-mix(in oklab, var(--crust) 22%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1px 2px at 28% 63%, color-mix(in oklab, var(--crust) 17%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 46% 17%, color-mix(in oklab, var(--crust) 12%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1.5px 2px at 62% 75%, color-mix(in oklab, var(--crust) 20%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 78% 37%, color-mix(in oklab, var(--crust) 15%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1px 1.5px at 89% 57%, color-mix(in oklab, var(--crust) 18%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 2px 1px at 36% 84%, color-mix(in oklab, var(--crust) 13%, transparent) 0%, transparent 100%),
-    radial-gradient(ellipse 1.5px 1px at 17% 72%, color-mix(in oklab, var(--crust) 14%, transparent) 0%, transparent 100%);
+@media (max-width: 900px) {
+  .home-head { grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+  .counter { flex-direction: column; height: auto; }
+  .counter-tray, .counter-tray[data-open] { flex: none; height: 74px; scroll-margin-bottom: 12px; transition: height 0.38s var(--ease-out); }
+  .counter-tray[data-open] { height: 480px; }
+  .counter-tray > img { left: 82%; width: 230px; height: 230px; }
+  .counter-tray[data-open] > img { left: 60%; top: 43%; width: 330px; height: 330px; }
+  .counter-in, .counter-tray + .counter-tray .counter-in { inset: 1.1rem var(--gutter) 1.1rem; width: auto; }
+  .counter-tray:not([data-open]) .counter-in, .counter-tray + .counter-tray:not([data-open]) .counter-in { inset: 0; }
+  .counter-tray:not([data-open]) h2 { font-size: 1.25rem; }
+  .counter-tray:not([data-open]) button { align-items: center; padding: 0 var(--gutter); writing-mode: horizontal-tb; rotate: none; }
+  .counter-tray:not([data-open]) button span { padding: 0; background: none; }
+  .counter-more > p { display: none; }
+  .home-shops { grid-template-columns: minmax(0, 1fr); }
+  .home-shops > div > img { aspect-ratio: 4 / 3; }
 }
-
-.cc-hero-in {
-  position: relative;
-  z-index: 1;
-  max-width: 660px;
-  margin: 0 auto 1.9rem;
-  text-align: center;
-}
-
-.cc-eyebrow {
-  font-size: 0.73rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 0.7rem;
-}
-
-.cc-hero h1 {
-  font-family: var(--font-display);
-  font-size: clamp(2.4rem, 5vw, 3.9rem);
-  font-weight: 700;
-  line-height: 1.08;
-  letter-spacing: -0.025em;
-  color: var(--char);
-  margin-bottom: 0.9rem;
-}
-
-.cc-hero h1 em {
-  font-style: italic;
-  color: var(--crust);
-}
-
-.cc-hero-sub {
-  font-size: 1.05rem;
-  color: var(--olive);
-  max-width: 500px;
-  margin: 0 auto;
-}
-
-/* ---------------------- */
-/* Section header pattern */
-/* ---------------------- */
-.cc-sec-hd {
-  display: flex;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 1rem;
-  margin-bottom: 1.7rem;
-  flex-wrap: wrap;
-}
-
-.cc-sec-lbl {
-  font-size: 0.72rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: var(--olive);
-  margin-bottom: 0.4rem;
-}
-
-.cc-results h2,
-.cc-sec-hd h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.55rem, 2.6vw, 2rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--char);
-}
-
-.cc-results {
-  margin: 0 auto 3rem;
-}
-
-.cc-results-count {
-  color: var(--olive);
-  font-size: 0.92rem;
-  margin-top: 0.35rem;
-}
-
-/* ---------------------- */
-/* Promotional band */
-/* ---------------------- */
-.cc-promo {
-  background:
-    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, color-mix(in oklab, var(--glow) 82%, transparent) 58%, color-mix(in oklab, var(--glow) 12%, transparent) 82%, transparent 100%),
-    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
-    var(--glow);
-  border: 1px solid var(--line);
-  border-radius: 18px;
-  box-shadow: var(--shadow);
-  margin: 0 auto 2.75rem;
-  overflow: hidden;
-}
-
-/* Dark theme: fade into the dark glow instead of the light one */
-:root[data-theme="dark"] .cc-promo {
-  background:
-    linear-gradient(88deg, var(--glow) 0%, var(--glow) 46%, color-mix(in oklab, var(--glow) 82%, transparent) 58%, color-mix(in oklab, var(--glow) 12%, transparent) 82%, transparent 100%),
-    url('/src/assets/flatlay.webp') right center / auto 100% no-repeat,
-    var(--glow);
-}
-
-.cc-promo-in {
-  padding: clamp(1.75rem, 4vw, 2.6rem);
-  max-width: 62%;
-}
-
-@media (max-width: 768px) {
-  .cc-promo {
-    background:
-      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, color-mix(in oklab, var(--glow) 35%, transparent) 100%),
-      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
-      var(--glow);
-  }
-  :root[data-theme="dark"] .cc-promo {
-    background:
-      linear-gradient(180deg, var(--glow) 0%, var(--glow) 55%, color-mix(in oklab, var(--glow) 35%, transparent) 100%),
-      url('/src/assets/flatlay.webp') center bottom / cover no-repeat,
-      var(--glow);
-  }
-  .cc-promo-in {
-    max-width: 100%;
-  }
-}
-
-.cc-promo-in h2 {
-  font-family: var(--font-display);
-  font-size: clamp(1.6rem, 2.6vw, 2.1rem);
-  font-weight: 700;
-  letter-spacing: -0.02em;
-  color: var(--char);
-  margin-bottom: 0.6rem;
-}
-
-.cc-promo-txt {
-  color: var(--olive);
-  font-size: 1rem;
-  max-width: 520px;
-  margin-bottom: 1.5rem;
-}
-
-/* ---------------------- */
-/* Buttons */
-/* ---------------------- */
-.cc-btn {
-  display: inline-block;
-  background: var(--saffron);
-  color: var(--on-saffron);
-  border: none;
-  border-radius: var(--radius-pill);
-  padding: 0.7rem 1.7rem;
-  font-size: 0.9rem;
-  font-weight: 700;
-  transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
-}
-
-.cc-btn:hover {
-  background: var(--saffron-hover);
-  color: var(--on-saffron);
-  transform: translateY(-1px);
-}
-
-.cc-btn-outline {
-  display: inline-block;
-  background: transparent;
-  border: 1.5px solid var(--saffron);
-  color: var(--crust);
-  border-radius: var(--radius-pill);
-  padding: 0.62rem 1.55rem;
-  font-size: 0.9rem;
-  font-weight: 600;
-  transition: background 0.2s ease, color 0.2s ease;
-}
-
-.cc-btn-outline:hover {
-  background: var(--saffron);
-  color: var(--on-saffron);
-}
-
-.cc-reset {
-  background: var(--saffron-tint);
-  color: var(--crust);
-  border: 1px solid var(--line);
-  padding: 0.5rem 1.05rem;
-  border-radius: var(--radius-pill);
-  cursor: pointer;
-  font-size: 0.85rem;
-  font-weight: 600;
-  white-space: nowrap;
-  transition: background 0.2s ease, transform 0.15s ease;
-}
-
-.cc-reset:hover {
-  background: var(--saffron-glow);
-  transform: translateY(-1px);
-}
-
-/* ---------------------- */
-/* Bakery card grid */
-/* ---------------------- */
-.cc-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(255px, 1fr));
-  gap: 1.2rem;
-  margin-top: 0.5rem;
-}
-
-.cc-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border-radius: var(--border-radius);
-  overflow: hidden;
-  box-shadow: var(--shadow);
-  transition: transform 0.22s ease, box-shadow 0.22s ease;
-}
-
-.cc-card:hover {
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-hover);
-}
-
-.cc-card-tile {
-  position: relative;
-  height: 152px;
-  overflow: hidden;
-  background:
-    repeating-linear-gradient(52deg, transparent 0, transparent 4px, color-mix(in oklab, var(--crust) 5.5%, transparent) 4px, color-mix(in oklab, var(--crust) 5.5%, transparent) 5px),
-    linear-gradient(142deg, var(--saffron) 0%, color-mix(in oklab, var(--saffron), var(--crust)) 52%, var(--crust) 100%);
-}
-
-.cc-card-img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  display: block;
-}
-
-.cc-card-ph {
-  width: 100%;
-  height: 100%;
-  background-image: url('/src/assets/cardtile.webp');
-  background-size: cover;
-  background-position: center;
-}
-
-.cc-card-body {
-  padding: 0.92rem 1.05rem 1.05rem;
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-
-.cc-card-name {
-  font-family: var(--font-display);
-  font-size: 1.04rem;
-  font-weight: 700;
-  color: var(--char);
-  margin: 0 0 0.35rem;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-}
-
-.cc-card-desc {
-  font-size: 0.82rem;
-  color: var(--olive);
-  line-height: 1.5;
-  margin: 0 0 0.7rem;
-  flex: 1;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-}
-
-.cc-card-ft {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-top: auto;
-}
-
-.cc-sc {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.28rem;
-  background: var(--saffron-tint);
-  border-radius: 20px;
-  padding: 0.22rem 0.6rem;
-  font-size: 0.82rem;
-  font-weight: 700;
-  font-variant-numeric: tabular-nums;
-  color: var(--crust);
-}
-
-.cc-card-rev {
-  font-size: 0.73rem;
-  color: var(--olive);
-}
-
-/* ---------------------- */
-/* View all button row */
-/* ---------------------- */
-.cc-view-all {
-  display: flex;
-  justify-content: center;
-  margin-top: 2.5rem;
-}
-
-/* ---------------------- */
-/* Loading + empty states */
-/* ---------------------- */
-.loading-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  padding: 3rem 1rem;
-  color: var(--olive);
-}
-
-.loading-spinner {
-  border: 4px solid var(--saffron-tint);
-  border-radius: 50%;
-  border-top: 4px solid var(--saffron);
-  width: 40px;
-  height: 40px;
-  animation: spin 1s linear infinite;
-  margin-bottom: 1rem;
-}
-
-.no-bakeries-message {
-  padding: 2rem 1rem;
-  text-align: center;
-  color: var(--olive);
-}
-
-@keyframes spin {
-  0% { transform: rotate(0deg); }
-  100% { transform: rotate(360deg); }
-}
-
-/* ---------------------- */
-/* Responsive */
-/* ---------------------- */
-@media (max-width: 600px) {
-  .cc-grid {
-    grid-template-columns: 1fr;
-  }
-  .cc-hero-in {
-    text-align: left;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .cc-card,
-  .cc-btn,
-  .cc-btn-outline,
-  .cc-reset {
-    transition-duration: 0.01ms;
-  }
-  .loading-spinner {
-    animation-duration: 0.01ms;
-  }
+@media (max-width: 760px) {
+  .home-rate .wrap { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .home-rate .wrap > div { padding-bottom: 0.5rem; }
+  .home-rate img { width: 340px; margin: 0 -2rem -6rem 0; }
 }

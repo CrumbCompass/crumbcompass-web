@@ -74,13 +74,15 @@ export const NotificationProvider = ({ children }) => {
   return (
     <NotificationContext.Provider value={value}>
       {children}
-      <Notification
-        message={notification.message}
-        type={notification.type}
-        isVisible={notification.isVisible}
-        duration={notification.duration}
-        onClose={hideNotification}
-      />
+      <div role="status">
+        <Notification
+          message={notification.message}
+          type={notification.type}
+          isVisible={notification.isVisible}
+          duration={notification.duration}
+          onClose={hideNotification}
+        />
+      </div>
     </NotificationContext.Provider>
   );
 };

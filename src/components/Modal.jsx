@@ -1,5 +1,7 @@
 import { useEffect, useId, useRef } from 'react';
+import { createPortal } from 'react-dom';
 import PropTypes from 'prop-types';
+import { X } from 'lucide-react';
 
 // Modal built on the native <dialog> element, opened with showModal().
 // The browser provides what used to be hand-written here: focus moves into the
@@ -28,7 +30,8 @@ const Modal = ({ isOpen, onClose, title, children }) => {
     if (e.target === dialogRef.current) onClose();
   };
 
-  return (
+  // Rendered on <body> so the colours of the opener's section don't leak in
+  return createPortal(
     <dialog
       ref={dialogRef}
       className="modal"
@@ -41,13 +44,14 @@ const Modal = ({ isOpen, onClose, title, children }) => {
           <div className="modal-header">
             {title && <h2 id={titleId} className="modal-title">{title}</h2>}
             <button type="button" className="modal-close" onClick={onClose} aria-label="Close">
-              &times;
+              <X size={24} aria-hidden="true" />
             </button>
           </div>
           <div className="modal-body">{children}</div>
         </div>
       )}
-    </dialog>
+    </dialog>,
+    document.body
   );
 };
 

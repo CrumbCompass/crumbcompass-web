@@ -15,36 +15,14 @@ import {
   productPath,
   ratingOf,
 } from './meta.js';
+import { NEIGHBOURHOODS, OTHER_AREA, neighbourhoodOf, neighbourhoodPath } from './neighbourhoods.js';
 
-// Copenhagen postcodes to the neighbourhood names people search with, plus
-// landmarks a visitor knows. Ranges are inclusive and checked in order.
-export const NEIGHBOURHOODS = [
-  { from: 1400, to: 1448, name: 'Christianshavn', postal: 'København K', landmarks: 'Christiania, Church of Our Saviour, Refshaleøen' },
-  { from: 1000, to: 1499, name: 'Indre By (city centre)', postal: 'København K', landmarks: 'Strøget, Nyhavn, the Round Tower, the Latin Quarter' },
-  { from: 1500, to: 1799, name: 'Vesterbro', postal: 'København V', landmarks: 'Tivoli Gardens, Central Station, the Meatpacking District' },
-  { from: 1800, to: 2000, name: 'Frederiksberg', postal: 'Frederiksberg', landmarks: 'Frederiksberg Gardens, Copenhagen Zoo' },
-  { from: 2100, to: 2100, name: 'Østerbro', postal: 'København Ø', landmarks: 'The Little Mermaid, Fælledparken, Kastellet' },
-  { from: 2150, to: 2150, name: 'Nordhavn', postal: 'Nordhavn', landmarks: 'the harbour district north of Østerbro' },
-  { from: 2200, to: 2200, name: 'Nørrebro', postal: 'København N', landmarks: 'Jægersborggade, Assistens Cemetery, the Lakes' },
-  { from: 2300, to: 2300, name: 'Amager', postal: 'København S', landmarks: 'Islands Brygge, Amager Beach Park' },
-  { from: 2400, to: 2400, name: 'Nordvest', postal: 'København NV', landmarks: 'Bispebjerg, Nordvestkvarteret' },
-  { from: 2450, to: 2450, name: 'Sydhavn', postal: 'København SV', landmarks: 'the South Harbour' },
-  { from: 2500, to: 2500, name: 'Valby', postal: 'Valby', landmarks: 'Carlsberg City, Søndermarken' },
-  { from: 2700, to: 2720, name: 'Brønshøj and Vanløse', postal: 'Brønshøj / Vanløse', landmarks: 'the western suburbs' },
-  { from: 2770, to: 2770, name: 'Kastrup', postal: 'Kastrup', landmarks: 'Copenhagen Airport' },
-  { from: 2900, to: 2930, name: 'Hellerup and Charlottenlund', postal: 'Hellerup / Charlottenlund', landmarks: 'the northern coast road' },
-];
+// Re-exported so callers and tests that knew them here keep working.
+export { NEIGHBOURHOODS, neighbourhoodOf };
 
 // "København N" says something the name doesn't; "Frederiksberg" would repeat it.
 const withPostal = (n) => (n.postal.startsWith('København') ? `${n.name}, ${n.postal}` : n.name);
 
-const OTHER_AREA = { name: 'Greater Copenhagen and the rest of Denmark', postal: '', landmarks: '' };
-
-export const neighbourhoodOf = (zip) => {
-  const code = Number.parseInt(String(zip ?? '').trim(), 10);
-  if (!Number.isFinite(code)) return OTHER_AREA;
-  return NEIGHBOURHOODS.find((n) => code >= n.from && code <= n.to) || OTHER_AREA;
-};
 
 const ratingText = (item) => {
   const { value, count } = ratingOf(item);
@@ -67,7 +45,7 @@ const bakeryLine = (bakery) => {
   const area = neighbourhoodOf(bakeryAddress(bakery).zip);
   const address = bakeryAddress(bakery).text;
   const where = [address, area === OTHER_AREA ? '' : area.name].filter(Boolean).join(', ');
-  return `- [${clean(bakery.name)}](${absoluteUrl(bakeryPath(bakery.name))}): ${ratingText(bakery)}${where ? `. ${clean(where)}` : ''}`;
+  return `- [${clean(bakery.name)}](${absoluteUrl(bakeryPath(bakery))}): ${ratingText(bakery)}${where ? `. ${clean(where)}` : ''}`;
 };
 
 const productLine = (product, bakery) => {
@@ -123,6 +101,17 @@ export const buildLlmsTxt = ({ bakeries = [], products = [], bakeryById = new Ma
     `- [Best pastries in Copenhagen, ranked](${absoluteUrl('/product-rankings')}): pastries and bread from every bakery, best rated first`,
     `- [Pastry rankings by category](${absoluteUrl('/product-categories')}): croissants, cinnamon swirls, sourdough and more`
   );
+
+  // One page per neighbourhood that has a bakery (same rule as scripts/prerender.mjs).
+  const areas = NEIGHBOURHOODS.filter((n) => bakeries.some((b) => neighbourhoodOf(bakeryAddress(b).zip) === n));
+  if (areas.length) {
+    lines.push(
+      '',
+      '## Bakeries by neighbourhood',
+      '',
+      ...areas.map((n) => `- [Best bakeries in ${n.short}, Copenhagen](${absoluteUrl(neighbourhoodPath(n))}): near ${n.landmarks}`)
+    );
+  }
 
   const topBakeries = bakeries.filter(isRated).sort(byRating).slice(0, 10);
   if (topBakeries.length) {

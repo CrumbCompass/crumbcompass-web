@@ -1,159 +1,26 @@
-import { useState, useEffect, useCallback } from 'react';
-import { useReview } from '../store/ReviewContext';
-import { useNotification } from '../store/NotificationContext';
-import apiClient from '../services/api';
+import { useMemo } from 'react';
+import { bestAt, pastryBoard } from '../models/catalogue';
+import { ratingOf } from '../seo/meta';
+import { useCatalogue } from './useCatalogue';
 
 export const useHomeViewModel = () => {
-  const { resetReview } = useReview();
-  const { showError } = useNotification();
-  const [searchType, setSearchType] = useState('bakeries');
-  const [selectedZipCode, setSelectedZipCode] = useState('');
-  const [selectedProductType, setSelectedProductType] = useState('');
-  const [selectedRating, setSelectedRating] = useState('');
-  const [topBakeries, setTopBakeries] = useState([]);
-  const [loading, setLoading] = useState(false);
-  
-  // Fetch top bakeries and their stats
-  const fetchTopBakeries = useCallback(async () => {
-    setLoading(true);
-    try {
-      // Fetch top bakeries
-      const response = await apiClient.get('/bakeries/top?limit=4&includeStats=true', true);
+  const { status, catalogue, retry } = useCatalogue();
 
-      // API may return a bare array or a {bakeries: [...]} wrapper
-      const topList = Array.isArray(response) ? response : response?.bakeries;
-      if (topList && topList.length > 0) {
-        const bakeries = topList;
-        
-        // Fetch stats for each bakery
-        const enrichedBakeries = await Promise.all(
-          bakeries.map(async (bakery) => {
-            try {
-              // Get stats for this bakery
-              const statsResponse = await apiClient.get(`/bakeries/${bakery.id}/stats`, true);
-              
-              // Merge bakery data with stats
-              return {
-                ...bakery,
-                average_rating: statsResponse?.average_rating || 0,
-                ratings: statsResponse?.ratings || { overall: 0 },
-                review_count: statsResponse?.review_count || 0
-              };
-            } catch (error) {
-              console.error('Error fetching stats for bakery %s:', bakery.id, error);
-              // Return bakery with default values if stats fetch fails
-              return {
-                ...bakery,
-                average_rating: 0,
-                ratings: { overall: 0 },
-                review_count: 0
-              };
-            }
-          })
-        );
-        
-        setTopBakeries(enrichedBakeries);
-      } else {
-        // Fallback handling
-        try {
-          const fallbackResponse = await apiClient.get('/bakeries?limit=4&sort=rating', true);
-          const fallbackList = Array.isArray(fallbackResponse) ? fallbackResponse : fallbackResponse?.bakeries;
-          if (fallbackList) {
-            setTopBakeries(fallbackList.slice(0, 4));
-          } else {
-            setTopBakeries([]);
-          }
-        } catch (error) {
-          console.error('Error fetching fallback bakeries:', error);
-          setTopBakeries([]);
-        }
-      }
-    } catch (error) {
-      console.error('Error fetching top bakeries:', error);
-      showError('Unable to load top bakeries');
-      setTopBakeries([]);
-    } finally {
-      setLoading(false);
-    }
-  }, [showError]);
-  
-  useEffect(() => {
-    resetReview();
-    fetchTopBakeries();
-  }, [resetReview, fetchTopBakeries]);
-
-  const handleSearchSubmit = (e) => {
-    e.preventDefault();
-  };
-
-  const getBakeryDescription = (bakery) => {
-    if (bakery.description) return bakery.description;
-    
-    const parts = [];
-    if (bakery.streetName && bakery.zipCode) {
-      // Add district info based on zip code
-      const districts = {
-        '1050': 'Inner City', 
-        '1060': 'København K',
-        '1100': 'København K',
-        '1150': 'København K',
-        '1200': 'København K',
-        '1300': 'København K',
-        '1400': 'København K',
-        '1500': 'København V',
-        '1600': 'København V',
-        '1700': 'København V',
-        '1800': 'Frederiksberg C',
-        '1850': 'Frederiksberg C',
-        '1900': 'Frederiksberg C',
-        '2000': 'Frederiksberg',
-        '2100': 'København Ø',
-        '2200': 'København N',
-        '2300': 'København S',
-        '2400': 'København NV',
-        '2450': 'København SV',
-        '2500': 'Valby',
-        '2700': 'Brønshøj',
-        '2720': 'Vanløse'
-      };
-      
-      const district = districts[bakery.zipCode] || 'Copenhagen';
-      parts.push(`Located at ${bakery.streetName} ${bakery.streetNumber || ''} in ${bakery.zipCode} ${district}`);
-    }
-    
-    return parts.length > 0 ? parts.join('. ') : 'Delicious bakery in Copenhagen';
-  };
-
-  const getBakeryRating = (bakery) => {
-    // Fixed: Always use average_rating if available
-    let rating = 0;
-    
-    if (typeof bakery.average_rating === 'number') {
-      rating = bakery.average_rating;
-    } else if (bakery.ratings && typeof bakery.ratings.overall === 'number') {
-      rating = bakery.ratings.overall;
-    }
-    
-    // ALWAYS divide by 2 to convert from 10-scale to 5-scale
-    // Backend consistently stores ratings on a 1-10 scale
-    rating = rating / 2;
-    
-    return rating.toFixed(1);
-  };
+  const board = useMemo(
+    () => pastryBoard(catalogue).map((p) => ({ ...p, leaders: p.products.filter((product) => ratingOf(product).value !== null).slice(0, 2) })),
+    [catalogue]
+  );
+  // The cardamom bun is open at first, unless only other pastries have scores
+  const pastry = [board.find((p) => p.key === 'cardamom'), ...board].find((p) => p.leaders.length > 0)?.key ?? 'cardamom';
 
   return {
-    searchType,
-    setSearchType,
-    selectedZipCode,
-    setSelectedZipCode,
-    selectedProductType,
-    setSelectedProductType,
-    selectedRating,
-    setSelectedRating,
-    topBakeries,
-    loading,
-    handleSearchSubmit,
-    getBakeryDescription,
-    getBakeryRating
+    status,
+    retry,
+    board,
+    pastry,
+    bakeries: catalogue.bakeries.slice(0, 6).map((b) => ({ ...b, best: bestAt(b, catalogue.products) })),
+    bakeryCount: catalogue.bakeries.length,
+    isRated: catalogue.bakeries.some((b) => ratingOf(b).value !== null),
+    hasProducts: status !== 'ready' || catalogue.products.length > 0,
   };
 };

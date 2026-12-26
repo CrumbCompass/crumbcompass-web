@@ -1,94 +1,16 @@
-.rating-bar-container {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    margin: 5px 0;
-    width: 100%;
-    max-width: 220px;
-    flex-grow: 1;
-  }
-  
-  .rating-bar {
-    display: flex;
-    width: 100%;
-    height: 20px;
-    background-color: var(--saffron-track);
-    border-radius: var(--radius-pill);
-    overflow: hidden;
-    cursor: pointer;
-  }
-
-  .rating-segment {
-    flex: 1;
-    height: 100%;
-    border-right: 1px solid color-mix(in oklab, var(--glow) 35%, transparent);
-    transition: background-color 0.2s ease;
-  }
-
-  .rating-segment:last-child {
-    border-right: none;
-  }
-
-  .rating-segment.filled {
-    background: linear-gradient(90deg, var(--saffron), var(--crust));
-  }
-
-  .rating-segment.empty {
-    background-color: transparent;
-  }
-
-  .rating-value {
-    margin-top: 3px;
-    font-weight: 700;
-    font-size: 0.9rem;
-    font-variant-numeric: tabular-nums;
-    color: var(--crust);
-    text-align: right;
-    width: 100%;
-  }
-
-  .rating-scale {
-    display: flex;
-    justify-content: space-between;
-    width: 100%;
-    margin-top: 2px;
-    font-size: 0.75rem;
-    color: var(--text-muted);
-  }
-  
-  .rating-bar-container.disabled {
-    opacity: 0.7;
-    cursor: not-allowed;
-  }
-  
-  .rating-bar-container.disabled .rating-bar {
-    cursor: not-allowed;
-  }
-  
-  .rating-container {
-    margin: 15px 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 100%;
-  }
-  
-  .rating-row {
-    display: flex;
-    align-items: center;
-    margin-bottom: 10px;
-    width: 100%;
-    max-width: 320px;
-  }
-  
-  .rating-label {
-    text-align: left;
-    margin-right: 20px;
-    font-size: 0.9rem;
-    font-weight: bold;
-    width: 80px;
-    flex-shrink: 0;
-    display: flex;
-    align-items: top;
-    height: 45px;
-  }
+/* The 1 to 10 score (RatingComponent.jsx): a radio group drawn as ten buttons */
+.score-pick { min-width: 0; border: 0; }
+.score-pick legend { padding: 0; font-weight: 700; }
+.score-pick-head { display: flex; align-items: center; gap: 1rem; margin-block: 0.35rem 0.75rem; }
+.score-pick-value { min-width: 1.15em; font-family: var(--font-display); font-variant-numeric: lining-nums tabular-nums; font-size: 4rem; line-height: 1; color: var(--link); transition: scale 0.18s var(--ease-out); @starting-style { scale: 0.9; } }
+.score-pick-row { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 0.4rem; }
+.score-pick-row label { position: relative; margin: 0; }
+.score-pick-row input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.score-pick-row span { display: grid; place-items: center; min-height: 48px; border: 1.5px solid var(--action-border); border-radius: 10px; font-size: 1.1rem; font-weight: 700; font-variant-numeric: tabular-nums; transition: var(--transition), scale 0.15s ease-out; }
+.score-pick-row input:hover + span { border-color: var(--link); background: var(--action-tint); }
+.score-pick-row input:active + span { scale: 0.97; }
+.score-pick-row input:checked + span { border-color: var(--action); background: var(--action); color: var(--on-action); }
+.score-pick-row input:focus-visible + span { outline: 3px solid var(--link); outline-offset: 2px; }
+.score-pick-row input[aria-invalid="true"] + span { border-color: var(--error); }
+@media (max-width: 560px) { .score-pick-row { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (forced-colors: active) { .score-pick-row input:checked + span { outline: 3px solid Highlight; } }

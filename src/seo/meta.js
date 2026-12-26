@@ -4,6 +4,8 @@
 // (useDocumentMeta) and at build time (scripts/prerender.mjs). Each builder
 // returns { title, description, path, image, imageAlt, type, noindex, jsonLd }.
 
+import { OTHER_AREA, neighbourhoodOf, neighbourhoodPath, postcodeText } from './neighbourhoods.js';
+
 // Brand rule: the name is written CRUMB. COMPASS (period after the B, then a space).
 // CRUMB_COMPASS is only for places that allow no space or period, such as account names.
 export const SITE_NAME = 'CRUMB. COMPASS';
@@ -17,7 +19,22 @@ export const DEFAULT_DESCRIPTION =
 
 // Same slug the app's links use: lower case, whitespace to hyphens.
 export const bakerySlug = (name = '') => name.toLowerCase().replace(/\s+/g, '-');
-export const bakeryPath = (name) => `/bakery/${encodeURIComponent(bakerySlug(name))}`;
+export const bakeryPath = (bakery) => `/bakery/${encodeURIComponent(bakery.slug ?? bakerySlug(bakery.name))}`;
+
+// Two shops can have the same name. The first one added keeps /bakery/<name>, so links that
+// exist stay right; a later one gets its street in the address too.
+export const withBakerySlugs = (bakeries) => {
+  const slugs = new Map();
+  const taken = new Set();
+  for (const { id, name, streetName, streetNumber } of bakeries.toSorted((a, b) => a.id - b.id)) {
+    const plain = bakerySlug(name);
+    const withStreet = bakerySlug([name, streetName, streetNumber].filter(Boolean).join(' '));
+    const slug = [plain, withStreet].find((s) => !taken.has(s)) ?? `${withStreet}-${id}`;
+    taken.add(slug);
+    slugs.set(id, slug);
+  }
+  return bakeries.map((bakery) => ({ ...bakery, slug: slugs.get(bakery.id) }));
+};
 export const productPath = (id) => `/product/${encodeURIComponent(id)}`;
 
 export const absoluteUrl = (pathOrUrl) => {
@@ -106,6 +123,7 @@ const STATIC_PAGES = {
     title: 'Privacy policy',
     description: 'How CRUMB. COMPASS collects, uses and protects your data.',
   },
+  '/photo-credits': { title: 'Photo credits', noindex: true },
   '/login': { title: 'Log in', noindex: true },
   '/signup': { title: 'Sign up', noindex: true },
   '/forgot-password': { title: 'Reset your password', noindex: true },
@@ -129,7 +147,7 @@ const organizationJsonLd = () => ({
   alternateName: SITE_ALTERNATE_NAMES,
   url: SITE_URL,
   logo: absoluteUrl('/android-chrome-512x512.png'),
-  email: 'crumbcompass@gmail.com',
+  email: 'support@crumbcompass.dk',
 });
 
 const websiteJsonLd = () => ({
@@ -162,19 +180,107 @@ export const staticPageMeta = (key, path = key) => {
   };
 };
 
+// A bakery's best-rated products, for "what to order". Only rated ones count:
+// recommending an unrated pastry would be a guess.
+export const whatToOrder = (products = [], limit = 3) =>
+  products
+    .filter((p) => ratingOf(p).value && ratingOf(p).count > 0)
+    .sort((a, b) => ratingOf(b).value - ratingOf(a).value || ratingOf(b).count - ratingOf(a).count)
+    .slice(0, limit);
+
+const breadcrumbJsonLd = (items) => ({
+  '@type': 'BreadcrumbList',
+  itemListElement: items.map(([name, path], index) => ({
+    '@type': 'ListItem',
+    position: index + 1,
+    name,
+    item: absoluteUrl(path),
+  })),
+});
+
+// Best rated first; equal ratings put more reviews first, then by name.
+export const byRating = (a, b) => {
+  const ra = ratingOf(a);
+  const rb = ratingOf(b);
+  return (rb.value || 0) - (ra.value || 0) || rb.count - ra.count || String(a.name).localeCompare(String(b.name));
+};
+
+// /bakeries-in/<slug>: the bakeries of one neighbourhood, best rated first.
+// bakeries: that neighbourhood's bakeries. updated: ISO date the list was built.
+export const neighbourhoodMeta = (area, bakeries = [], updated) => {
+  const path = neighbourhoodPath(area);
+  const title = `Best bakeries in ${area.short}, Copenhagen`;
+  const count = bakeries.length;
+  const description = [
+    `${count ? `${count} independent ${count === 1 ? 'bakery' : 'bakeries'}` : 'Independent bakeries'} in ${area.name}`,
+    `(postcode ${postcodeText(area)}${area.postal.startsWith('København') ? ` ${area.postal}` : ''}), near ${area.landmarks},`,
+    'ranked by CRUMB. COMPASS reviewers out of 10.',
+  ].join(' ');
+  const sorted = [...bakeries].sort(byRating);
+
+  return {
+    title: withSiteName(title),
+    description,
+    path,
+    image: DEFAULT_IMAGE,
+    imageAlt: DEFAULT_IMAGE_ALT,
+    type: 'website',
+    noindex: false,
+    jsonLd: {
+      '@context': 'https://schema.org',
+      '@graph': [
+        {
+          '@type': 'CollectionPage',
+          '@id': `${absoluteUrl(path)}#page`,
+          name: title,
+          url: absoluteUrl(path),
+          description,
+          inLanguage: 'en',
+          dateModified: updated || undefined,
+          isPartOf: { '@id': `${SITE_URL}/#website` },
+          about: { '@type': 'Place', name: `${area.short}, Copenhagen`, address: { '@type': 'PostalAddress', addressLocality: 'Copenhagen', addressCountry: 'DK' } },
+          mainEntity: {
+            '@type': 'ItemList',
+            itemListOrder: 'https://schema.org/ItemListOrderDescending',
+            numberOfItems: sorted.length,
+            itemListElement: sorted.map((bakery, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: bakery.name,
+              url: absoluteUrl(bakeryPath(bakery)),
+            })),
+          },
+        },
+        breadcrumbJsonLd([
+          [SITE_NAME, '/'],
+          ['Best bakeries in Copenhagen', '/bakery-rankings'],
+          [area.short, path],
+        ]),
+      ],
+    },
+  };
+};
+
 // products: optional list of this bakery's products, for the menu in JSON-LD.
 export const bakeryMeta = (bakery, products = []) => {
   const name = pick(bakery, 'name') || 'Bakery';
-  const path = bakeryPath(name);
+  const path = bakeryPath({ ...bakery, name });
   const rating = ratingOf(bakery);
   const address = bakeryAddress(bakery);
   const image = pick(bakery, 'imageUrl', 'image_url');
   const website = httpUrl(pick(bakery, 'websiteUrl', 'website_url'));
 
+  const area = neighbourhoodOf(address.zip);
+  const where = area === OTHER_AREA ? 'Copenhagen' : `${area.short}, Copenhagen`;
+  const order = whatToOrder(products);
+
   const description = [
-    `${name} is an independent bakery in Copenhagen${address.text ? ` at ${address.text}` : ''}.`,
+    `${name} is an independent bakery in ${where}${address.text ? ` at ${address.text}` : ''}.`,
     `${ratingSentence(rating)} on CRUMB. COMPASS.`,
-  ].join(' ');
+    order.length ? `Top-rated here: ${order.map((p) => p.name).join(', ')}.` : '',
+  ]
+    .filter(Boolean)
+    .join(' ');
 
   const jsonLd = {
     '@context': 'https://schema.org',
@@ -192,6 +298,10 @@ export const bakeryMeta = (bakery, products = []) => {
       addressLocality: 'Copenhagen',
       addressCountry: 'DK',
     },
+    containedInPlace:
+      area === OTHER_AREA
+        ? undefined
+        : { '@type': 'Place', name: `${area.short}, Copenhagen`, url: absoluteUrl(neighbourhoodPath(area)) },
     aggregateRating: aggregateRating(rating),
     hasMenu: products.length
       ? {
@@ -247,7 +357,7 @@ export const productMeta = (product, bakery) => {
     brand: bakeryName ? { '@type': 'Brand', name: bakeryName } : undefined,
     aggregateRating: aggregateRating(rating),
     isRelatedTo: bakeryName
-      ? { '@type': 'Bakery', name: bakeryName, url: absoluteUrl(bakeryPath(bakeryName)) }
+      ? { '@type': 'Bakery', name: bakeryName, url: absoluteUrl(bakeryPath(bakery)) }
       : undefined,
   };
 

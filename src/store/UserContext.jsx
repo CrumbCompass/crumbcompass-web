@@ -8,6 +8,8 @@ export const UserProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  // There is a login, but the account didn't load: no answer from the API
+  const [accountFailed, setAccountFailed] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -19,7 +21,9 @@ export const UserProvider = ({ children }) => {
         })
         .catch((err) => {
           console.error('Profile fetch failed:', err);
-          localStorage.removeItem('access_token');
+          // A slow or unreachable API says nothing about the login, so keep it
+          if (err.temporary) setAccountFailed(true);
+          else localStorage.removeItem('access_token');
           setCurrentUser(null);
           setIsLoading(false);
         });
@@ -90,25 +94,33 @@ export const UserProvider = ({ children }) => {
     }
   }, []);
 
-  const logout = useCallback(() => {
-    // Revoke the session server-side (best effort), then forget it locally.
-    if (localStorage.getItem('access_token')) {
-      apiClient.post('/auth/logout', {}).catch(() => {});
-    }
+  // Log out in this browser only. After deleting the account there is no session left to
+  // revoke, and asking for it would answer "your login has ended".
+  const forgetLogin = useCallback(() => {
     localStorage.removeItem('access_token');
     localStorage.removeItem('refresh_token');
     setCurrentUser(null);
   }, []);
 
+  const logout = useCallback(() => {
+    // Revoke the session server-side (best effort), then forget it locally.
+    if (localStorage.getItem('access_token')) {
+      apiClient.post('/auth/logout', {}).catch(() => {});
+    }
+    forgetLogin();
+  }, [forgetLogin]);
+
   const value = useMemo(() => ({
     currentUser,
     isLoading,
     error,
+    accountFailed,
     login,
     register,
     logout,
+    forgetLogin,
     setUser: setCurrentUser
-  }), [currentUser, isLoading, error, login, register, logout]);
+  }), [currentUser, isLoading, error, accountFailed, login, register, logout, forgetLogin]);
 
   return (
     <UserContext.Provider value={value}>

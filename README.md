@@ -267,7 +267,7 @@ npm test
 - API Proxy: Configured in `vite.config.js`
 
 ### Staging / production
-The hosted site keeps calling the relative `/api/v1`: `vercel.json` forwards `/api/*` to the backend on Render, so no CORS setup is needed. It also sends the `x-origin-secret` header (Vercel env var `ORIGIN_SECRET`), so the backend can trust the visitor's IP for rate limits. Only set `VITE_API_BASE_URL` (the API's versioned root, e.g. `https://<host>/api/v1`) when the web is served without that rewrite.
+The hosted site keeps calling the relative `/api/v1`: `vercel.json` forwards `/api/*` to the backend on Render, so no CORS setup is needed. It also sends a shared-secret header (Vercel env var `ORIGIN_SECRET`) so the backend can trust the visitor's IP for rate limits (details: crumbcompass-docs `DEPLOY.md`). Only set `VITE_API_BASE_URL` (the API's versioned root, e.g. `https://<host>/api/v1`) when the web is served without that rewrite.
 
 ---
 
@@ -283,7 +283,7 @@ This creates an optimized production build in the `dist/` directory.
 
 ### Deployment
 
-After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/CI.md).
+After CI passes on `main`, `.github/workflows/deploy-staging.yml` builds with the Vercel CLI and deploys to the Vercel project `crumbcompass-web` (it can also be run by hand from the Actions tab). The build reads `PRERENDER_API_URL` from the Vercel project so bakery and product pages are prerendered; without it they are skipped. `.github/workflows/daily-rebuild.yml` rebuilds the live commit once a day so those pages keep up with the ratings. Setup, secrets and the production plan: [crumbcompass-docs `DEPLOY.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/DEPLOY.md) and [`CI.md`](https://github.com/CrumbCompass/crumbcompass-docs/blob/main/CI.md).
 
 ---
 

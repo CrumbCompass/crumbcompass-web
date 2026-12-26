@@ -19,7 +19,7 @@
     align-items: center;
     background-color: var(--secondary-light);
     border-bottom: 1px solid var(--line);
-    color: var(--char);
+    color: var(--ink);
     transition: background-color 0.18s ease;
   }
 
@@ -28,11 +28,11 @@
   }
 
   .dropdown-item:hover {
-    background-color: var(--saffron-tint);
+    background-color: var(--action-tint);
   }
 
   .dropdown-item.selected {
-    background-color: var(--saffron-tint);
-    color: var(--crust);
+    background-color: var(--action-tint);
+    color: var(--link);
     font-weight: 600;
   }
