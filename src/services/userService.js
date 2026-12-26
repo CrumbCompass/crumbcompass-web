@@ -39,6 +39,17 @@ class UserService extends BaseService {
     });
   }
 
+  // GET /users/{id}/export: owner only. The profile and every review they wrote.
+  async exportData(userId) {
+    return apiClient.get(`/users/${userId}/export`);
+  }
+
+  // POST /users/{id}/delete-account: owner only, and it asks for the password.
+  // Deletes the login, the profile and all reviews.
+  async deleteAccount(userId, password) {
+    return apiClient.post(`/users/${userId}/delete-account`, { current_password: password });
+  }
+
   // Regular user management endpoints (for admin use)
   async getAllUsers() {
     return this.getAll();

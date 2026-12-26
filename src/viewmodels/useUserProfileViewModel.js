@@ -1,10 +1,12 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import apiClient from '../services/api';
+import apiClient, { isTimeout } from '../services/api';
 import reviewService from '../services/reviewService';
+import userService from '../services/userService';
 import { useNotification } from '../store/NotificationContext';
 import { useUser } from '../store/UserContext';
 import { User } from '../models/User';
+import { clearDraft } from '../models/reviewDraft';
 import { bakeryPath, productPath } from '../seo/meta';
 import { useCatalogue } from './useCatalogue';
 import { useLatest } from './useLatest';
@@ -16,7 +18,7 @@ const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString('en-GB', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
 export const useUserProfileViewModel = () => {
-  const { currentUser, isLoading, logout, setUser } = useUser();
+  const { currentUser, isLoading, logout, forgetLogin, setUser } = useUser();
   const { showSuccess } = useNotification();
   const navigate = useNavigate();
   const isLeaving = useRef(false);
@@ -36,6 +38,10 @@ export const useUserProfileViewModel = () => {
   const [toDelete, setToDelete] = useState(null);
   const [deleteError, setDeleteError] = useState(null);
   const [isDeleting, setIsDeleting] = useState(false);
+
+  const [isDownloading, setIsDownloading] = useState(false);
+  const [downloadError, setDownloadError] = useState(null);
+  const [closing, setClosing] = useState(null); // { password, error, isBusy } while the delete account dialog is open
 
   useEffect(() => {
     if (!isLoading && !currentUser && !isLeaving.current) navigate('/login', { replace: true });
@@ -118,6 +124,50 @@ export const useUserProfileViewModel = () => {
     }
   };
 
+  const downloadData = async () => {
+    if (isDownloading) return;
+    setDownloadError(null);
+    setIsDownloading(true);
+    try {
+      const data = await userService.exportData(userId);
+      const url = URL.createObjectURL(new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' }));
+      const link = document.createElement('a');
+      link.href = url;
+      link.download = 'crumbcompass-data.json';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(url), 60000); // Safari still reads it after the click
+    } catch (error) {
+      setDownloadError(`Could not download your data: ${error.message}`);
+    } finally {
+      setIsDownloading(false);
+    }
+  };
+
+  const deleteAccount = async (event) => {
+    event.preventDefault();
+    if (closing.isBusy) return;
+    setClosing((old) => ({ ...old, error: null, isBusy: true }));
+    try {
+      await userService.deleteAccount(userId, closing.password);
+    } catch (error) {
+      // No profile any more: an earlier try worked, but its answer got lost
+      const isGone = error.status === 404 && /^User profile not found/.test(error.message);
+      if (!isGone) {
+        const message = isTimeout(error)
+          ? "We don't know yet if your account is deleted. Wait a moment and try again."
+          : `Could not delete your account: ${error.message}`;
+        setClosing((old) => ({ ...old, error: message, isBusy: false }));
+        return;
+      }
+    }
+    isLeaving.current = true;
+    clearDraft();
+    forgetLogin();
+    scoresChanged();
+    navigate('/');
+    showSuccess('Your account and your reviews are deleted.', 8000);
+  };
+
   const handleLogout = () => {
     isLeaving.current = true;
     logout();
@@ -138,6 +188,11 @@ export const useUserProfileViewModel = () => {
     toDelete, deleteError, isDeleting, handleDelete,
     askDelete: (review) => { setDeleteError(null); setToDelete(review); },
     cancelDelete: () => setToDelete(null),
+    downloadData, isDownloading, downloadError,
+    closing, deleteAccount,
+    askDeleteAccount: () => setClosing({ password: '', error: null, isBusy: false }),
+    changePassword: ({ target: { value } }) => setClosing((old) => ({ ...old, password: value, error: null })),
+    keepAccount: () => setClosing((old) => (old?.isBusy ? old : null)), // on its way: too late to stop
     handleLogout,
   };
 };

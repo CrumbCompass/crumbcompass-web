@@ -94,15 +94,21 @@ export const UserProvider = ({ children }) => {
     }
   }, []);
 
+  // Log out in this browser only. After deleting the account there is no session left to
+  // revoke, and asking for it would answer "your login has ended".
+  const forgetLogin = useCallback(() => {
+    localStorage.removeItem('access_token');
+    localStorage.removeItem('refresh_token');
+    setCurrentUser(null);
+  }, []);
+
   const logout = useCallback(() => {
     // Revoke the session server-side (best effort), then forget it locally.
     if (localStorage.getItem('access_token')) {
       apiClient.post('/auth/logout', {}).catch(() => {});
     }
-    localStorage.removeItem('access_token');
-    localStorage.removeItem('refresh_token');
-    setCurrentUser(null);
-  }, []);
+    forgetLogin();
+  }, [forgetLogin]);
 
   const value = useMemo(() => ({
     currentUser,
@@ -112,8 +118,9 @@ export const UserProvider = ({ children }) => {
     login,
     register,
     logout,
+    forgetLogin,
     setUser: setCurrentUser
-  }), [currentUser, isLoading, error, accountFailed, login, register, logout]);
+  }), [currentUser, isLoading, error, accountFailed, login, register, logout, forgetLogin]);
 
   return (
     <UserContext.Provider value={value}>
