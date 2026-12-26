@@ -1,9 +1,9 @@
 import { useState } from 'react';
-import apiClient from '../services/api';
+import apiClient, { isTimeout } from '../services/api';
 
 export const useForgotPasswordViewModel = () => {
   const [email, setEmail] = useState('');
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | invalid | error
   const [message, setMessage] = useState('');
 
   const handleSubmit = async (event) => {
@@ -15,7 +15,14 @@ export const useForgotPasswordViewModel = () => {
       setMessage(response?.message || 'If an account exists for that email, a password reset link has been sent.');
       setStatus('sent');
     } catch (err) {
-      setMessage(err?.status === 422 ? 'Please enter a valid email address.' : 'Something went wrong. Please try again in a moment.');
+      if (err.status === 422) {
+        setMessage('Please enter a valid email address.');
+        setStatus('invalid');
+        return;
+      }
+      setMessage(isTimeout(err)
+        ? 'This is taking longer than usual, but the email may already be on its way. Check your inbox and spam folder before you try again.'
+        : err.message);
       setStatus('error');
     }
   };

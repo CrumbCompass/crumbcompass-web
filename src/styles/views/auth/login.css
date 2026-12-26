@@ -2,6 +2,7 @@
 .auth { display: grid; grid-template-columns: 30rem minmax(0, 1fr); gap: clamp(2.5rem, 6vw, 6rem); padding-block: clamp(1.5rem, 3vw, 2.75rem) clamp(3rem, 6vw, 5rem); }
 .auth h1 { margin-bottom: 1.5rem; font-size: clamp(2rem, 4.2vw, 3.4rem); }
 .auth-intro { margin: -0.5rem 0 1.5rem; font-size: 1.15rem; }
+.auth-notice { padding: 0.9rem 1.1rem; margin-bottom: 1.25rem; border-radius: 10px; background: var(--tint); color: var(--ink); font-weight: 600; }
 .auth-picture { display: grid; place-items: center; min-height: 460px; border-radius: var(--border-radius); overflow: clip; background: var(--band); }
 .auth-picture img { width: min(80%, 400px); height: auto; rotate: 14deg; }
 @media (max-width: 900px) {

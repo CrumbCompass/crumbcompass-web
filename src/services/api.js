@@ -1,5 +1,16 @@
 import { API_BASE_URL } from '../config';
 
+// What visitors read when a request fails without an answer they can use.
+export const TOO_SLOW = 'This is taking too long. Wait a moment and try again.';
+export const UNREACHABLE = "We couldn't reach the site. Check your connection and try again.";
+export const OUR_SIDE = 'Something went wrong on our side. Try again in a moment.';
+
+/** True when nobody answered in time: the server may still have done the work. */
+export const isTimeout = (error) => error?.name === 'AbortError';
+
+// `temporary`: the same request can work later, so it says nothing about the login.
+const temporaryError = (message, cause) => Object.assign(new Error(message, { cause }), { temporary: true });
+
 /**
  * Enhanced API client for making requests to the backend
  * Features:
@@ -17,10 +28,15 @@ class ApiClient {
     this.baseUrl = API_BASE_URL;
     this.tokenKey = 'access_token';
     this.refreshTokenKey = 'refresh_token';
-    this.defaultTimeout = options.timeout || 30000; // 30 seconds default
+    this.defaultTimeout = options.timeout || 75000; // a sleeping server needs about a minute
     this.enableLogging = options.logging ?? !import.meta.env.PROD;
     this.pendingRequests = new Map();
     this.refreshPromise = null;
+
+    // Requests that take longer than this show "still working" (SlowNotice.jsx)
+    this.slowAfter = options.slowAfter || 6000;
+    this.slowRequests = 0;
+    this.slowListeners = new Set();
     
     // Cache for common API calls
     this.cache = new Map();
@@ -92,6 +108,19 @@ class ApiClient {
     }
   }
 
+  /** For useSyncExternalStore: is a request taking long right now? */
+  onSlowChange = (listener) => {
+    this.slowListeners.add(listener);
+    return () => this.slowListeners.delete(listener);
+  };
+
+  isSlow = () => this.slowRequests > 0;
+
+  _countSlow(change) {
+    this.slowRequests += change;
+    this.slowListeners.forEach((listener) => listener());
+  }
+
   /**
    * Core request method with enhanced features
    */
@@ -144,6 +173,12 @@ class ApiClient {
       headers['Authorization'] = `Bearer ${token}`;
     }
 
+    let countedSlow = false;
+    const slowTimer = setTimeout(() => {
+      countedSlow = true;
+      this._countSlow(1);
+    }, this.slowAfter);
+
     try {
       const response = await fetch(fullUrl, {
         ...options,
@@ -161,19 +196,7 @@ class ApiClient {
         if (response.status === 401) {
           if (isAuthEndpoint) {
             // For auth endpoints, just throw the error without redirecting
-            const errorText = await response.text();
-            
-            let errorData;
-            try {
-              errorData = JSON.parse(errorText);
-            } catch {
-              errorData = { message: errorText || 'Invalid credentials' };
-            }
-            
-            const error = new Error(this._errorMessage(errorData, 'Authentication failed'));
-            error.status = response.status;
-            error.data = errorData;
-            throw error;
+            throw await this._responseError(response);
           } else {
             // For other endpoints, try token refresh
             const refreshToken = localStorage.getItem(this.refreshTokenKey);
@@ -184,29 +207,19 @@ class ApiClient {
                 return this.request(url, options);
               } catch (refreshError) {
                 this._log('Token refresh failed', refreshError);
+                // No answer is not a no: keep the login for the next try
+                if (refreshError.temporary) throw refreshError;
                 this._handleSessionExpiration();
               }
-            } else {
-              // No refresh token or refresh failed
+            } else if (!options.isRefreshRequest) {
+              // No refresh token. A refused refresh is handled above, by the request that needed it
               this._handleSessionExpiration();
             }
           }
         }
 
         // Parse and throw error for other status codes
-        const errorText = await response.text();
-        let errorData;
-
-        try {
-          errorData = JSON.parse(errorText);
-        } catch {
-          errorData = { message: errorText || `HTTP error ${response.status}` };
-        }
-
-        const error = new Error(this._errorMessage(errorData, 'API request failed'));
-        error.status = response.status;
-        error.data = errorData;
-        throw error;
+        throw await this._responseError(response);
       }
 
       // 204 has no body, also when the API labels it as JSON (every delete)
@@ -241,17 +254,25 @@ class ApiClient {
       // to it threw "Cannot set property message ... which has only a getter"
       // and hid the real cause. Wrap it in a new Error instead.
       let error = caught;
-      if (caught.name === 'AbortError') {
-        error = new Error('Request timeout or manually aborted', { cause: caught });
+      if (caught.temporary || caught.status) {
+        // already one of ours
+      } else if (caught.name === 'AbortError') {
+        error = temporaryError(TOO_SLOW, caught);
         error.name = 'AbortError';
-      } else if (caught.message === 'Failed to fetch' || caught.message?.includes('CORS')) {
-        error = new Error('Network or CORS error. Please verify the server is running.', { cause: caught });
+      } else if (caught instanceof TypeError) {
+        // Every browser words a failed fetch differently, but it is always a TypeError
+        error = temporaryError(UNREACHABLE, caught);
+      } else if (caught instanceof SyntaxError) {
+        // A web page where JSON was expected
+        error = temporaryError(OUR_SIDE, caught);
       }
 
       this._logError('[API Error]', error);
       throw error;
     } finally {
       clearTimeout(timeoutId);
+      clearTimeout(slowTimer);
+      if (countedSlow) this._countSlow(-1);
       this.pendingRequests.delete(requestId);
     }
   }
@@ -293,15 +314,40 @@ class ApiClient {
   }
 
   /**
-   * Human-readable message from an error body. FastAPI puts it in `detail`
-   * (a string, or a list of validation errors); older code used `message`.
+   * The Error for an answer that is not OK. What the API says about the visitor's
+   * own input is shown; a crash or a proxy's error page is not.
    * @private
    */
-  _errorMessage(errorData, fallback) {
-    const detail = errorData?.detail;
+  async _responseError(response) {
+    const { status } = response;
+    let data = null;
+    try {
+      data = JSON.parse(await response.text());
+    } catch { /* not JSON: a proxy's error page */ }
+
+    const error = new Error(this._errorMessage(response, data));
+    error.status = status;
+    error.data = data;
+    error.temporary = status >= 500 || status === 429;
+    return error;
+  }
+
+  /**
+   * FastAPI puts the message in `detail` (a string, or a list of validation
+   * errors); older code used `message`.
+   * @private
+   */
+  _errorMessage({ status, headers }, data) {
+    if (status === 429) {
+      const minutes = Math.ceil(Number(headers.get('retry-after')) / 60);
+      const wait = minutes > 0 ? `${minutes} ${minutes === 1 ? 'minute' : 'minutes'}` : 'a while';
+      return `That was too many tries. Wait ${wait} and try again.`;
+    }
+    if (status >= 500) return OUR_SIDE;
+    const detail = data?.detail;
     if (typeof detail === 'string') return detail;
     if (Array.isArray(detail) && detail[0]?.msg) return detail[0].msg;
-    return errorData?.message || fallback;
+    return data?.message || "That didn't work. Try again in a moment.";
   }
 
   /**
@@ -309,9 +355,10 @@ class ApiClient {
    * @private
    */
   _handleSessionExpiration() {
+    const wasLoggedIn = this.isAuthenticated();
     localStorage.removeItem(this.tokenKey);
     localStorage.removeItem(this.refreshTokenKey);
-    window.location.href = '/login';
+    window.location.href = wasLoggedIn ? '/login?session=ended' : '/login'; // models/loginNotice.js explains it
   }
 
   /**

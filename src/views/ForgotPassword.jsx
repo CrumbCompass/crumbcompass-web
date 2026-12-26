@@ -20,7 +20,7 @@ const ForgotPassword = () => {
 
   return (
     <AuthPage title="Reset your password" intro="Enter the email you signed up with and we'll send you a reset link.">
-      <form onSubmit={handleSubmit} className={status === 'error' ? 'shake' : undefined}>
+      <form onSubmit={handleSubmit} className={['invalid', 'error'].includes(status) ? 'shake' : undefined}>
         <div className="form-group">
           <label htmlFor="reset-email">Email:</label>
           <input
@@ -33,11 +33,12 @@ const ForgotPassword = () => {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            aria-invalid={status === 'error'}
-            aria-describedby={status === 'error' ? 'reset-email-error' : undefined}
+            aria-invalid={status === 'invalid'}
+            aria-describedby={status === 'invalid' ? 'reset-email-error' : undefined}
           />
-          {status === 'error' && <p className="error-text" id="reset-email-error" role="alert">{message}</p>}
+          {status === 'invalid' && <p className="error-text" id="reset-email-error" role="alert">{message}</p>}
         </div>
+        {status === 'error' && <p className="auth-error" role="alert">{message}</p>}
         <button type="submit" className="btn btn-lg auth-submit" aria-disabled={status === 'sending'}>
           {status === 'sending' ? 'Sending…' : 'Send reset link'}
         </button>

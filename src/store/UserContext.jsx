@@ -8,6 +8,8 @@ export const UserProvider = ({ children }) => {
   const [currentUser, setCurrentUser] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
   const [error, setError] = useState(null);
+  // There is a login, but the account didn't load: no answer from the API
+  const [accountFailed, setAccountFailed] = useState(false);
 
   useEffect(() => {
     const token = localStorage.getItem('access_token');
@@ -19,7 +21,9 @@ export const UserProvider = ({ children }) => {
         })
         .catch((err) => {
           console.error('Profile fetch failed:', err);
-          localStorage.removeItem('access_token');
+          // A slow or unreachable API says nothing about the login, so keep it
+          if (err.temporary) setAccountFailed(true);
+          else localStorage.removeItem('access_token');
           setCurrentUser(null);
           setIsLoading(false);
         });
@@ -104,11 +108,12 @@ export const UserProvider = ({ children }) => {
     currentUser,
     isLoading,
     error,
+    accountFailed,
     login,
     register,
     logout,
     setUser: setCurrentUser
-  }), [currentUser, isLoading, error, login, register, logout]);
+  }), [currentUser, isLoading, error, accountFailed, login, register, logout]);
 
   return (
     <UserContext.Provider value={value}>

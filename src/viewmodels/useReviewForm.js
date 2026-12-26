@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import { isTimeout } from '../services/api';
 import reviewService from '../services/reviewService';
 import { useUser } from '../store/UserContext';
 import { searchCatalogue } from '../models/catalogue';
@@ -121,8 +122,11 @@ export const useReviewForm = ({ initialKind, initialItem = null, initialItemId =
       setPosted({ item, score, message: reviewSubmittedMessage(created, kind) });
       return null;
     } catch (error) {
-      const refused = error.status >= 400 && error.status < 500;
-      setErrors({ form: refused ? error.message : "We couldn't post your score. Check your connection and try again." });
+      setErrors({
+        form: isTimeout(error)
+          ? 'This took too long, so your score may already be posted. Look at your profile before you post it again.'
+          : error.message,
+      });
       setShaking('form');
       return 'form';
     } finally {

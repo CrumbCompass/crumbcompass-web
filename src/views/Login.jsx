@@ -8,7 +8,7 @@ import { staticPageMeta } from '../seo/meta';
 
 const Login = () => {
   useDocumentMeta(staticPageMeta('/login'));
-  const { email, setEmail, password, setPassword, isSubmitting, error, handleSubmit, state, isReviewing } = useLoginViewModel();
+  const { email, setEmail, password, setPassword, isSubmitting, error, notice, handleSubmit, state, isReviewing } = useLoginViewModel();
   const formRef = useRef(null);
 
   useEffect(() => {
@@ -17,6 +17,7 @@ const Login = () => {
 
   return (
     <AuthPage title="Log in" intro={isReviewing ? 'Log in and we take you back to your score.' : null}>
+      {notice && !error && <p className="auth-notice" role="alert">{notice}</p>}
       <form ref={formRef} onSubmit={handleSubmit} className={error ? 'shake' : undefined}>
         <div className="form-group">
           <label htmlFor="email">Email:</label>
