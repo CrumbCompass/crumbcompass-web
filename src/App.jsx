@@ -10,6 +10,7 @@ import NeighbourhoodBakeries from './views/NeighbourhoodBakeries';
 import ProductProfile from './views/ProductProfile';
 import CookieBanner from './components/CookieBanner';
 import RecoveryLinkRedirect from './components/RecoveryLinkRedirect';
+import SlowNotice from './components/SlowNotice';
 import ScrollToTop from './components/ScrollToTop';
 
 // Lazy load views for code splitting and performance
@@ -82,6 +83,7 @@ function App() {
 
             <CookieBanner />
             <Footer />
+            <SlowNotice />
           </div>
         </NotificationProvider>
       </UserProvider>

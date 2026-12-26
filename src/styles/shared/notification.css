@@ -8,3 +8,7 @@
 .notification-error .notification-icon { color: var(--error); }
 .notification-success { border-color: var(--success); }
 .notification-success .notification-icon { color: var(--success); }
+
+/* "Still working" (SlowNotice.jsx) */
+.slow-notice { position: fixed; inset: auto auto 1rem 1rem; width: min(400px, calc(100vw - 2rem)); margin: 0; padding: 0.9rem 1.1rem; border: 2px solid var(--link); border-radius: var(--border-radius); background: var(--panel); color: var(--ink); font-weight: 600; box-shadow: var(--shadow-hover); }
+.slow-notice:popover-open { transition: opacity 0.2s ease-out, translate 0.2s var(--ease-out); @starting-style { opacity: 0; translate: 0 12px; } }

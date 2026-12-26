@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
 import { useUser } from '../store/UserContext';
 import { useNotification } from '../store/NotificationContext';
-import apiClient from '../services/api';
+import apiClient, { isTimeout } from '../services/api';
 import { User } from '../models/User';
 import { passwordProblem } from '../models/password';
 import { afterLogin } from '../models/afterLogin';
@@ -68,6 +68,9 @@ export const useSignUpViewModel = () => {
       showSuccess('Account created successfully!');
       return null;
     } catch (err) {
+      if (isTimeout(err)) {
+        return fail('form', 'This is taking longer than usual, but your account may already be made. Check your inbox or try logging in before you sign up again.');
+      }
       const message = err.message || "We couldn't create your account. Please try again.";
       return fail(err.status >= 400 && err.status < 500 ? fieldOf(message) : 'form', message);
     } finally {
