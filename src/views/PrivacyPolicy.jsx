@@ -1,4 +1,5 @@
 import '../styles/components/other/privacypolicy.css';
+import { Link } from 'react-router-dom';
 import BrandName from '../components/BrandName';
 import PageHead from '../components/PageHead';
 import { useDocumentMeta } from '../seo/useDocumentMeta';
@@ -103,13 +104,15 @@ const PrivacyPolicy = () => {
         </p>
         <ul>
           <li>
-            <strong>Access:</strong> You can request access to the personal data we hold about you.
+            <strong>Access:</strong> You can request access to the personal data we hold about you. <Link to="/profile">Your profile page</Link> has
+            a button that downloads your profile and all your reviews as a file.
           </li>
           <li>
             <strong>Rectification:</strong> You can request that we correct any inaccurate personal data.
           </li>
           <li>
-            <strong>Erasure:</strong> You can request that we delete your personal data under certain conditions.
+            <strong>Erasure:</strong> You can delete your account on <Link to="/profile">your profile page</Link>. Your login, your profile and all your
+            reviews are then deleted. Backups that still hold them are deleted after 90 days at the latest.
           </li>
           <li>
             <strong>Restriction:</strong> You can request that we restrict the processing of your personal data.

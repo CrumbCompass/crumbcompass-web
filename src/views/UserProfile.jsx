@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import Modal from '../components/Modal';
 import PageHead from '../components/PageHead';
+import PasswordField from '../components/PasswordField';
 import RateButton from '../components/RateButton';
 import ReviewCard from '../components/ReviewCard';
 import { useUserProfileViewModel } from '../viewmodels/useUserProfileViewModel';
@@ -12,7 +13,7 @@ const count = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const UserProfile = () => {
   useDocumentMeta(staticPageMeta('/profile'));
   const vm = useUserProfileViewModel();
-  const { currentUser, status, reviews, stats, form, toDelete } = vm;
+  const { currentUser, status, reviews, stats, form, toDelete, closing } = vm;
   const listRef = useRef(null);
   const firstNew = useRef(null);
 
@@ -109,6 +110,18 @@ const UserProfile = () => {
         )}
       </section>
 
+      <section className="wrap section--tight profile-data" aria-labelledby="own-data">
+        <h2 id="own-data">Your data</h2>
+        <p>Download a file with your profile and every review you wrote, or delete your account for good.</p>
+        <div className="form-actions">
+          <button type="button" className="btn btn-secondary" onClick={vm.downloadData} aria-disabled={vm.isDownloading}>
+            {vm.isDownloading ? 'Getting your data…' : 'Download my data'}
+          </button>
+          <button type="button" className="btn btn-danger" onClick={vm.askDeleteAccount}>Delete my account</button>
+        </div>
+        {vm.downloadError && <p className="error-message profile-error" role="alert">{vm.downloadError}</p>}
+      </section>
+
       <Modal isOpen={Boolean(form)} onClose={vm.closeEdit} title="Edit profile">
         {form && (
           <form onSubmit={vm.handleSave}>
@@ -160,7 +173,7 @@ const UserProfile = () => {
         {toDelete && (
           <>
             <p>Your score of {toDelete.rating} for {toDelete.itemName} goes away. You can&apos;t undo this.</p>
-            {vm.deleteError && <p className="error-message profile-delete-error" role="alert">{vm.deleteError}</p>}
+            {vm.deleteError && <p className="error-message profile-error" role="alert">{vm.deleteError}</p>}
             <div className="form-actions">
               <button type="button" className="btn btn-danger" onClick={vm.handleDelete} aria-disabled={vm.isDeleting}>
                 {vm.isDeleting ? 'Deleting…' : 'Delete review'}
@@ -168,6 +181,32 @@ const UserProfile = () => {
               <button type="button" className="btn btn-secondary" onClick={vm.cancelDelete}>Keep it</button>
             </div>
           </>
+        )}
+      </Modal>
+
+      <Modal isOpen={Boolean(closing)} onClose={vm.keepAccount} title="Delete your account?">
+        {closing && (
+          <form onSubmit={vm.deleteAccount}>
+            <p className="profile-delete-text">
+              Your login, your profile and all your reviews are deleted, and their scores stop counting. You can&apos;t undo this.
+            </p>
+            {/* Tells a password manager which password to fill in */}
+            <input type="text" name="username" autoComplete="username" value={currentUser.email} readOnly hidden />
+            <PasswordField
+              id="current-password"
+              label="Your password"
+              autoComplete="current-password"
+              value={closing.password}
+              onChange={vm.changePassword}
+            />
+            {closing.error && <p className="error-message" role="alert">{closing.error}</p>}
+            <div className="form-actions">
+              <button type="submit" className="btn btn-danger" aria-disabled={closing.isBusy}>
+                {closing.isBusy ? 'Deleting…' : 'Delete my account'}
+              </button>
+              <button type="button" className="btn btn-secondary" onClick={vm.keepAccount}>Keep my account</button>
+            </div>
+          </form>
         )}
       </Modal>
     </>
