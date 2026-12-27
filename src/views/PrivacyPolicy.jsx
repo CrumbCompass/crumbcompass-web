@@ -59,7 +59,8 @@ const PrivacyPolicy = () => {
           <li><strong>GitHub:</strong> keeps our daily backups of the database for 90 days. They are encrypted before they get there.</li>
         </ul>
         <p>
-          All of them except Simply.com are American companies, so some data may be handled in the USA. We never sell your data, and we give it
+          All of them except Simply.com are American companies, so some data may be handled in the USA. Anthropic may also
+          handle review text in other countries in Europe, Asia and Australia. We never sell your data, and we give it
           to nobody else unless the law requires it.
         </p>
 
