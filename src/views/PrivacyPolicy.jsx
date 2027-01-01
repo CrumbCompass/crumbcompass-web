@@ -73,7 +73,7 @@ const PrivacyPolicy = () => {
         {/* Entity and Data Responsibility */}
         <h2>Data Controller</h2>
         <p>
-          The team behind <strong><BrandName /></strong> is responsible for your data. <BrandName /> is not a company.
+          Morten Beck is responsible for your data. <BrandName /> is not a company.
           Write to us about anything that concerns your data at <a href="mailto:privacy@crumbcompass.dk">privacy@crumbcompass.dk</a>.
         </p>
 
